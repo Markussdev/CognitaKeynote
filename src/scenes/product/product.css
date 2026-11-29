@@ -1,0 +1,17 @@
+/* Cena product — as três superfícies reais, em profundidade: o painel do
+   tutor ao fundo (na posição de onde a Aplicabilidade parte), o tablet da
+   criança à frente, o celular da família à direita. */
+.pr { position: absolute; inset: 0; }
+.pr-logo { position: absolute; left: var(--safe-x); top: 58px; width: 230px; height: auto; aspect-ratio: 720 / 233; }
+.pr .win, .pr .dev, .pr .ph { transform-origin: 0 0; }
+.pr-lbl {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: 27px;
+  color: var(--c-on-dark);
+}
+.pr-lbl b { font-family: var(--font-display); font-weight: 700; font-size: 40px; color: var(--c-ouro-claro); }

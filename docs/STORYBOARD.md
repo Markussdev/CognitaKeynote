@@ -23,7 +23,8 @@ Versão 0.1. Acompanha `ROTEIRO.md` e `AVALIACAO.md`. Direção de arte proposta
 | validation.listen | Fotos autorizadas grandes com legendas breves | Entrada suave em sequência curta | validacao-*.webp |
 | validation.learning1 | Evidência de feedback à esquerda; mudança real à direita | Destaque do elemento alterado | feedback-1.json, mudanca-1.webp |
 | validation.learning2 | Segundo par + status de validação | Substituição suave, sem carrossel automático | feedback-2.json, mudanca-2.webp |
-| innovation.compare | Matriz enxuta com títulos e critérios em letra legível | Realçar coluna Cognita, sem esconder concorrentes | comparativo.json e fontes |
+| innovation.compare | Três alternativas (Matific, Jade, tutoria) com ênfase e méritos, em tipografia legível | Entrada em sequência; nada de X, ranking ou troféu | src/data/concorrentes.js (CONCORRENTES.md) |
+| innovation.position | Alternativas recuam para uma faixa; Cognita com três eixos e foco na escola pública | Recuo das alternativas sem escondê-las; eixos entram um a um | src/data/concorrentes.js |
 | product.ecosystem | Três superfícies de software, tutor/família/criança | Aproximação do tutor prepara cena seguinte | tutor.webp, familia.webp, crianca.webp |
 | applicability.profile | Interface tutor em ~75–85% do palco; marcador de etapa | Zoom moderado no perfil de aprendizagem | tutor-perfil.webp ou clipe local |
 | applicability.adapt | Interface de configuração + resultado antes/depois | FLIP somente se houver estados reais demonstráveis; alternativa: vídeo | tutor-adaptacao.mp4, atividade-antes.webp, atividade-depois.webp |
@@ -52,7 +53,7 @@ Construir primeiro uma vertical completa: perfil → configuração → atividad
 
 ## Definition of done
 
-- 18 batidas manuais, oito cenas, IDs iguais ao roteiro; todos os critérios cobertos com evidências verificadas ou pendências explicitadas.
+- 19 batidas manuais (innovation dividida em compare + position no P2), oito cenas, IDs iguais ao roteiro; todos os critérios cobertos com evidências verificadas ou pendências explicitadas.
 - Nenhuma chamada de rede externa no pitch; vídeos e fontes locais.
 - Navegação reversível e determinística; tela cheia e escala testadas; nenhum recurso ausente.
 - Visual legível sem áudio e fala compreensível sem tela; combinação não redundante.

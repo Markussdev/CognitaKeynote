@@ -1,0 +1,42 @@
+/* Cena innovation — tipografia, sem logos de terceiros, sem X/ranking. */
+.in { position: absolute; inset: 0; }
+.in-alt, .in-pos { position: absolute; inset: 0; }
+.in-k { top: 140px; }
+
+/* ── 1. Alternativas ───────────────────────────────────────────── */
+.in-cols { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 250px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.in-col { padding: 0 48px; border-left: 2px solid rgba(234, 220, 244, .16); }
+.in-col:first-child { padding-left: 0; border-left: 0; }
+/* Caixa de duas linhas com o nome apoiado embaixo: "Tutoria particular"
+   quebra em duas linhas e as ênfases continuam alinhadas entre colunas. */
+.in-col h2 { margin: 0; height: 172px; display: flex; align-items: flex-end; font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 1; color: #fff; }
+.in-enfase { margin: 18px 0 34px; font-family: var(--font-display); font-weight: 700; font-size: 40px; color: var(--c-ouro-claro); }
+.in-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+.in-col li { display: flex; align-items: baseline; gap: 14px; font-size: 30px; line-height: 1.25; color: var(--c-on-dark); }
+.in-col li::before { content: ""; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: rgba(234, 220, 244, .5); transform: translateY(-4px); }
+.in-rodape { position: absolute; left: var(--safe-x); top: 984px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }
+
+/* ── 2. Posicionamento (centralizado) ─────────────────────────── */
+.in-faixa {
+  position: absolute; left: var(--safe-x); right: var(--safe-x); top: 150px;
+  display: flex; justify-content: center; gap: 56px;
+  font-size: 26px; color: var(--c-on-dark-soft);
+}
+.in-faixa span { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.in-faixa b { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: rgba(255, 255, 255, .72); }
+.in-logo { position: absolute; left: 50%; top: 262px; width: 600px; height: auto; aspect-ratio: 720 / 233; margin-left: -300px; }
+.in-eixos { position: absolute; left: 216px; right: 216px; top: 540px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.in-eixo {
+  margin: 0;
+  padding-top: 26px;
+  border-top: 6px solid var(--c-ouro);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.12;
+  color: #fff;
+  text-wrap: balance;
+}
+.in-acesso { position: absolute; left: 50%; top: 810px; font-size: 30px; padding: 12px 30px; } /* centralizado via GSAP xPercent */
+.in-ressalva { position: absolute; left: 0; right: 0; top: 984px; margin: 0; text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }

@@ -49,18 +49,21 @@
   border: 2px solid rgba(234, 220, 244, .28);
   background: rgba(255, 255, 255, .06);
 }
-.fx-node b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 37px; line-height: 1.1; color: #fff; white-space: nowrap; }
-.fx-node span { display: block; font-size: 22px; color: var(--c-on-dark-soft); }
-.fx-ico { flex-shrink: 0; width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; background: rgba(234, 220, 244, .16); color: #fff; }
-.fx-ico svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Título e subtítulo só dentro do bloco de texto (> div). Antes era
+   `.fx-node span`, que também pegava o <span class="fx-ico"> e vencia pela
+   especificidade: display:block (ícone grudado no canto) e cor apagada. */
+.fx-node > div > b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 37px; line-height: 1.1; color: #fff; white-space: nowrap; }
+.fx-node > div > span { display: block; font-size: 22px; color: var(--c-on-dark-soft); }
+.fx-node .fx-ico { flex-shrink: 0; width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; background: rgba(234, 220, 244, .16); color: #fff; }
+.fx-node .fx-ico svg { display: block; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fx-node--escola { border-color: rgba(255, 255, 255, .55); }
 .fx-node--proposta { border-style: dashed; }
 .fx-node--ouro { border-color: var(--c-ouro); background: rgba(255, 182, 44, .12); }
 .fx-node--ouro .fx-ico { background: rgba(255, 182, 44, .2); color: var(--c-ouro-claro); }
 .fx-node--lavanda { border-color: var(--fx-lav); background: rgba(234, 220, 244, .1); }
 .fx-node--crianca { border-color: transparent; background: var(--c-card); box-shadow: var(--shadow-win); }
-.fx-node--crianca b { color: var(--c-ameixa); }
-.fx-node--crianca span { color: var(--c-ink-soft); }
+.fx-node--crianca > div > b { color: var(--c-ameixa); }
+.fx-node--crianca > div > span { color: var(--c-ink-soft); }
 .fx-node--crianca .fx-ico { background: var(--c-lavanda-soft); color: var(--c-maracaja); }
 .fx-notes { position: absolute; left: var(--safe-x); top: 930px; display: flex; align-items: center; gap: 36px; font-size: 23px; color: var(--c-on-dark-soft); }
 

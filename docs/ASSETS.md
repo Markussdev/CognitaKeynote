@@ -19,7 +19,7 @@ Atualizado em 29/11/2026. Pasta única e plana: `cognita-keynote/assets/` (sem s
 | `mascote-gato-plaquinha.webp` | `cognita-hub/public/assets/gato-plaquinha.png` | WebP 560 px | Mascote no topo da casca | Marca/mascote do produto |
 | `cognita-icone.webp` | `cognita-hub/public/assets/logo-icon-transparent.png` | WebP 256 px | Topo do painel da família; favicon | Marca do produto |
 | `emblema-contar.webp` | `cognita-hub/public/assets/trilha/emblemas/contar.webp` | Cópia sem alteração | Reservado para o card "Experiência" (ainda não visível) | Asset do produto |
-| `cognita-logo-horizontal-trim.png` | Já estava na pasta; é idêntico (md5) a `cognita-hub/public/assets/brand/cognita-logo-horizontal-trim.png` | Original | Rail do workspace do tutor | Marca do produto |
+| `cognita-logo-horizontal-trim.png` | Já estava na pasta; é idêntico (md5) a `cognita-hub/public/assets/brand/cognita-logo-horizontal-trim.png` | Original | Rail do workspace do tutor; logo da revelação do produto (`product.ecosystem`) e do posicionamento (`innovation.position`) | Marca do produto |
 | `rosetas-maracaja (1).svg` | Já estava na pasta; é idêntico a `cognita-hub/public/assets/brand/rosetas-maracaja.svg` | Original, sem renomear | Textura discreta do rail (só sobre o fundo ameixa, nunca atrás de texto essencial) | Marca do produto |
 
 ## Em uso (cena validation) — autorização de imagem PENDENTE

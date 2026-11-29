@@ -13,13 +13,14 @@ import { asset } from '../../assets.js'
 import { createCasca } from '../../demo/casca-crianca.js'
 import { buildTutorWindow, buildFamilyPhone } from '../../demo/telas-adulto.js'
 import { MOLDES_REGISTRO } from '../../demo/moldes-registro.js'
-import { composeFamilySummary, fraseAtividades, COMO_ENCERROU_LABEL, formatDuracaoAprox } from '../../demo/registro-sessao.js'
-import { CASO } from './caso.js'
+import { COMO_ENCERROU_LABEL, formatDuracaoAprox } from '../../demo/registro-sessao.js'
+import { CASO, devolutivaDoCaso } from './caso.js'
 import { criarCiclo, marcarCiclo } from '../../components/ciclo.js'
+import { TUTOR_HERO, JANELA_TUTOR } from '../shared/handoff.js'
 
 
 // ── Geometria (px do palco 1920×1080) ─────────────────────────────────
-const WIN = { left: 96, top: 184, h: 840, wFull: 1728, wSide: 1060 }
+const WIN = { left: JANELA_TUTOR.left, top: JANELA_TUTOR.top, h: JANELA_TUTOR.h, wFull: JANELA_TUTOR.w, wSide: 1060 }
 const DEV = { w: 996, h: 894 } // tela 952×850 (560×500 × zoom 1.7) + moldura 22
 const PH = { left: 1354, top: 184, h: 840 }
 const devAt = (cx, cy, scale) => ({ x: cx - DEV.w / 2, y: cy - DEV.h / 2, scale })
@@ -29,7 +30,9 @@ const DEV_CHILD = devAt(960, 600, 0.94)
 const DEV_MEDIATE = devAt(720, 600, 0.94)
 
 const LAYOUT = {
-  pre: { win: { a: 0, x: 0, y: 40, w: WIN.wFull, view: 'perfil' }, focus: false, from: 0, dev: { a: 0, ...DEV_PREVIEW }, devLabel: 0, decision: 0, exec: 0, ph: 0, flow: 0, cycle: { a: 0, step: 0 } },
+  // pre: o painel na posição/escala em que a revelação do produto o deixou
+  // (scenes/shared/handoff.js) — a entrada animada o faz crescer até cheio.
+  pre: { win: { a: 1, x: TUTOR_HERO.left - WIN.left, y: TUTOR_HERO.top - WIN.top, s: TUTOR_HERO.scale, w: WIN.wFull, view: 'perfil' }, focus: false, from: 0, dev: { a: 0, ...DEV_PREVIEW }, devLabel: 0, decision: 0, exec: 0, ph: 0, flow: 0, cycle: { a: 0, step: 0 } },
   profile: { win: { a: 1, x: 0, y: 0, w: WIN.wFull, view: 'perfil' }, focus: true, from: 0, dev: { a: 0, ...DEV_PREVIEW }, devLabel: 0, decision: 0, exec: 0, ph: 0, flow: 0, cycle: { a: 1, step: 0 } },
   adapt: { win: { a: 1, x: 0, y: 0, w: WIN.wSide, view: 'wizard' }, focus: true, from: 1, dev: { a: 1, ...DEV_PREVIEW }, devLabel: 1, decision: 0, exec: 0, ph: 0, flow: 0, cycle: { a: 1, step: 1 } },
   child: { win: { a: 0, x: -80, y: 0, w: WIN.wSide, view: 'wizard' }, focus: true, from: 0, dev: { a: 1, ...DEV_CHILD }, devLabel: 0, decision: 0, exec: 0, ph: 0, flow: 0, cycle: { a: 1, step: 2 } },
@@ -60,18 +63,6 @@ const SLIDER = { pre: A.configPadrao.quantidade, profile: A.configPadrao.quantid
 const ACAO_LABEL = { 'mais-dificil': 'Mais difícil', 'mais-facil': 'Mais fácil' }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-
-function devolutiva() {
-  const molde = MOLDES_REGISTRO[A.molde]
-  const temaLabel = molde.temas.find((t) => t.id === A.tema)?.label || ''
-  return composeFamilySummary({
-    nome: CASO.crianca.nome,
-    atividadeFrase: fraseAtividades([molde.tituloPadrao(temaLabel)]),
-    participacao: CASO.registro.participacao,
-    apoio: CASO.registro.apoio,
-    resultado: CASO.registro.resultado,
-  })
-}
 
 function create({ root, stage }) {
   const c = CASO.crianca
@@ -123,7 +114,7 @@ function create({ root, stage }) {
   Object.assign(tw.root.style, { left: `${WIN.left}px`, top: `${WIN.top}px`, height: `${WIN.h}px` })
   ref.cycle.after(tw.root)
 
-  const ph = buildFamilyPhone(CASO, devolutiva())
+  const ph = buildFamilyPhone(CASO, devolutivaDoCaso())
   Object.assign(ph.root.style, { left: `${PH.left}px`, top: `${PH.top}px`, height: `${PH.h}px` })
   ref.flow.after(ph.root)
 
@@ -160,7 +151,7 @@ function create({ root, stage }) {
     setCycle(L.cycle)
     gsap.set([ref.fromLbl, ref.flowTxt], { autoAlpha: 1 })
     gsap.set(tw.ref.temaOpt, { scale: 1 })
-    gsap.set(tw.root, { autoAlpha: L.win.a, x: L.win.x, y: L.win.y, width: L.win.w })
+    gsap.set(tw.root, { autoAlpha: L.win.a, x: L.win.x, y: L.win.y, width: L.win.w, scale: L.win.s ?? 1, transformOrigin: '0 0' })
     setView(L.win.view)
     chipTema.classList.toggle('is-focus', L.focus)
     chipQtd.classList.toggle('is-focus', L.focus)
@@ -200,12 +191,14 @@ function create({ root, stage }) {
   // ── Transições (do estado anterior para o da batida) ─────────────────
   const BUILD = {
     profile(tl) {
-      tl.fromTo(ref.cycle, { autoAlpha: 0 }, { autoAlpha: 1, duration: MOTION.base }, 0)
-      tl.fromTo(tw.root, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: MOTION.slow }, 0.1)
+      // O painel do tutor da revelação do produto se abre até o tamanho cheio
+      // (começa depois do crossfade entre as cenas, ~0,4 s).
+      tl.to(tw.root, { x: 0, y: 0, scale: 1, duration: MOTION.slow + 0.2, ease: MOTION.easeInOut }, 0.4)
+      tl.fromTo(ref.cycle, { autoAlpha: 0 }, { autoAlpha: 1, duration: MOTION.base }, 0.8)
       // As duas preferências que vão orientar o ajuste ganham foco.
       ;[chipTema, chipQtd].forEach((chip, i) => {
-        tl.call(() => chip.classList.add('is-focus'), null, 1.3 + i * 0.45)
-        pulse(tl, chip, 1.3 + i * 0.45)
+        tl.call(() => chip.classList.add('is-focus'), null, 1.55 + i * 0.45)
+        pulse(tl, chip, 1.55 + i * 0.45)
       })
     },
 

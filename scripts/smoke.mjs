@@ -169,7 +169,7 @@ async function main() {
     await viewport(1920, 1080)
     await navigate(BASE)
     const beats = await evaluate('window.__keynote.presenter.nav.beats.map((b) => b.beatId)')
-    check(beats.length === 18, `catálogo com 18 batidas (${beats.length})`)
+    check(beats.length === 19, `catálogo com 19 batidas (${beats.length})`)
     check(await evaluate('window.__keynote.presenter.state.beatId') === 'intro.origin', 'sem hash abre em intro.origin')
     check(await evaluate('document.documentElement.dataset.motion') === 'full', '?motion=on força movimento completo')
     const fonts = await evaluate(`Promise.all([document.fonts.load('700 30px "Baloo 2"'), document.fonts.load('400 20px "Atkinson Hyperlegible"')]).then(() => [document.fonts.check('700 30px "Baloo 2"'), document.fonts.check('400 20px "Atkinson Hyperlegible"')])`)

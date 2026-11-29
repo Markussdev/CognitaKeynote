@@ -3,9 +3,10 @@
 | Checkpoint | Data | Conteúdo |
 |---|---|---|
 | P0 | 29/11/2026 | Motor, assets essenciais, cena **Aplicabilidade** completa, execução offline (aprovada visualmente). |
-| P1a | 29/11/2026 | Cenas **Validação** (45 s) e **Viabilidade financeira** (60 s) completas. Ciclo do produto virou componente compartilhado. Dados e peças das duas cenas prontos para reuso no modo defesa. |
+| P1a | 29/11/2026 | Cenas **Validação** (45 s) e **Viabilidade financeira** (60 s) completas (aprovadas como V1). Ciclo do produto virou componente compartilhado. Dados e peças das duas cenas prontos para reuso no modo defesa. |
+| P2 | 29/11/2026 | Cenas **Problema** (30 s), **Inovação** (25 s, agora em duas batidas) e **Produto** (15 s) completas. Passagem contínua Produto → Aplicabilidade. |
 
-As cinco cenas restantes (intro, problem, innovation, product, closing) ainda são placeholders navegáveis. Total do pitch inalterado: **280 s**, 18 batidas.
+Faltam só **intro** (10 s) e **closing** (10 s), ainda placeholders navegáveis. Total do pitch inalterado: **280 s**; agora **19 batidas** (innovation dividida em compare + position, aprovado pela equipe no P2).
 
 ## Arquitetura
 
@@ -20,22 +21,28 @@ src/engine/
 src/data/               DADOS PUROS (sem DOM) — reutilizáveis no modo defesa
   finance.js            lê finance.json; deriva 17,94 / equilíbrio / marcos; formata pt-BR
   validacao.js          evidências da Validação (datas, durações, recortes, status, fotos)
+  problema.js           indicadores verificados da Problemática + lista dos excluídos e motivo
+  concorrentes.js       alternativas (ênfase + méritos) e posicionamento
   ciclo.js              passos do ciclo do produto (fonte única)
 src/components/         peças visuais compartilhadas entre cenas
   ciclo.js/.css         ciclo CONHECER → … → APRENDER ↺ (faixa na Aplicabilidade, palco na Validação)
   marcador.js           marcador de cena (topo esquerdo) + selo de honestidade (topo direito)
 src/scenes/
-  catalog.js            8 cenas, 18 batidas, IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
+  catalog.js            8 cenas, 19 batidas, IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
   registry.js           id → módulo de cena (placeholder até ser implementada)
   placeholder.js        cena provisória (só título/batida)
-  applicability/        index.js (estados + transições), caso.js (dados fictícios), CSS
+  problem/              index.js, partes.js (matriz 1.000 pontos, colunas de matrículas), CSS
+  innovation/           index.js, partes.js (alternativas, posicionamento), CSS
+  product/              index.js (as três telas da demo em composição), CSS
+  shared/handoff.js     posição do painel do tutor compartilhada por product e applicability
+  applicability/        index.js (estados + transições), caso.js (dados fictícios + devolutiva), CSS
   validation/           index.js (estados + transições), partes.js (construtores sem timeline), CSS
   finance/              index.js, partes.js, CSS, finance.json (gerado da planilha, não editar)
 src/demo/               peças do produto (Aplicabilidade), separadas da produção
 src/styles/             tokens.css (extraídos do Hub), typography.css, stage.css, components.css
 src/assets.js           manifesto único de assets (import.meta.glob de assets/)
 scripts/                consolidar-assets.mjs, smoke.mjs, iniciar-keynote.ps1
-tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hub, finanças × JSON/FINANCEIRO, validação × VALIDACAO, assets
+tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hub, finanças × JSON/FINANCEIRO, validação × VALIDACAO, problema × FONTES, concorrentes × CONCORRENTES, assets
 ```
 
 ### Contrato de cena (todas as cenas prontas seguem)
@@ -122,6 +129,59 @@ Todos os números vêm de `finance.json` via `src/data/finance.js`. Nada é digi
 
 Escala do gráfico: linear de −R$ 2.500 a R$ 25.000, sem eixo quebrado. As barras negativas são pequenas porque o déficit é pequeno diante do saldo final, e isso é verdade. Os valores aparecem escritos ao lado.
 
+## Decisões visuais (P2)
+
+1. **Uma distribuição espacial diferente para cada batida.**
+   - Problema: número gigante à esquerda + matriz de 1.000 pontos (a população) + faixa do Pará embaixo; depois, colunas verticais + percentual gigante.
+   - Inovação: três colunas tipográficas alinhadas pela base do nome; depois, a **única composição simétrica e centralizada** do pitch (posicionamento).
+   - Produto: composição em profundidade (fundo/frente) com as três telas.
+2. **Produto sem marcador de cena.** Só a logo e as três telas: o produto é o protagonista.
+3. **Passagem Produto → Aplicabilidade sem corte.**
+   - A posição do painel do tutor na revelação (`TUTOR_HERO`, `scenes/shared/handoff.js`) é o estado "pre" da Aplicabilidade.
+   - Na entrada animada, o painel cresce dali até o tamanho cheio, começando depois do crossfade, em ~0,4 s. Os chips de foco aparecem depois.
+   - Os estados finais da Aplicabilidade não mudaram. A comparação de pixels deu 0 nas batidas sem o painel do tutor. Nas outras, a única diferença é a reamostragem subpixel da logo do rail, vinda da correção de `aspect-ratio` do P1a, imperceptível.
+4. **Mesma história em todas as telas.** O Produto usa o mesmo caso fictício (Lia), o mesmo molde e a mesma devolutiva (`devolutivaDoCaso()` em `caso.js`) da Aplicabilidade.
+
+## Cena Problema (30 s)
+
+Tela e fala seguem o **FONTES.md §6** (revisão temática mais recente), com os IDs e tempos do ROTEIRO preservados.
+
+| Batida | Tela | Dados (FONTES.md) |
+|---|---|---|
+| `problem.scope` (12 s) | **2,6%** "das crianças de 5 a 9 anos no Brasil têm diagnóstico declarado de TEA" · IBGE, Censo 2022. Matriz de 1.000 pontos com **26** acesos ("26 em cada 1.000 crianças de 5 a 9 anos"), espalhados por semente fixa. Faixa **Pará · 91 mil** pessoas com diagnóstico de TEA, todas as idades · IBGE, Censo 2022 | `tea-br-age`, `tea-pa` |
+| `problem.barriers` (18 s) | "Estudantes com TEA matriculados · Rede estadual do Pará": colunas na mesma escala, **1.611** (2020) e **5.345** (2025); **+231%** "de 2020 a 2025"; rodapé "Seduc-PA · Agência Pará, 02/04/2026 · rede estadual, estudantes de todas as idades" | `enrollment-2020/2025/growth` |
+
+**Fora do palco** (`EXCLUIDOS` em `src/data/problema.js`; o teste garante que não aparecem na cena):
+- 13.413 (5–9 no Pará, aguardando conferência no SIDRA);
+- ~45% do Norte (aproximação de imprensa);
+- PISA 2025 (AVALIACAO.md veta sem confirmação);
+- PISA 2022 (verificado, mas trata de estudantes de 15 anos; opcional no FONTES; omitido para não diluir o recorte 5–9);
+- discalculia.
+
+O Censo mede diagnóstico declarado, não incidência; matrícula não é prevalência. Os rótulos dizem exatamente o recorte.
+
+## Cena Inovação (25 s = 11 + 14)
+
+| Batida | Tela | Fonte |
+|---|---|---|
+| `innovation.compare` (11 s) | "Soluções que já existem": **Matific** · Matemática (aprendizagem adaptativa; painéis para professor e família; uso em redes públicas) · **Jade** · Aprendizagem inclusiva (atividades adaptativas; relatórios e planejamento individual; uso na escola e em casa) · **Tutoria particular** · Mediação individual (acompanhamento humano; estratégia do profissional; presencial ou online). Rodapé: "Páginas oficiais dos fornecedores, consultadas em 29/11/2026 · ênfases, não limites" | CONCORRENTES.md §2, §5, §7 |
+| `innovation.position` (14 s) | As alternativas recuam para uma faixa no topo e **continuam visíveis**. No centro, a logo Cognita e três eixos: Matemática inicial · Crianças autistas de 5 a 9 anos · Mediação humana no centro. Selo "Foco na escola pública". Rodapé "Recorte e posicionamento propostos · resultados a medir em pilotos" | CONCORRENTES.md §4, §5 |
+
+O que não aparece, por regra:
+- logos de terceiros;
+- capturas de concorrentes;
+- Venn, X, ranking ou troféu;
+- os termos "único", "exclusivo", "melhor" ou "superior" (verificado por teste).
+
+## Cena Produto (15 s)
+
+`product.ecosystem` mostra, em composição de profundidade:
+- **ao fundo:** o painel real do tutor (perfil da Lia), na posição de passagem;
+- **à frente:** o tablet com a casca real do Modo Criança na tela de acolhimento ("Oi! Vamos fazer uma missão curtinha?" · Missão: Contar dinossauros);
+- **à direita:** o celular da família com a devolutiva real.
+
+Rótulos: **Tutor** planeja e medeia · **Criança** aprende · **Família** acompanha. As três telas sobem uma de cada vez. São os mesmos componentes de `src/demo/`; a natureza (real × representação fiel) é a descrita para a Aplicabilidade.
+
 ## A demo da Aplicabilidade: o que é real e o que é representação
 
 | Batida | O que a tela mostra | Fonte no Hub | Natureza |
@@ -151,7 +211,7 @@ Liberdades assumidas na Aplicabilidade:
 | # | Onde | O quê | Tratamento |
 |---|---|---|---|
 | 1 | Memória antiga × CLAUDE.md | Uma nota dizia React + TS; o CLAUDE.md define vanilla + Vite + GSAP | Segui o CLAUDE.md |
-| 2 | STORYBOARD ("18 batidas") × CONCORRENTES | `innovation.position` daria 19 batidas | Não incluída; decidir na cena innovation |
+| 2 | STORYBOARD ("18 batidas") × CONCORRENTES | `innovation.position` daria 19 batidas | **Resolvido no P2**: divisão aprovada pela equipe; ROTEIRO e STORYBOARD atualizados juntos (compare 11 s + position 14 s) |
 | 3 | `sessoes.js` (TODO wiring) | Participação, apoio e resultado não são persistidos | Não chamamos de "dado salvo" |
 | 4 | `public-shots` × código | As capturas mostram campos que não existem | A demo segue o código |
 | 5 | Hub `CLAUDE.md` | `docs/ARCHITECTURE.md` está deletado no working tree do Hub | Lido via `git show HEAD:` |
@@ -162,10 +222,25 @@ Liberdades assumidas na Aplicabilidade:
 | 10 | finance.json | `accumulatedBalance` difere da soma de `monthlyResult` em até R$ 0,02 (M7, M12) | Arredondamento da planilha, previsto no FINANCEIRO.md. O gráfico usa `accumulatedBalance` sem ajuste |
 | 11 | VALIDACAO.md × Hub | O VALIDACAO diz não haver datas detalhadas do Mundo SENAI; o `ARCHITECTURE.md` do Hub (HEAD) registra 5 e 6/11/2026 | Usei a data do Hub, com a fonte anotada em `validacao.js`. Confirmar |
 | 12 | VALIDACAO.md §3 | Sugere captura da página institucional para o Mundo SENAI | Composição textual com a ressalva "não mede aprendizagem", porque a captura não existe e o texto é mais honesto que um print do site |
+| 13 | ROTEIRO (`problem.barriers` = exemplo didático "atividade de alta demanda × versão simplificada") × FONTES §6 (matrículas 2020→2025 nos 18–30 s) | Duas propostas para a mesma batida | Segui o FONTES §6, que é a revisão temática mais recente e atende ao pedido de estatísticas ligadas ao Pará. A ilustração didática das barreiras **não foi feita**. Fala do catálogo atualizada |
+| 14 | FONTES §6 (fala) | "Justamente a faixa com maior proporção de diagnósticos no Censo" não está na tabela de indicadores | Retirado da fala do catálogo até ser conferido no IBGE |
+| 15 | Seduc-PA × cálculo | A Seduc divulga +231%; o cálculo exato dá 231,8% | Mostrado o número divulgado, com fonte. O teste confere que o cálculo bate e que o número "mais que triplicou" |
+| 16 | STORYBOARD (`problem.scope`: "dados.json com fonte e ano") | O formato sugerido era JSON | Ficou em `src/data/problema.js` (módulo puro, com fonte, URL e status), no mesmo padrão de `validacao.js` |
 
 ## Testes executados
 
-- `npm test`: **37 testes** (node:test). Além dos do P0:
+- **P2:**
+  - `npm test` passou para **46 testes**. Os novos verificam:
+    - indicadores do Problema iguais à tabela do FONTES.md;
+    - +231% divulgado × 231,8% calculado;
+    - os excluídos (13.413, 45%, PISA, discalculia) não aparecem no código da cena;
+    - matriz com exatamente 26/1.000 e sempre igual;
+    - colunas proporcionais;
+    - Inovação com 11 + 14 = 25 s e 19 batidas no total;
+    - alternativas e ênfases conforme o CONCORRENTES §5;
+    - nenhum termo de exclusividade ou superioridade na tela (comentários ignorados).
+  - `npm run smoke` passou para **132 checagens**: as 19 batidas, todas as transições das cenas prontas (inclusive a passagem Produto → Aplicabilidade, em que a tela coincide no início do crossfade), interrupções, replay, reload e modo estático.
+- Histórico, P1a: `npm test` com **37 testes**. Além dos do P0:
   - `finance.json` se declara projeção condicional, com patrocínio não confirmado e tutoria fora do caixa.
   - 17,94 e 25,65; 39 famílias e 4 escolas recalculados iguais ao JSON e ao FINANCEIRO.md.
   - Composição dos custos fixos.
@@ -201,8 +276,11 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
 
 ## Limitações conhecidas
 
-- intro, problem, innovation, product e closing são placeholders.
-- Modo apresentador, PDF de contingência e central de defesa: P2/P3.
+- intro e closing são placeholders.
+- Modo apresentador, PDF de contingência e central de defesa: pendentes.
+- Problema: sem mapa do Pará. Não há contorno vetorial verificado no disco e desenhar um à mão arriscaria imprecisão. A ilustração didática de "barreiras" do ROTEIRO não foi feita (ver divergência 13).
+- Produto: o tablet cobre parte do card "Dificuldades e preferências" do painel do tutor. É escolha de composição; o card aparece inteiro logo em seguida, na Aplicabilidade.
+- Refinamento artístico de Modelo de negócio, Validação e das cenas do P2 fica para a segunda rodada de direção de arte, cena a cena.
 - Validação: sem foto da apresentação presencial na Ruaké e sem foto do Mundo SENAI (composição textual).
 - Financeiro: riscos (R01/R08), sensibilidade de 15,5% e avisos do JSON ficaram de fora do pitch, conforme o FINANCEIRO.md ("reservar detalhamento para arguição"). Estão prontos nos dados para a defesa.
 
@@ -215,3 +293,12 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
 5. **Financeiro:** a capacidade Starter 20 / Growth 50 deve entrar no JSON. O tutor como "Tutoria de uma turma · proposta" e o rótulo "Escola ou clínica" estão de acordo com a equipe?
 6. **Tamanho dos rótulos** de premissa (21–25 px) no projetor real.
 7. Os pontos do P0 ainda abertos: `?motion=on` como padrão, ação "Mais difícil", nome "Lia".
+8. **Problema:**
+   - Trocar a ilustração de "barreiras" do ROTEIRO pelas matrículas do FONTES está de acordo?
+   - Conferir 13.413 (5–9 no Pará) no SIDRA. Se confirmado, ele substitui ou complementa os 91 mil.
+   - Conferir no IBGE se 5–9 é "a faixa com maior proporção", para a fala.
+   - Incluir ou não o PISA 2022 (73%, 15 anos).
+9. **Inovação:**
+   - Os três méritos de cada alternativa e os três eixos estão como a equipe quer falar?
+   - "Tutoria particular" ou só "Tutoria"?
+10. **Produto:** os rótulos "planeja e medeia / aprende / acompanha", a sobreposição do tablet sobre o painel e o tempo da passagem para a Aplicabilidade (~0,4 s depois do clique).

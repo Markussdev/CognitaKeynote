@@ -19,12 +19,16 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'problem', titulo: 'Problema', seg: 30, rubrica: ['E3', 'I1', 'I4'], status: 'esboco',
+    // Tela e fala seguem FONTES.md §6 (revisão temática mais recente):
+    // recorte nacional + Pará (scope) e matrículas da rede estadual (barriers).
+    // "Faixa com maior proporção de diagnósticos" (FONTES §6) ficou fora da
+    // fala até ser conferida no IBGE.
+    id: 'problem', titulo: 'Problema', seg: 30, rubrica: ['E3', 'I1', 'I4'], status: 'pronta',
     beats: [
       { id: 'problem.scope', rotulo: 'Recorte', seg: 12,
-        fala: 'Nosso foco são crianças autistas de cinco a nove anos, especialmente da escola pública, que têm acesso limitado à mediação pedagógica individualizada.' },
+        fala: 'O desafio da aprendizagem matemática no Brasil é amplo. Nosso foco está nas crianças autistas de cinco a nove anos, especialmente da escola pública.' },
       { id: 'problem.barriers', rotulo: 'Barreiras', seg: 18,
-        fala: 'A dificuldade não se resume ao conteúdo: enunciados, quantidade de estímulos e nível de abstração podem exigir estratégias diferentes de ensino. Por isso, não basta oferecer o mesmo exercício a todos.' },
+        fala: 'No Pará, as matrículas de estudantes com TEA na rede estadual mais que triplicaram entre 2020 e 2025. Como apoiar quem ensina essas crianças, respeitando suas diferenças?' },
     ],
   },
   {
@@ -39,16 +43,17 @@ export const CATALOG = [
     ],
   },
   {
-    // CONCORRENTES.md sugere uma 2ª batida `innovation.position` — decisão
-    // pendente com a equipe (ver docs/IMPLEMENTACAO.md); não incluída ainda.
-    id: 'innovation', titulo: 'Inovação', seg: 25, rubrica: ['C1', 'C2', 'C3'], status: 'esboco',
+    // Divisão em duas batidas aprovada pela equipe no P2 (CONCORRENTES.md §5).
+    id: 'innovation', titulo: 'Inovação', seg: 25, rubrica: ['C1', 'C2', 'C3'], status: 'pronta',
     beats: [
-      { id: 'innovation.compare', rotulo: 'Comparativo', seg: 25,
-        fala: 'Encontramos soluções que resolvem partes do problema, como aplicativos de atividades e tutoria individual. Nossa proposta é reunir aprendizagem matemática adaptada, mediação humana e acompanhamento familiar em um mesmo fluxo, pensado para o contexto da escola pública.' },
+      { id: 'innovation.compare', rotulo: 'Alternativas', seg: 11,
+        fala: 'Já existem boas soluções: a Matific para matemática, a Jade para educação inclusiva e a tutoria para acompanhamento individual.' },
+      { id: 'innovation.position', rotulo: 'Posicionamento', seg: 14,
+        fala: 'Nossa proposta parte de um recorte específico: crianças autistas de cinco a nove anos, sobretudo na escola pública. A partir da escuta de especialistas, construímos um fluxo de matemática em que o mediador decide como apoiar cada criança. Agora vamos mostrar como ele funciona.' },
     ],
   },
   {
-    id: 'product', titulo: 'Produto', seg: 15, rubrica: ['P1', 'I3'], status: 'esboco',
+    id: 'product', titulo: 'Produto', seg: 15, rubrica: ['P1', 'I3'], status: 'pronta',
     beats: [
       { id: 'product.ecosystem', rotulo: 'Ecossistema', seg: 15,
         fala: 'Essa proposta conecta três experiências: o tutor planeja e medeia, a criança aprende e a família acompanha. Vamos mostrar como esse ciclo acontece.' },

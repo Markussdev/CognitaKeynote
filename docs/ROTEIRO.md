@@ -45,7 +45,10 @@ Pendência crítica: não inventar falas de entrevistados, número de participan
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela (evidência/contexto) |
 |---|---|---|
-| innovation.compare / 0–25s | Encontramos soluções que resolvem partes do problema, como aplicativos de atividades e tutoria individual. Nossa proposta é reunir aprendizagem matemática adaptada, mediação humana e acompanhamento familiar em um mesmo fluxo, pensado para o contexto da escola pública. | Comparativo compacto e verificável: apps comuns, Jade, tutor particular, Cognita. Manter critérios e rótulos; diferenciar proposta de funcionalidade já entregue. |
+| innovation.compare / 0–11s | Já existem boas soluções: a Matific para matemática, a Jade para educação inclusiva e a tutoria para acompanhamento individual. | Três alternativas com suas ênfases e méritos documentados; rótulos descrevem ênfases, não limites exclusivos. Rodapé: fontes oficiais. |
+| innovation.position / 11–25s | Nossa proposta parte de um recorte específico: crianças autistas de cinco a nove anos, sobretudo na escola pública. A partir da escuta de especialistas, construímos um fluxo de matemática em que o mediador decide como apoiar cada criança. Agora vamos mostrar como ele funciona. | As alternativas recuam (continuam visíveis); Cognita com três eixos (Matemática inicial / TEA 5–9 / Mediação humana) e foco na escola pública. Sem Venn de exclusividade. |
+
+Divisão em duas batidas aprovada pela equipe no P2 (29/11/2026), conforme CONCORRENTES.md §5; duração total da cena mantida em 25s.
 
 ## 05 — product (15s)
 

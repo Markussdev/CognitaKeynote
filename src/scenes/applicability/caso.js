@@ -7,6 +7,9 @@
 // NÃO tem nível de suporte TEA; as decisões de ajuste partem das
 // preferências individuais registradas, e quem decide é o adulto.
 
+import { MOLDES_REGISTRO } from '../../demo/moldes-registro.js'
+import { composeFamilySummary, fraseAtividades } from '../../demo/registro-sessao.js'
+
 export const CASO = {
   crianca: {
     nome: 'Lia',
@@ -57,4 +60,19 @@ export const CASO = {
 
   // Larguras (px de palco) de cada vista dentro da janela do tutor.
   layout: { perfilW: 1458, wizardW: 790, registroW: 790 },
+}
+
+// Devolutiva que a família recebe neste caso: a MESMA composição
+// determinística do Hub (sessoes.js → composeFamilySummary). Usada pela
+// Aplicabilidade e pela revelação do produto.
+export function devolutivaDoCaso() {
+  const molde = MOLDES_REGISTRO[CASO.atividade.molde]
+  const temaLabel = molde.temas.find((t) => t.id === CASO.atividade.tema)?.label || ''
+  return composeFamilySummary({
+    nome: CASO.crianca.nome,
+    atividadeFrase: fraseAtividades([molde.tituloPadrao(temaLabel)]),
+    participacao: CASO.registro.participacao,
+    apoio: CASO.registro.apoio,
+    resultado: CASO.registro.resultado,
+  })
 }
