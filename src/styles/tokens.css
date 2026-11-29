@@ -1,0 +1,91 @@
+/* ============================================================
+   COGNITA KEYNOTE — TOKENS
+   Extraídos do Cognita Hub (checkout local, branch
+   redesign/noite-maracaja, 29/11/2026). Cada grupo diz de onde veio.
+   Não importar CSS global do Hub: só valores.
+
+   Origem:
+   - css/workspace-shell.css (.ws-shell) — paleta Noite Maracajá das
+     telas internas (tutor, família, perfil).
+   - css/brand-surface.css (:root, .surface-night) — superfície noite.
+   - css/tokens.css (:root) — semânticas de status.
+   - pages/modo-crianca.html (<style> :root) — identidade própria da
+     casca infantil (o Hub mantém o Modo Criança com tokens dele).
+   - Escala de palco (1920×1080), movimento e espaçamento: da keynote
+     (CLAUDE.md §4), não existem no Hub.
+   ============================================================ */
+
+:root {
+  /* ---- Noite Maracajá (workspace-shell.css) ---- */
+  --c-ameixa: #290B30;
+  --c-maracaja: #59104E;
+  --c-maracaja-hover: #6B1660;
+  --c-ouro: #FFB62C;
+  --c-ouro-claro: #ffd27a;       /* dourado legível sobre o escuro */
+  --c-ouro-txt: #7a4f00;         /* dourado legível sobre o claro */
+  --c-ouro-soft: #FFF3DA;
+  --c-lavanda: #EADCF4;
+  --c-lavanda-soft: #F5EEF9;
+  --c-rosa-soft: #F9E8F1;
+  --c-rosa-txt: #8c2a5f;
+  --c-on-dark: #ead9e7;
+  --c-on-dark-soft: rgba(234, 220, 244, .7);
+  --c-canvas: #F7F5F8;           /* fundo da área de trabalho */
+  --c-card: #FFFFFF;
+  --c-ink: #2a1530;
+  --c-ink-soft: #57455c;
+  --c-line: rgba(41, 11, 48, .09);
+  --c-line-2: rgba(41, 11, 48, .16);
+
+  /* ---- Superfície noite (brand-surface.css) ---- */
+  --c-night: #270322;
+  --rgb-glow-warm: 255, 160, 10;
+  --rgb-glow-cool: 98, 4, 78;
+
+  /* ---- Status (tokens.css) ---- */
+  --c-ok: #1c7c54;
+  --c-ok-soft: #e8f2ed;
+  --c-warn: #b3590a;
+  --c-warn-soft: #fbf0e6;
+  --c-bad: #a3123a;
+
+  /* ---- Casca infantil (modo-crianca.html) ---- */
+  --kid-ink: #2d1739;
+  --kid-ink-soft: #5b4a58;
+  --kid-paper: #f7f4ee;
+  --kid-brand: #141162;
+  --kid-brand-deep: #3b0a35;
+  --kid-accent: #ffa800;
+
+  /* ---- Tipografia ----
+     Atkinson Hyperlegible (corpo) e Baloo 2 (títulos) são as fontes do
+     Hub; aqui vêm de @fontsource (arquivos locais, licença OFL), nunca do
+     Google Fonts. */
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Baloo 2", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* Escala de palco (px no palco lógico 1920×1080) */
+  --t-hero: 104px;      /* número/título de impacto */
+  --t-title: 72px;      /* título de cena */
+  --t-h2: 52px;
+  --t-lead: 40px;       /* texto essencial grande */
+  --t-body: 32px;       /* texto essencial mínimo */
+  --t-label: 26px;      /* rótulos de interface ampliada */
+  --t-meta: 22px;       /* metadado discreto (selo de demonstração) */
+
+  /* ---- Espaço e forma ---- */
+  --safe-x: 96px;       /* área segura horizontal */
+  --safe-y: 64px;
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --shadow-win: 0 2px 6px rgba(20, 4, 24, .18), 0 40px 90px -40px rgba(10, 0, 14, .8);
+  --shadow-card: 0 1px 2px rgba(41, 11, 48, .05), 0 12px 28px -18px rgba(41, 11, 48, .22);
+
+  /* ---- Movimento (referência 300–700 ms, STORYBOARD.md) ----
+     Os mesmos valores em JS ficam em src/engine/timeline.js (MOTION). */
+  --dur-fast: 280ms;
+  --dur-base: 520ms;
+  --dur-slow: 700ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}

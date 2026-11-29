@@ -1,0 +1,252 @@
+{
+  "status": "conditional_projection_not_actual",
+  "source": {
+    "workbook": "Fluxo de caixa — Cognita Hub (1).xlsx",
+    "sheet": "Fluxo 12 meses",
+    "range": "B14:M26",
+    "assumptions": "Premissas!A2:C32"
+  },
+  "assumptions": {
+    "familyMonthlyPrice": 39.9,
+    "schoolStarterMonthlyPrice": 399,
+    "schoolGrowthMonthlyPrice": 699,
+    "initialFamilies": 10,
+    "netNewFamiliesPerMonth": 10,
+    "initialSchools": 1,
+    "newSchoolEveryMonths": 2,
+    "initialCash": 0,
+    "webOnly": true,
+    "gatewayPercent": 3.99,
+    "gatewayFixedPerCharge": 0.39,
+    "taxPercentScenario": 6,
+    "reservePercentOfPositiveOperatingResult": 10,
+    "tutorCostOutsideCashFlow": true,
+    "sponsorshipConfirmed": false,
+    "fxBRLPerUSD": 5.87,
+    "fxReferenceDate": "2026-11-19"
+  },
+  "costs": {
+    "supabase": 146.75,
+    "vercel": 117.4,
+    "resend": 117.4,
+    "domainMonthlyEquivalent": 3.33,
+    "webAndEmail": 384.88,
+    "operatingProvisionEstimate": 1000,
+    "monthlyTotal": 1384.88,
+    "tutorHourlyReferenceExcludingCharges": 25.65
+  },
+  "breakEven": {
+    "familiesOnly": 39,
+    "schoolsOnly": 4,
+    "monthlyPositiveMonth": 3,
+    "cumulativePositiveMonth": 4,
+    "minimumFundingForModeledDeficit": 986.55
+  },
+  "annual": {
+    "grossRevenue": 47880,
+    "gateway": 2230.99,
+    "tax": 2872.8,
+    "fixedCosts": 16618.6,
+    "reserve": 2714.42,
+    "accumulatedBalanceAfterReserve": 23443.19
+  },
+  "months": [
+    {
+      "month": 1,
+      "schools": 1,
+      "families": 10,
+      "schoolRevenue": 399,
+      "familyRevenue": 399,
+      "grossRevenue": 798,
+      "gateway": 36.13,
+      "tax": 47.88,
+      "fixedCosts": 1384.88,
+      "reserve": 0,
+      "monthlyResult": -670.89,
+      "accumulatedBalance": -670.89
+    },
+    {
+      "month": 2,
+      "schools": 1,
+      "families": 20,
+      "schoolRevenue": 399,
+      "familyRevenue": 798,
+      "grossRevenue": 1197,
+      "gateway": 55.95,
+      "tax": 71.82,
+      "fixedCosts": 1384.88,
+      "reserve": 0,
+      "monthlyResult": -315.65,
+      "accumulatedBalance": -986.55
+    },
+    {
+      "month": 3,
+      "schools": 2,
+      "families": 30,
+      "schoolRevenue": 798,
+      "familyRevenue": 1197,
+      "grossRevenue": 1995,
+      "gateway": 92.08,
+      "tax": 119.7,
+      "fixedCosts": 1384.88,
+      "reserve": 39.83,
+      "monthlyResult": 358.5,
+      "accumulatedBalance": -628.04
+    },
+    {
+      "month": 4,
+      "schools": 2,
+      "families": 40,
+      "schoolRevenue": 798,
+      "familyRevenue": 1596,
+      "grossRevenue": 2394,
+      "gateway": 111.9,
+      "tax": 143.64,
+      "fixedCosts": 1384.88,
+      "reserve": 75.36,
+      "monthlyResult": 678.22,
+      "accumulatedBalance": 50.17
+    },
+    {
+      "month": 5,
+      "schools": 3,
+      "families": 50,
+      "schoolRevenue": 1197,
+      "familyRevenue": 1995,
+      "grossRevenue": 3192,
+      "gateway": 148.03,
+      "tax": 191.52,
+      "fixedCosts": 1384.88,
+      "reserve": 146.76,
+      "monthlyResult": 1320.81,
+      "accumulatedBalance": 1370.98
+    },
+    {
+      "month": 6,
+      "schools": 3,
+      "families": 60,
+      "schoolRevenue": 1197,
+      "familyRevenue": 2394,
+      "grossRevenue": 3591,
+      "gateway": 167.85,
+      "tax": 215.46,
+      "fixedCosts": 1384.88,
+      "reserve": 182.28,
+      "monthlyResult": 1640.53,
+      "accumulatedBalance": 3011.51
+    },
+    {
+      "month": 7,
+      "schools": 4,
+      "families": 70,
+      "schoolRevenue": 1596,
+      "familyRevenue": 2793,
+      "grossRevenue": 4389,
+      "gateway": 203.98,
+      "tax": 263.34,
+      "fixedCosts": 1384.88,
+      "reserve": 253.68,
+      "monthlyResult": 2283.12,
+      "accumulatedBalance": 5294.62
+    },
+    {
+      "month": 8,
+      "schools": 4,
+      "families": 80,
+      "schoolRevenue": 1596,
+      "familyRevenue": 3192,
+      "grossRevenue": 4788,
+      "gateway": 223.8,
+      "tax": 287.28,
+      "fixedCosts": 1384.88,
+      "reserve": 289.2,
+      "monthlyResult": 2602.83,
+      "accumulatedBalance": 7897.46
+    },
+    {
+      "month": 9,
+      "schools": 5,
+      "families": 90,
+      "schoolRevenue": 1995,
+      "familyRevenue": 3591,
+      "grossRevenue": 5586,
+      "gateway": 259.93,
+      "tax": 335.16,
+      "fixedCosts": 1384.88,
+      "reserve": 360.6,
+      "monthlyResult": 3245.42,
+      "accumulatedBalance": 11142.88
+    },
+    {
+      "month": 10,
+      "schools": 5,
+      "families": 100,
+      "schoolRevenue": 1995,
+      "familyRevenue": 3990,
+      "grossRevenue": 5985,
+      "gateway": 279.75,
+      "tax": 359.1,
+      "fixedCosts": 1384.88,
+      "reserve": 396.13,
+      "monthlyResult": 3565.14,
+      "accumulatedBalance": 14708.02
+    },
+    {
+      "month": 11,
+      "schools": 6,
+      "families": 110,
+      "schoolRevenue": 2394,
+      "familyRevenue": 4389,
+      "grossRevenue": 6783,
+      "gateway": 315.88,
+      "tax": 406.98,
+      "fixedCosts": 1384.88,
+      "reserve": 467.53,
+      "monthlyResult": 4207.73,
+      "accumulatedBalance": 18915.75
+    },
+    {
+      "month": 12,
+      "schools": 6,
+      "families": 120,
+      "schoolRevenue": 2394,
+      "familyRevenue": 4788,
+      "grossRevenue": 7182,
+      "gateway": 335.7,
+      "tax": 430.92,
+      "fixedCosts": 1384.88,
+      "reserve": 503.05,
+      "monthlyResult": 4527.45,
+      "accumulatedBalance": 23443.19
+    }
+  ],
+  "sensitivityIllustrative": {
+    "flatTaxPercent": 15.5,
+    "accumulatedBalanceAfterReserve": 19330.5,
+    "reserve": 2278.51,
+    "cumulativePositiveMonth": 5,
+    "familiesOnlyBreakEven": 44,
+    "schoolsOnlyBreakEven": 5,
+    "note": "Recalculated with same assumptions and flat 15.5% tax; not fiscal advice; does not incorporate payroll or tutors."
+  },
+  "risks": [
+    {
+      "id": "R01",
+      "score": 64,
+      "label": "Dependência de professores voluntários ou parceiros"
+    },
+    {
+      "id": "R08",
+      "score": 63,
+      "label": "Dependência de um único parceiro ou financiador"
+    }
+  ],
+  "warnings": [
+    "Preços e crescimento são hipóteses, não vendas confirmadas.",
+    "Alíquota de 6% condicionada ao enquadramento; folha exigida para Fator R não demonstrada no fluxo.",
+    "Tutoria paga fora do caixa depende de financiamento ou mediação institucional; patrocínio não contratado.",
+    "Custo fixo web não inclui lojas mobile, encargos de tutoria ou custos variáveis.",
+    "Saldo inicial zero produz déficit; prever capital de giro e margem.",
+    "Não afirmar capacidade de mil usuários como testada."
+  ]
+}

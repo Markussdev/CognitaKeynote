@@ -1,0 +1,59 @@
+# Cognita Keynote — Inventário de assets
+
+Atualizado em 29/11/2026. Pasta única e plana: `cognita-keynote/assets/` (sem subpastas, sem `public/`).
+
+## Como os assets entram no build
+
+- `src/assets.js` importa `assets/*` com `import.meta.glob` (Vite). Em dev, os arquivos são servidos direto. No build, cada um vira `dist/assets/<nome>-<hash>.<ext>`.
+- Uso no código: `asset('nome-do-arquivo.ext')`. Se o arquivo faltar, `asset()` lança um erro com o nome.
+- A lista de arquivos exigidos fica em `src/assets-required.js`. O `npm test` confere essa lista contra o disco, verifica se a pasta continua plana e se nenhum arquivo passa de 2 MB.
+- Fontes: `@fontsource/atkinson-hyperlegible` e `@fontsource/baloo-2` (npm, licença SIL OFL 1.1). São empacotadas no build. Não usamos Google Fonts nem CDN.
+- Para regenerar as cópias vindas do Hub, rode `node scripts/consolidar-assets.mjs`. O script lê `../cognita-hub`, grava somente em `assets/` e usa o `sharp` já instalado no Hub.
+
+## Em uso (cena applicability)
+
+| Arquivo em `assets/` | Origem | Tratamento | Uso | Autorização |
+|---|---|---|---|---|
+| `atividade-dino-0.webp` … `atividade-dino-7.webp` | `cognita-hub/assets - Atividades/dinossauro.png` … `dinossauro7.png` (1254 px) | WebP com 360 px de largura, q90 (~13 KB cada) | Tema "dinossauros" do molde contar (casca infantil) | Asset do próprio produto |
+| `mascote-gato-matematico.webp` | `cognita-hub/public/assets/gatomatematico-sem-fundo.png` | WebP 560 px | Acolhimento do Modo Criança | Marca/mascote do produto |
+| `mascote-gato-plaquinha.webp` | `cognita-hub/public/assets/gato-plaquinha.png` | WebP 560 px | Mascote no topo da casca | Marca/mascote do produto |
+| `cognita-icone.webp` | `cognita-hub/public/assets/logo-icon-transparent.png` | WebP 256 px | Topo do painel da família; favicon | Marca do produto |
+| `emblema-contar.webp` | `cognita-hub/public/assets/trilha/emblemas/contar.webp` | Cópia sem alteração | Reservado para o card "Experiência" (ainda não visível) | Asset do produto |
+| `cognita-logo-horizontal-trim.png` | Já estava na pasta; é idêntico (md5) a `cognita-hub/public/assets/brand/cognita-logo-horizontal-trim.png` | Original | Rail do workspace do tutor | Marca do produto |
+| `rosetas-maracaja (1).svg` | Já estava na pasta; é idêntico a `cognita-hub/public/assets/brand/rosetas-maracaja.svg` | Original, sem renomear | Textura discreta do rail (só sobre o fundo ameixa, nunca atrás de texto essencial) | Marca do produto |
+
+## Já na pasta, ainda sem uso (cenas futuras)
+
+| Arquivo | Provável cena | Pendência |
+|---|---|---|
+| `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | intro, closing | Existe uma versão recortada no Hub (`cforce-emblema-trim.png`, 211×288). Decidir qual usar. |
+| `ruaké.jpg` (1280×597) | validation.listen | Confirmar a autorização de imagem das pessoas. O VALIDACAO.md cita `validacao-ruake-*.png` "do ZIP", que **não estão no disco**. Ver qual é a foto principal e qual é a coletiva. |
+| `equiep.jpg` (1280×597) | intro ou closing | Autorização de imagem. O nome tem um erro de digitação ("equiep"). Proposta: criar uma cópia ASCII `equipe-cforce.jpg` quando for usada. |
+| `EspaçoNatividade.jpg` (1600×899) | validation.learning2 | Ocultar o código da sala, URLs e controles do Meet (recorte via CSS). Autorização. |
+
+## Candidatos no Hub, não copiados (escolher quando a cena for construída)
+
+- `public/assets/trilha/mascote/{guia,planejar,comemorar}.webp` (480 px): mediação/encerramento.
+- `public/assets/mascot-hero-wave.png`, `apps/mobile/src/assets/mascot/astronaut-explore.webp`: intro/closing (o mascote só entra se a equipe quiser; na home ele saiu do hero).
+- `apps/mobile/src/assets/cap1/*`, `apps/mobile/src/assets/space/*`: trilha infantil (cena product).
+- `public/assets/public-shots/*.png`: **não usar como prova de funcionalidade.** São ilustrações de marketing e divergem do código atual. Exemplos: "O que ajudou durante a atividade?" e "Pista visual / Instrução curta" não existem no registro de sessão real. Também usam o nome "Mateus", que o ROADMAP pede para confirmar como fictício.
+- `public/assets/mundo-senai/desafio.png`: arte oficial do Desafio Liga Jovem, sem alteração. `qrcode.jpg` **não** entra (CLAUDE.md: sem QR codes).
+
+## Encontrados fora do workspace (não copiados)
+
+Ficam em `C:\Users\marku\Downloads`. Confirmar com o humano antes de trazer qualquer um. A pasta também tem documentos pessoais, que não entram na keynote.
+
+| Arquivo | Possível uso |
+|---|---|
+| `Cognita-Tutor-22s-sem-OBS.mp4`, `Cognita-Responsavel-sem-OBS.mp4`, `Cognita-Tutor-cortado.mp4` | Só backup opcional de contingência (CLAUDE.md §10). A demo principal é programada. |
+| `Regulamento Desafio Liga Jovem - 4ª Edição V1.pdf` | Confirmar o tempo oficial do pitch (a meta de 5:00 vem do planejamento). |
+| `Badges_HT_SESI_SENAI.pdf`, `SENAI - HT.pdf` | Possível fonte de logos SENAI/SESI. Só usar com autorização e sem sugerir parceria. |
+| `Fluxo de caixa — Cognita Hub (1).xlsx`, `Declaracao_de_Escopo_-_F1_AMZ_v2.2 (1).docx` | Fontes do FINANCEIRO.md / `finance.json` (cena finance e defesa). |
+
+## Faltando (registrar quando chegar)
+
+- Logos SENAI/SESI e Liga Jovem **autorizados**, em arquivo (não baixar da internet).
+- Fotos das apresentações do Mundo SENAI, se houver.
+- Autorização de uso das fotos de adultos: Ruaké/UFPA, Espaço Natividade e equipe.
+- Os quatro arquivos `validacao-*.png` citados no VALIDACAO.md §5.
+- Matriz de riscos (`matriz de riscos v1.xlsx`), citada no FINANCEIRO.md, para o modo defesa.

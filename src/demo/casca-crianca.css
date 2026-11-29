@@ -1,0 +1,178 @@
+/* ============================================================
+   CASCA DO MODO CRIANÇA — cópia escopada do <style> de
+   cognita-hub/pages/modo-crianca.html + estilos injetados de
+   js/pages/moldes/contar.js (commit cccb0e6).
+   Mesmas classes, cores, raios e tamanhos (em px CSS do aparelho).
+   Adaptações para o palco, todas marcadas com [keynote]:
+   - escopo `.casca` (nada global);
+   - `position: fixed` → `absolute` (a casca vive dentro do aparelho);
+   - tamanhos que dependiam de vw/dvh viram o valor máximo fixo;
+   - reserva de altura do molde 320px → 240px para caber no palco;
+   - o aparelho é ampliado com `zoom` (layout nítido, sem borrão).
+   ============================================================ */
+
+.casca {
+  --ink: var(--kid-ink); --ink-soft: var(--kid-ink-soft);
+  --paper: var(--kid-paper);
+  --brand: var(--kid-brand); --brand-deep: var(--kid-brand-deep); --accent: var(--kid-accent);
+  --ok: #1c7c54; --ok-soft: #e8f2ed;
+  --warn: #b3590a; --warn-soft: #fbf0e6;
+  --bad: #a3123a; --bad-soft: rgba(163,18,58,.08);
+  --hold-ms: 550ms;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: normal;
+  text-align: left;
+}
+.casca *, .casca *::before, .casca *::after { margin: 0; padding: 0; }
+.casca svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.casca .stage {
+  position: relative;
+  height: 100%;                         /* [keynote] era min-height: 100dvh */
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 14% 16%, rgba(122,108,255,.11), transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(122,108,255,.07), transparent 34%),
+    radial-gradient(circle at 82% 86%, rgba(255,168,0,.07), transparent 38%),
+    var(--paper);
+}
+.casca .stage-top {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+.casca .mascote-mini { width: 52px; height: 52px; }
+.casca .mascote-mini img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(20,17,98,.18)); }
+.casca .mission-badge {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--font-display); font-weight: 700; font-size: .82rem;
+  color: var(--brand); background: #fff; border: 1px solid rgba(20,17,98,.12);
+  border-radius: 999px; padding: 6px 16px; white-space: nowrap;
+}
+.casca .adult-btn {
+  position: relative; width: 48px; height: 48px; border-radius: 50%;
+  background: #fff; border: 1px solid rgba(20,17,98,.14); color: var(--ink-soft);
+  display: grid; place-items: center; cursor: pointer;
+}
+.casca .adult-btn svg { width: 20px; height: 20px; }
+.casca .adult-btn-ring { position: absolute; inset: -3px; width: 54px; height: 54px; pointer-events: none; }
+.casca .adult-btn-ring circle {
+  fill: none; stroke: var(--accent); stroke-width: 3;
+  stroke-dasharray: 119; stroke-dashoffset: 119;
+  transform: rotate(-90deg); transform-origin: center;
+}
+.casca .adult-btn.holding .adult-btn-ring circle { transition: stroke-dashoffset var(--hold-ms) linear; stroke-dashoffset: 0; }
+
+.casca .stage-instruction {
+  flex-shrink: 0; text-align: center;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.4rem;                     /* [keynote] era clamp(1.05rem, 2.4vw, 1.4rem) */
+  color: var(--brand-deep);
+  padding: 6px 24px 0; min-height: 2.4em;
+  display: flex; align-items: center; justify-content: center; border-radius: 14px;
+}
+.casca .stage-center {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px 24px;
+}
+.casca .panel { display: none; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 560px; width: 100%; }
+.casca .panel[data-active] { display: flex; }
+.casca .panel-mascote { width: 112px; height: 112px; }
+.casca .panel-mascote img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(20,17,98,.18)); }
+.casca .panel-mascote-rest img { opacity: .82; }
+.casca .panel-title { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; color: var(--brand-deep); line-height: 1.25; }
+.casca .panel-title-sm { font-size: 1.3rem; }
+.casca .panel-fala { font-size: 1rem; color: var(--ink-soft); line-height: 1.55; max-width: 42ch; }
+.casca .panel-fala-sm { font-size: .86rem; max-width: 34ch; }
+.casca .mission-pill {
+  font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+  color: var(--brand-deep); background: rgba(122,108,255,.10);
+  border: 1px solid rgba(20,17,98,.12); border-radius: 999px; padding: 8px 18px;
+}
+.casca .mold-slot {
+  width: 100%;
+  min-height: 240px;                     /* [keynote] era 320px */
+  display: flex; align-items: center; justify-content: center;
+}
+.casca .feedback-icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; }
+.casca .feedback-icon svg { width: 36px; height: 36px; }
+.casca .feedback-icon.acerto { background: var(--ok-soft); color: var(--ok); }
+.casca .feedback-icon.dificuldade { background: var(--warn-soft); color: var(--warn); }
+
+.casca .stage-footer {
+  flex-shrink: 0; display: flex; gap: 12px; justify-content: center;
+  padding: 14px 24px 18px;
+}
+.casca .btn-primary, .casca .btn-secondary {
+  min-height: 60px; min-width: 140px; padding: 0 30px; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  border: none; cursor: pointer;
+}
+.casca .btn-primary { background: var(--accent); color: #3a2400; box-shadow: 0 4px 14px rgba(255,168,0,.32); }
+.casca .btn-secondary { background: #fff; color: var(--ink-soft); border: 1px solid rgba(20,17,98,.16); }
+
+/* Folha do adulto — [keynote] fixed → absolute; abrir/fechar (opacidade do
+   fundo e deslocamento da folha) é aplicado pelo JS a partir do estado,
+   para a timeline e o estado final nunca disputarem a mesma propriedade. */
+.casca .sheet-backdrop { position: absolute; inset: 0; background: rgba(35,2,32,.32); pointer-events: none; z-index: 40; }
+.casca .adult-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px;
+  background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -14px 40px rgba(35,2,32,.18);
+  padding: 8px 22px 22px; z-index: 41;
+}
+.casca .sheet-handle { width: 40px; height: 4px; background: rgba(20,17,98,.18); border-radius: 99px; margin: 8px auto 14px; }
+.casca .sheet-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--brand-deep); text-align: center; }
+.casca .sheet-sub { font-size: .82rem; color: var(--ink-soft); text-align: center; margin-top: 3px; margin-bottom: 14px; }
+.casca .sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+.casca .sheet-action {
+  min-height: 52px; border-radius: 14px; border: 1px solid rgba(20,17,98,.14); background: #fff;
+  display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  font-weight: 700; font-size: .92rem; color: var(--ink); cursor: pointer; text-align: left;
+}
+.casca .sheet-action svg { width: 18px; height: 18px; color: var(--ink-soft); flex-shrink: 0; }
+.casca .sheet-action-bad { color: var(--bad); border-color: rgba(163,18,58,.25); }
+.casca .sheet-action-bad svg { color: var(--bad); }
+.casca .sheet-sep { height: 1px; background: rgba(20,17,98,.1); margin: 6px 0; }
+.casca .sheet-close { width: 100%; min-height: 46px; margin-top: 14px; background: none; border: none; color: var(--ink-soft); font-weight: 700; }
+/* [keynote] destaque da escolha do adulto (equivale ao :hover/toque real) */
+.casca .sheet-action.is-chosen { background: rgba(255,168,0,.14); border-color: var(--accent); }
+
+/* Molde contar (estilos injetados por contar.js no Hub) */
+.casca .molde-contar { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.casca .molde-contar-contador {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+  color: var(--brand-deep); background: #fff; border: 1px solid rgba(20,17,98,.14);
+  border-radius: 999px; padding: 7px 20px;
+}
+.casca .molde-contar-contador.completo { color: var(--ok); border-color: rgba(28,124,84,.3); background: var(--ok-soft); }
+.casca .molde-contar-grade { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 460px; }
+.casca .molde-contar-item {
+  position: relative; width: 92px; height: 92px; border-radius: 24px;
+  background: #fff; border: 2px solid rgba(20,17,98,.12);
+  display: grid; place-items: center; cursor: pointer; padding: 10px;
+}
+.casca .molde-contar-item img { width: 100%; height: 100%; object-fit: contain; }
+.casca .molde-contar-item.contado { border-color: var(--ok); background: var(--ok-soft); }
+.casca .molde-contar-badge {
+  position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ok); color: #fff; font-family: var(--font-display); font-weight: 800;
+  font-size: .8rem; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(28,124,84,.35);
+}
+/* Em ação (avanço animado) o "pop" real do molde volta; o estado final não depende dele. */
+.casca.is-live .molde-contar-item.contado { animation: casca-pop .3s ease; }
+@keyframes casca-pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* = Hub "trava sensorial", mas seguindo a decisão de movimento da keynote
+   (sistema ou ?motion=), marcada em <html data-motion> por src/main.js. */
+[data-motion="reduced"] .casca *, [data-motion="reduced"] .casca *::before, [data-motion="reduced"] .casca *::after { transition: none !important; animation: none !important; }

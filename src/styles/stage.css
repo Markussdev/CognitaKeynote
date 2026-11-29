@@ -1,0 +1,102 @@
+/* Palco lógico 1920×1080, escalado por src/engine/viewport.js.
+   Fora do palco: letterbox preto (projetores com outra proporção). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+#stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: var(--c-night);
+  cursor: none;          /* nada de ponteiro do sistema no telão */
+  user-select: none;
+}
+#stage.show-cursor { cursor: default; }
+
+/* Cada cena vive numa camada; a troca entre cenas é um crossfade de camadas. */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Fundo de palco padrão: noite com brilhos nos cantos, longe do texto
+   (brand-surface.css, versão "wide": área central calma). */
+.stage-night {
+  background-color: var(--c-night);
+  background-image:
+    radial-gradient(900px 620px at -6% 108%, rgba(var(--rgb-glow-cool), .95) 0%, rgba(var(--rgb-glow-cool), 0) 70%),
+    radial-gradient(760px 520px at 104% -10%, rgba(var(--rgb-glow-cool), .75) 0%, rgba(var(--rgb-glow-cool), 0) 70%),
+    radial-gradient(520px 360px at 103% 112%, rgba(var(--rgb-glow-warm), .32) 0%, rgba(var(--rgb-glow-warm), 0) 72%);
+}
+
+/* Tela preta (tecla B). Acima de tudo, inclusive do selo. */
+#blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) linear;
+}
+#blackout.on { opacity: 1; }
+
+/* Selo discreto de honestidade da demo. */
+.demo-seal {
+  position: absolute;
+  right: var(--safe-x);
+  top: 52px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 220, 244, .22);
+  background: rgba(255, 255, 255, .06);
+  color: var(--c-on-dark-soft);
+  font-size: var(--t-meta);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.demo-seal::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-ouro);
+}
+
+/* Aviso de ambiente de operação (só aparece no modo de depuração ?debug). */
+.debug-hud {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  z-index: 90;
+  font: 700 18px/1.3 ui-monospace, Consolas, monospace;
+  color: rgba(255, 255, 255, .7);
+  background: rgba(0, 0, 0, .5);
+  padding: 6px 10px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+[data-motion="reduced"] #blackout { transition: none; }
