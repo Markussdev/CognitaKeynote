@@ -1,0 +1,118 @@
+/* Cena finance — 4 composições sobre o palco noite. Cores de série:
+   ouro = software/licença/positivo; lavanda = mediação humana;
+   rosa = negativo. Nada de cards em grade. */
+
+.fx { position: absolute; inset: 0; --fx-lav: #d9c3ea; --fx-neg: #f19ab2; --fx-pos: #9fe0bf; }
+.fx-cmp, .fx-mod, .fx-cst, .fx-cash { position: absolute; inset: 0; }
+.fx-k { top: 140px; }
+
+/* ── 1. Comparativo ─────────────────────────────────────────────── */
+.fx-row { position: absolute; left: var(--safe-x); width: 1728px; }
+.fx-row-lbl { margin: 0 0 20px; font-size: 34px; color: var(--c-on-dark); }
+.fx-row-lbl b { color: #fff; }
+.fx-line { display: flex; align-items: center; gap: 32px; }
+.fx-bar { flex-shrink: 0; height: 96px; border-radius: 20px; transform-origin: 0 50%; }
+.fx-bar--ouro { background: linear-gradient(90deg, var(--c-ouro) 0%, var(--c-ouro-claro) 100%); }
+.fx-bar--lavanda { background: linear-gradient(90deg, #c4a3dc 0%, var(--c-lavanda) 100%); }
+.fx-val { margin: 0; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
+.fx-val b { margin-right: 12px; font-family: var(--font-display); font-weight: 700; font-size: 78px; line-height: 1; color: #fff; }
+.fx-row-note { margin: 18px 0 0; font-size: 25px; color: var(--c-on-dark-soft); }
+
+/* ── 2. Modelo de negócio ───────────────────────────────────────── */
+.fx-flows { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.fx-flow { fill: none; stroke-width: 5; stroke-linecap: round; }
+.fx-flow.ouro { stroke: var(--c-ouro); }
+.fx-flow.lavanda { stroke: var(--fx-lav); }
+.fx-flow.proposta { stroke-dasharray: 14 12; stroke-width: 5; stroke-linecap: butt; }
+.fx-flow-lbl {
+  position: absolute; /* centralizado via GSAP xPercent/yPercent (index.js) */
+  padding: 8px 18px;
+  border-radius: 16px;
+  border: 2px solid rgba(217, 195, 234, .55);
+  background: var(--c-night);
+  text-align: center;
+  white-space: nowrap;
+}
+.fx-flow-lbl b { display: block; font-size: 23px; color: #fff; }
+.fx-flow-lbl span { display: block; font-size: 21px; color: var(--fx-lav); }
+.fx-flow-lbl.ouro { border-color: rgba(255, 182, 44, .65); }
+.fx-flow-lbl.ouro span { color: var(--c-ouro-claro); }
+.fx-flow-lbl.proposta { border-style: dashed; }
+
+.fx-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 28px;
+  border-radius: 28px;
+  border: 2px solid rgba(234, 220, 244, .28);
+  background: rgba(255, 255, 255, .06);
+}
+.fx-node b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 37px; line-height: 1.1; color: #fff; white-space: nowrap; }
+.fx-node span { display: block; font-size: 22px; color: var(--c-on-dark-soft); }
+.fx-ico { flex-shrink: 0; width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; background: rgba(234, 220, 244, .16); color: #fff; }
+.fx-ico svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fx-node--escola { border-color: rgba(255, 255, 255, .55); }
+.fx-node--proposta { border-style: dashed; }
+.fx-node--ouro { border-color: var(--c-ouro); background: rgba(255, 182, 44, .12); }
+.fx-node--ouro .fx-ico { background: rgba(255, 182, 44, .2); color: var(--c-ouro-claro); }
+.fx-node--lavanda { border-color: var(--fx-lav); background: rgba(234, 220, 244, .1); }
+.fx-node--crianca { border-color: transparent; background: var(--c-card); box-shadow: var(--shadow-win); }
+.fx-node--crianca b { color: var(--c-ameixa); }
+.fx-node--crianca span { color: var(--c-ink-soft); }
+.fx-node--crianca .fx-ico { background: var(--c-lavanda-soft); color: var(--c-maracaja); }
+.fx-notes { position: absolute; left: var(--safe-x); top: 930px; display: flex; align-items: center; gap: 36px; font-size: 23px; color: var(--c-on-dark-soft); }
+
+/* ── 3. Custos e equilíbrio ─────────────────────────────────────── */
+.fx-total { position: absolute; left: var(--safe-x); top: 196px; margin: 0; font-size: 34px; color: var(--c-on-dark); }
+.fx-total b { margin-right: 16px; font-family: var(--font-display); font-weight: 700; font-size: 112px; line-height: 1; color: #fff; }
+.fx-stack { position: absolute; left: var(--safe-x); top: 352px; width: 1728px; height: 72px; display: flex; gap: 4px; }
+.fx-seg { height: 100%; transform-origin: 0 50%; }
+.fx-seg--ouro { border-radius: 18px 0 0 18px; background: var(--c-ouro); }
+.fx-seg--lavanda { border-radius: 0 18px 18px 0; background: #c4a3dc; }
+.fx-seg-lbls { position: absolute; left: var(--safe-x); top: 446px; width: 1728px; display: flex; }
+.fx-seg-lbls > div { flex-shrink: 0; padding-right: 28px; }
+.fx-seg-lbls b { display: block; font-size: 27px; color: #fff; }
+.fx-seg-lbls span { display: block; margin-top: 4px; font-size: 23px; color: var(--c-on-dark-soft); }
+.fx-sub { position: absolute; left: var(--safe-x); margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.fx-vars { position: absolute; left: var(--safe-x); top: 634px; display: flex; gap: 130px; }
+.fx-vars b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 66px; line-height: 1.05; color: #fff; }
+.fx-vars span { display: block; margin-top: 4px; font-size: 25px; color: var(--c-on-dark); }
+.fx-eq { position: absolute; left: var(--safe-x); top: 858px; display: flex; align-items: center; gap: 30px; }
+.fx-eq-n { margin: 0; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
+.fx-eq-n b { margin-right: 10px; font-family: var(--font-display); font-weight: 700; font-size: 76px; line-height: 1; color: #fff; }
+.fx-dots { display: grid; grid-template-columns: repeat(13, 20px); gap: 8px; }
+.fx-dots span { width: 20px; height: 20px; border-radius: 50%; background: var(--fx-lav); }
+.fx-eq-ou { margin: 0 14px; font-family: var(--font-display); font-weight: 700; font-size: 42px; color: var(--c-ouro-claro); }
+.fx-blocks { display: flex; gap: 12px; }
+.fx-blocks span { width: 56px; height: 56px; border-radius: 14px; background: var(--c-ouro); }
+
+/* ── 4. Caixa ───────────────────────────────────────────────────── */
+.fx-axis, .fx-bars, .fx-months, .fx-res { position: absolute; inset: 0; }
+.fx-grid { position: absolute; left: 262px; right: var(--safe-x); height: 0; border-top: 1px solid rgba(234, 220, 244, .14); }
+.fx-grid span { position: absolute; right: calc(100% + 18px); top: -14px; font-size: 21px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.fx-grid.zero { border-top: 3px solid rgba(255, 255, 255, .8); }
+.fx-grid.zero span { top: -15px; color: #fff; font-weight: 700; }
+.fx-mbar { position: absolute; }
+.fx-mbar.pos { border-radius: 10px 10px 0 0; background: linear-gradient(180deg, var(--c-ouro-claro) 0%, var(--c-ouro) 100%); transform-origin: 50% 100%; }
+.fx-mbar.neg { border-radius: 0 0 10px 10px; background: var(--fx-neg); transform-origin: 50% 0; }
+.fx-months span { position: absolute; top: 778px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: var(--c-on-dark); }
+.fx-rowlbl { position: absolute; left: var(--safe-x); top: 826px; margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.fx-res span { position: absolute; top: 826px; transform: translateX(-50%); padding: 3px 12px; border: 2px solid transparent; border-radius: 999px; font-size: 24px; font-weight: 700; white-space: nowrap; }
+.fx-res .neg { color: var(--fx-neg); }
+.fx-res .pos { color: var(--fx-pos); }
+.fx-res .first { border-color: var(--c-ouro); color: #fff; }
+.fx-call { position: absolute; width: 330px; }
+.fx-call b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1.05; }
+.fx-call span { display: block; margin-top: 6px; font-size: 21px; line-height: 1.3; color: var(--c-on-dark); }
+.fx-call--neg b { color: var(--fx-neg); }
+.fx-call--pos { width: 380px; }
+.fx-call--pos b { color: var(--fx-pos); }
+.fx-call--final { width: auto; text-align: right; }
+.fx-call--final b { font-size: 60px; color: var(--c-ouro-claro); }
+.fx-call--final .res { color: var(--c-ouro-claro); }
+.fx-lead { position: absolute; width: 0; border-left: 2px dashed rgba(234, 220, 244, .5); }
+.fx-lead--h { height: 0; border-left: 0; border-top: 2px dashed rgba(255, 210, 122, .7); }
+.fx-legend { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 918px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 23px; line-height: 1.3; color: var(--c-on-dark-soft); }
+.fx-legend b { color: #fff; }

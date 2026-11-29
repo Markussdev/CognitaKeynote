@@ -20,7 +20,10 @@ npm run smoke        # teste em navegador real sobre o dist (Edge/Chrome headles
 2. No notebook do pitch, dê dois cliques em `iniciar-keynote.cmd`. Ele serve o `dist/` em `http://127.0.0.1:4180/?motion=on` (se a porta estiver ocupada, usa a próxima livre) e abre o navegador.
 3. Pressione **F** para entrar em tela cheia.
 
-Se precisar: `iniciar-keynote.cmd -SemMovimento` (modo estático) ou `iniciar-keynote.cmd -Verificar` (só testa se o servidor sobe).
+Se precisar:
+- `iniciar-keynote.cmd -SemMovimento`: modo estático.
+- `iniciar-keynote.cmd -SemFotos`: Validação sem fotografias, se a autorização de imagem não vier.
+- `iniciar-keynote.cmd -Verificar`: só testa se o servidor sobe.
 
 Não abra o `index.html` com duplo clique (`file://`): módulos ES não funcionam assim.
 
@@ -32,6 +35,11 @@ Não abra o `index.html` com duplo clique (`file://`): módulos ES não funciona
 
 - `#applicability.adapt` abre direto nessa batida (o reload mantém a posição).
 - `?motion=on` / `?motion=off` força animação ou modo estático. O padrão segue o Windows: o notebook do pitch está com "Efeitos de animação" desligados, por isso o atalho usa `?motion=on`.
+- `?fotos=off` troca as fotos da Validação pela composição textual equivalente.
+
+## Cenas prontas
+
+Validação (3 · 45 s), Aplicabilidade (6 · 85 s) e Viabilidade financeira (7 · 60 s). As demais são provisórias. Os números financeiros vêm só de `src/scenes/finance/finance.json`: se uma premissa mudar, regenere o JSON a partir da planilha, sem editar valores à mão.
 - `?debug` mostra um HUD com a batida atual e o cursor do mouse.
 
 ## Documentos

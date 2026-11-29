@@ -35,7 +35,8 @@
   background-size: 300px 300px, auto, auto;
   background-repeat: repeat, no-repeat, no-repeat;
 }
-.win-rail .rail-logo { width: 196px; height: auto; margin: 0 10px 10px; }
+/* Proporção fixa (arquivo 720×233): o layout não salta se a imagem demorar. */
+.win-rail .rail-logo { width: 196px; height: auto; aspect-ratio: 720 / 233; margin: 0 10px 10px; }
 .win-rail .rail-ws {
   display: inline-flex; align-items: center; gap: 10px;
   margin: 0 10px 18px;

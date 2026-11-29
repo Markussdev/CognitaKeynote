@@ -2,27 +2,13 @@
 
 .ap { position: absolute; inset: 0; }
 
-/* Ciclo do produto (docs/PRODUCT.md): CONHECER → ADAPTAR → MEDIAR → OBSERVAR → APRENDER ↺ */
+/* Ciclo do produto: componente compartilhado (src/components/ciclo.*),
+   o mesmo que nasce grande na Validação. Aqui só a posição. */
 .ap-cycle {
   position: absolute;
   left: var(--safe-x);
   top: 50px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1;
-  color: rgba(234, 220, 244, .38);
 }
-.ap-cycle .st { display: inline-flex; align-items: center; gap: 10px; }
-.ap-cycle .st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .7; }
-.ap-cycle .st.on { color: var(--c-ouro-claro); }
-.ap-cycle .st.on::before { background: var(--c-ouro); opacity: 1; box-shadow: 0 0 0 5px rgba(255, 182, 44, .2); }
-.ap-cycle .st.done { color: rgba(234, 220, 244, .78); }
-.ap-cycle .sep { width: 26px; height: 2px; background: rgba(234, 220, 244, .25); }
-.ap-cycle .loop { color: var(--c-ouro); font-size: 36px; margin-left: -4px; }
 
 /* Faixa "do perfil" no passo de adaptação: anotação de palco, fora da UI. */
 .ap-from {

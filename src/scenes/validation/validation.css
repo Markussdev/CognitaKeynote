@@ -1,0 +1,78 @@
+/* Cena validation — evidência fotográfica como protagonista; diagrama e
+   palavras-chave grandes; nada de cards em grade. */
+
+.vx { position: absolute; inset: 0; }
+.vx-escuta, .vx-evolucao, .vx-orient { position: absolute; inset: 0; }
+.vx-k { top: 140px; }
+
+/* Foto e legenda */
+.vx-foto-wrap { position: absolute; }
+.vx-foto { position: relative; overflow: hidden; border-radius: 28px; background: #1c0a21; box-shadow: var(--shadow-win); }
+.vx-foto img { display: block; }
+.vx-foto--texto {
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  padding: 0 64px;
+  border: 2px dashed rgba(234, 220, 244, .3);
+  background: rgba(255, 255, 255, .04);
+  box-shadow: none;
+}
+.vx-foto--texto b { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; color: #fff; }
+.vx-foto--texto span { font-size: 32px; color: var(--c-on-dark); }
+.vx-legenda { position: absolute; }
+.vx-legenda--oculta { display: none; } /* sem foto, o painel textual já traz a legenda */
+.vx-legenda b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: #fff; }
+.vx-legenda span { display: block; margin-top: 4px; font-size: 27px; color: var(--c-on-dark); }
+
+/* ── 1. Escuta ─────────────────────────────────────────────────── */
+.vx-duracao { position: absolute; left: 1296px; top: 250px; }
+.vx-duracao-n { margin: 0; font-size: 40px; line-height: 1.1; color: var(--c-on-dark); }
+.vx-duracao-n b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 184px; line-height: .95; color: var(--c-ouro-claro); }
+.vx-duracao-prev { margin: 28px 0 0; font-size: 32px; color: var(--c-on-dark-soft); }
+.vx-duracao-prev b { color: #fff; }
+.vx-linha { position: absolute; inset: 0; pointer-events: none; }
+.vx-trilho { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 911px; height: 4px; border-radius: 4px; background: rgba(234, 220, 244, .14); }
+.vx-seg { position: absolute; top: 896px; height: 34px; border-radius: 12px; transform-origin: 0 50%; }
+.vx-seg--prev { background: var(--c-ouro); }
+.vx-seg--real { background: rgba(255, 182, 44, .22); border: 2px solid rgba(255, 210, 122, .7); }
+.vx-seg-lbl { position: absolute; top: 846px; margin: 0; font-size: 26px; font-weight: 700; color: #fff; white-space: nowrap; }
+.vx-seg-lbl--prev { color: var(--c-ouro-claro); }
+.vx-ticks span { position: absolute; top: 946px; transform: translateX(-50%); font-size: 22px; color: var(--c-on-dark-soft); }
+.vx-ticks span:first-child { transform: none; }
+.vx-ticks span:last-child { transform: translateX(-100%); }
+.vx-ticks span.prev { color: var(--c-ouro-claro); font-weight: 700; }
+
+/* ── 2. Evolução ───────────────────────────────────────────────── */
+.vx-antes { position: absolute; left: var(--safe-x); top: 246px; }
+.vx-rot { margin: 0 0 20px; font-size: 28px; color: var(--c-on-dark); }
+.vx-rot b { margin-right: 4px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 22px; color: var(--c-on-dark-soft); }
+.vx-rot--ouro b { color: var(--c-ouro-claro); }
+.vx-cadeia { display: flex; align-items: center; gap: 22px; }
+.vx-elo { padding: 16px 30px; border-radius: 18px; border: 2px solid rgba(234, 220, 244, .3); font-size: 32px; font-weight: 700; color: var(--c-on-dark); }
+.vx-seta { font-size: 34px; color: rgba(234, 220, 244, .45); }
+.vx-depois { position: absolute; left: var(--safe-x); top: 480px; }
+.vx-ciclo { --ciclo-fs: 54px; --ciclo-gap: 22px; --ciclo-dot: 16px; --ciclo-sep: 32px; margin-top: 8px; }
+.vx-aprendi { position: absolute; left: var(--safe-x); top: 740px; display: flex; align-items: center; gap: 18px; }
+.vx-aprendi-lbl { margin-right: 10px; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.vx-fonte { position: absolute; left: var(--safe-x); top: 980px; margin: 0; font-size: 21px; color: rgba(234, 220, 244, .5); }
+
+/* ── 3. Orientação ─────────────────────────────────────────────── */
+.vx-recs { position: absolute; left: 1262px; top: 158px; }
+.vx-recs-lbl { margin: 0 0 18px; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.vx-rec { display: flex; align-items: center; gap: 22px; margin: 0; padding: 14px 0; font-family: var(--font-display); font-weight: 700; font-size: 62px; line-height: 1.05; color: #fff; white-space: nowrap; }
+.vx-rec::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 9px rgba(255, 182, 44, .18); }
+.vx-senai {
+  position: absolute; left: var(--safe-x); top: 760px; width: 1080px;
+  padding: 24px 32px;
+  border-radius: 24px;
+  border: 2px dashed rgba(234, 220, 244, .3);
+}
+.vx-senai-t { margin: 0; display: flex; align-items: baseline; gap: 18px; }
+.vx-senai-t b { font-family: var(--font-display); font-weight: 700; font-size: 40px; color: #fff; }
+.vx-senai-t span { font-size: 26px; color: var(--c-on-dark-soft); }
+.vx-senai-d { margin: 4px 0 12px; font-size: 28px; color: var(--c-on-dark); }
+.vx-ressalva { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 21px; font-weight: 700; color: var(--c-ouro-claro); }
+.vx-status { position: absolute; left: 1262px; top: 766px; width: 562px; display: flex; flex-direction: column; gap: 22px; }
+.vx-status p { margin: 0; font-size: 27px; line-height: 1.3; color: var(--c-on-dark); }
+.vx-status span { display: block; margin-bottom: 4px; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.vx-status .prox { color: #fff; }
+.vx-status .prox span { color: var(--c-ouro-claro); }

@@ -1,5 +1,51 @@
 /* Componentes compartilhados entre cenas. */
 
+/* Marcador de cena (src/components/marcador.js) */
+.marcador {
+  position: absolute;
+  left: var(--safe-x);
+  top: 62px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marcador-titulo { color: var(--c-ouro-claro); }
+.marcador-passos { display: flex; gap: 18px; padding-left: 22px; border-left: 2px solid rgba(234, 220, 244, .2); color: rgba(234, 220, 244, .38); }
+.marcador-passos .done { color: rgba(234, 220, 244, .66); }
+.marcador-passos .on { color: #fff; }
+
+/* Título curto de uma composição (rótulo, não narração) */
+.kicker-cena {
+  position: absolute;
+  left: var(--safe-x);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+/* Etiqueta dourada sobre o palco (mesma linguagem de "Do perfil de Lia") */
+.tag-ouro {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--c-ouro);
+  background: rgba(255, 182, 44, .12);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag-ouro i { font-style: normal; color: var(--c-ouro-claro); }
+
 /* Placeholder de cena (temas ainda não implementados) */
 .wip-scene {
   position: absolute;

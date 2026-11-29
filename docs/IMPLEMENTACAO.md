@@ -1,6 +1,11 @@
 # Cognita Keynote — Implementação
 
-Primeira entrega (P0), 29/11/2026. Inclui o motor, os assets essenciais, a cena de aplicabilidade completa e a execução offline. As outras sete cenas são placeholders navegáveis e serão construídas depois da aprovação visual desta.
+| Checkpoint | Data | Conteúdo |
+|---|---|---|
+| P0 | 29/11/2026 | Motor, assets essenciais, cena **Aplicabilidade** completa, execução offline (aprovada visualmente). |
+| P1a | 29/11/2026 | Cenas **Validação** (45 s) e **Viabilidade financeira** (60 s) completas. Ciclo do produto virou componente compartilhado. Dados e peças das duas cenas prontos para reuso no modo defesa. |
+
+As cinco cenas restantes (intro, problem, innovation, product, closing) ainda são placeholders navegáveis. Total do pitch inalterado: **280 s**, 18 batidas.
 
 ## Arquitetura
 
@@ -12,41 +17,44 @@ src/engine/
   navigation.js         modelo PURO de navegação + bindKeyboard()
   presenter.js          fonte única de verdade {sceneId, beatId}; monta/desmonta cenas
   timeline.js           GSAP, tokens de movimento, decisão de movimento (sistema / ?motion=)
+src/data/               DADOS PUROS (sem DOM) — reutilizáveis no modo defesa
+  finance.js            lê finance.json; deriva 17,94 / equilíbrio / marcos; formata pt-BR
+  validacao.js          evidências da Validação (datas, durações, recortes, status, fotos)
+  ciclo.js              passos do ciclo do produto (fonte única)
+src/components/         peças visuais compartilhadas entre cenas
+  ciclo.js/.css         ciclo CONHECER → … → APRENDER ↺ (faixa na Aplicabilidade, palco na Validação)
+  marcador.js           marcador de cena (topo esquerdo) + selo de honestidade (topo direito)
 src/scenes/
   catalog.js            8 cenas, 18 batidas, IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
   registry.js           id → módulo de cena (placeholder até ser implementada)
   placeholder.js        cena provisória (só título/batida)
-  applicability/        cena piloto: index.js (estados + transições), caso.js (dados fictícios), CSS
-src/demo/               peças do produto, separadas da produção
-  moldes-registro.js    CÓPIA VERBATIM do Hub (testada contra o original)
-  moldes/contar.js      cópia adaptada do molde contar (sorteio com semente)
-  casca-crianca.js/.css casca do Modo Criança dirigida por estado
-  registro-sessao.js    trechos puros de sessoes.js (devolutiva determinística)
-  telas-adulto.js       perfil, assistente, registro e família em escala de palco
-  produto.css           vocabulário visual Noite Maracajá em px de palco
-  rng.js                mulberry32
+  applicability/        index.js (estados + transições), caso.js (dados fictícios), CSS
+  validation/           index.js (estados + transições), partes.js (construtores sem timeline), CSS
+  finance/              index.js, partes.js, CSS, finance.json (gerado da planilha, não editar)
+src/demo/               peças do produto (Aplicabilidade), separadas da produção
 src/styles/             tokens.css (extraídos do Hub), typography.css, stage.css, components.css
 src/assets.js           manifesto único de assets (import.meta.glob de assets/)
 scripts/                consolidar-assets.mjs, smoke.mjs, iniciar-keynote.ps1
-tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hub, assets
+tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hub, finanças × JSON/FINANCEIRO, validação × VALIDACAO, assets
 ```
 
-### Contrato de cena
+### Contrato de cena (todas as cenas prontas seguem)
 
 `create({ root, stage, scene, motion })` devolve `{ enter(beatId, { from, animate }), destroy() }`.
 
 - `enter` **sempre** termina com o DOM no estado exato da batida.
   - Com `animate=false` (voltar, saltar, recarregar, movimento reduzido), aplica o estado final na hora.
   - Com `animate=true`, aplica primeiro o estado de `from` e devolve uma timeline GSAP **pausada**, que o presenter toca. A última ação da timeline é aplicar o estado final de novo.
-- Na aplicabilidade, cada batida tem um estado completo: `LAYOUT[batida]` (posições e opacidades) + `CASCA[batida]` (tela da casca, rodada, contagem, folha do adulto). `apply()` redefine **toda** propriedade que alguma timeline anima. É isso que deixa voltar e interromper sem resíduo.
+- Cada cena tem um `apply(chave)` que redefine **toda** propriedade que alguma timeline anima. É isso que deixa voltar e interromper sem resíduo.
+- Validação e Financeiro separam **construtores** (`partes.js`: DOM no estado final, a partir dos dados, sem timeline) de **cena** (`index.js`: estados e transições). O modo defesa pode reutilizar os construtores sem a narrativa animada.
 
 ### Regras de navegação
 
 - Avançar uma batida anima. Voltar, Home/End, salto e reload vão direto ao estado final.
 - Um comando no meio de uma transição interrompe a transição e reconstrói o destino do zero.
-- Tecla segurada (autoRepeat) é ignorada. Dois comandos com menos de 180 ms entre eles também (passadores que disparam duas vezes).
-- Não há autoavanço. A posição fica no hash (`#applicability.adapt`), então recarregar volta ao mesmo ponto.
-- Não aparece nenhuma interface de operação no palco (o cursor do mouse fica oculto). `?debug` mostra um HUD com a batida e o modo de movimento.
+- Tecla segurada (autoRepeat) é ignorada. Dois comandos com menos de 180 ms entre eles também.
+- Não há autoavanço. A posição fica no hash (`#finance.cash`), então recarregar volta ao mesmo ponto.
+- Nenhuma interface de operação no palco. `?debug` mostra um HUD.
 
 ### Teclas
 
@@ -55,78 +63,155 @@ tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hu
 | → · PageDown · Espaço | avança uma batida |
 | ← · PageUp | volta uma batida (sem animação) |
 | Home / End | início / fim |
-| 1–8 e depois Enter (em até 2 s) | salta para o início da cena N |
+| 1–8 e depois Enter (em até 2 s) | salta para o início da cena N (3 = Validação, 6 = Aplicabilidade, 7 = Financeiro) |
 | R | refaz a animação da batida atual |
 | F | tela cheia |
 | B ou . | tela preta (liga/desliga) · Esc desliga |
 | D | reservada para o modo defesa (P3, não implementado) |
 
-### Movimento
+### Parâmetros de URL
 
-O padrão respeita `prefers-reduced-motion`. **O notebook do pitch (Acer Nitro ANV15-51) está com "Efeitos de animação" do Windows desligados**, e com isso o Edge informa movimento reduzido e a keynote roda **estática**. Por isso o operador pode escolher explicitamente:
+- `?motion=on` / `?motion=off`: anima sempre / estático. O padrão segue o sistema. **O notebook do pitch está com "Efeitos de animação" do Windows desligados**, então sem parâmetro a keynote roda estática. O `iniciar-keynote.cmd` usa `?motion=on`.
+- `?fotos=off`: troca as fotos da Validação pela composição textual equivalente (contingência se a autorização de imagem não vier).
+- `?debug`: HUD com a batida e o modo de movimento.
 
-- `?motion=on` anima sempre. É o padrão do `iniciar-keynote.cmd`.
-- `?motion=off` deixa tudo estático: contingência, exportação e ensaio de fala.
+## Decisões visuais (P1a)
 
-A decisão vale para o JS e para o CSS (`<html data-motion>`). **A decisão é sua** (ver "Para validar").
+1. **A mesma gramática de palco nas três cenas.**
+   - Topo esquerdo: um *marcador* da cena (título em dourado + passos, com o atual em branco).
+   - Etiquetas douradas carregam decisões e preferências de um lugar para outro.
+   - **Selos do topo direito removidos** em 29/11/2026, por decisão do Marcus ("tenho planos pro futuro"): "Demonstração local · dados fictícios", "Projeção condicional · não é resultado" e "Pesquisa qualitativa com especialistas". O componente `criarSelo` (src/components/marcador.js) e a classe `.demo-seal` continuam no código para a volta.
+   - Isso diverge do CLAUDE.md §8, que pede informar "Demonstração local · dados fictícios" quando apropriado. Hoje, a honestidade fica nos rótulos dentro das composições: "Projeção" e "tutoria fora do caixa" na legenda do caixa, "proposta · não contratado", "Preços em validação", "não mede aprendizagem" e "Próximo passo · a realizar". Na Aplicabilidade, nada na tela diz mais que os dados são fictícios.
+2. **O ciclo é um único componente.** Na Validação, ele nasce grande ("Depois") a partir da sequência fechada "Antes". Na Aplicabilidade, é o marcador do topo. Mesma fonte, mesmos pontos dourados, mesma seta ↺. A banca vê na demo o ciclo que viu na pesquisa. A troca para o componente compartilhado não mudou nenhum pixel da Aplicabilidade (diferença máxima 0 nos cinco quadros).
+3. **Cor com significado constante no Financeiro.**
+   - Ouro: software, licença, valor positivo.
+   - Lavanda: mediação humana.
+   - Rosa: negativo.
 
-## A demo: o que é real e o que é representação
+   A hora de tutoria (lavanda) e a licença (ouro) do primeiro gráfico *viram* as duas trilhas do modelo ("Mediação humana" e "Plataforma Cognita"). O aprendizado "separamos o software da mediação" aparece como movimento, não como texto.
+4. **Nenhuma grade de cards.** Cada batida tem uma forma própria:
+   - barras comparativas;
+   - diagrama de fluxo;
+   - barra empilhada + números tipográficos + 39 pontos × 4 blocos;
+   - gráfico de barras com linha zero;
+   - foto + linha do tempo;
+   - sequência → ciclo;
+   - foto + palavras-chave.
+5. **Escala.** Números de destaque com 76–184 px. Texto essencial com 26–40 px. Rótulos e premissas com 21–25 px, abaixo do alvo de 32 px do CLAUDE.md. Isso foi escolhido para as premissas caberem e continuarem visíveis o tempo todo, e precisa ser confirmado no projetor (ver "Para validar").
+
+## Cena Validação (45 s)
+
+| Batida | Tela | Fonte | Limite respeitado |
+|---|---|---|---|
+| `validation.listen` | Foto coletiva da Ruaké/UFPA (protagonista) + legenda (instituição, interlocutores, formato, 16/09/2026); "3h20 de diálogo · previstos: 30 min"; linha do tempo 14h30→17h50, em que os 30 min previstos ocupam 15% | VALIDACAO.md §1, §3 | Sem contagem de participantes; o número é estável (sem cronômetro animado) |
+| `validation.learning1` | "Evolução da concepção pedagógica": **Antes** (Atividade pronta → Resposta → Progresso, recuado) → **Depois** (o ciclo ↺); "O que aprendemos": *Pessoa antes do diagnóstico* · *O adulto faz parte do processo*; rodapé "Síntese do registro… · representação conceitual" | VALIDACAO.md §2–§4; PRODUCT.md | Aprendizados como síntese, **não citação**; o antes/depois é conceitual, não a interface |
+| `validation.learning2` | Captura do Meet **recortada** (sem código da sala, hora, aviso de compartilhamento e controles) + legenda; "Orientações · síntese": Clareza · Pausas · Acompanhamento; caixa tracejada **Mundo SENAI 2026 · 5 e 6/11/2026 · demonstração pública do protótipo · "não mede aprendizagem"**; "Até aqui / Próximo passo · a realizar: pilotos acompanhados com o público-alvo" | VALIDACAO.md §3, §7 | Mundo SENAI sem foto: composição textual provisória, explicitamente não é evidência de aprendizagem |
+
+Fotos: autorização **pendente** em todas (registrada em `src/data/validacao.js` e no `ASSETS.md`). Com `?fotos=off` ou sem o arquivo, a moldura vira texto com as mesmas informações. O teste de fumaça cobre esse modo.
+
+## Cena Viabilidade financeira (60 s)
+
+Todos os números vêm de `finance.json` via `src/data/finance.js`. Nada é digitado no CSS ou na timeline (FINANCEIRO.md §Implementação).
+
+| Batida | Tela | Dados |
+|---|---|---|
+| `finance.learning` | "Custo da mediação × receita da licença": barra **Tutoria · 1 hora de tutor R$ 25,65 por hora** ("referência do escopo, sem encargos") acima de **Licença Starter · receita líquida por criança R$ 17,94 por mês** (premissa: R$ 399/mês ÷ 20 crianças, depois do gateway 3,99% + R$ 0,39 e do imposto 6%). Barras na mesma escala | `costs.tutorHourlyReferenceExcludingCharges`; 17,94 **derivado** de `assumptions` + capacidade Starter |
+| `finance.revenue` | "Quem paga o quê" (diagrama sem cruzamentos). **Patrocinador** (tracejado, "proposta · não contratado") → "Tutoria de uma turma · proposta" → Mediação humana. **Escola ou clínica** → "Educadores da escola · mediação própria" → Mediação, e → "Licença R$ 399 a 699/mês" → Plataforma. **Família** → "Família Plus R$ 39,90/mês" → Plataforma. Ambas as trilhas → **Criança**. Rodapé: **Preços em validação** · Starter até 20 crianças · Growth até 50 · Poder público (B2G): perspectiva de expansão | `assumptions.*Price`; `sponsorshipConfirmed: false` |
+| `finance.costs` | **R$ 1.384,88 por mês** (cenário web) = barra empilhada Web + e-mail R$ 384,88 (Supabase, Vercel, Resend e domínio) + Provisão operacional R$ 1.000 (estimativa). "Variam com a receita": 3,99% + R$ 0,39 gateway por cobrança · 6% imposto (cenário condicional) · 10% reserva do resultado positivo. "Ponto de equilíbrio · sem tutoria paga pelo Cognita": **39 famílias** (39 pontos) **ou 4 escolas Starter** (4 blocos) | `costs`, `assumptions`, `breakEven` (recalculado e conferido no teste) |
+| `finance.cash` | "Saldo acumulado projetado · 12 meses". Barras = `accumulatedBalance`, com os negativos (M1–M3) **abaixo da linha R$ 0**. Linha separada "Resultado do mês" = `monthlyResult` (M3, primeiro positivo, circulado). Marcos: −R$ 986,55 (M2, menor saldo, capital de giro mínimo no modelo) · +R$ 50,17 (M4, saldo acumulado fica positivo) · R$ 23.443,19 (M12, após a reserva) + R$ 2.714,42 separados como reserva. Legenda permanente com as premissas, "tutoria fora do caixa" e "M12: 6 escolas e 120 famílias são metas, não clientes" | `months[]`, `annual.reserve` |
+
+Escala do gráfico: linear de −R$ 2.500 a R$ 25.000, sem eixo quebrado. As barras negativas são pequenas porque o déficit é pequeno diante do saldo final, e isso é verdade. Os valores aparecem escritos ao lado.
+
+## A demo da Aplicabilidade: o que é real e o que é representação
 
 | Batida | O que a tela mostra | Fonte no Hub | Natureza |
 |---|---|---|---|
-| profile | Perfil pedagógico: faixa, Idade/Escolaridade/Tempo de atenção, "Perfil de aprendizagem", "Dificuldades e preferências" | `js/pages/perfil-crianca.js`, `css/ws-perfil.css` | Representação fiel ampliada. Mesmos rótulos e estrutura; valores fictícios escolhidos entre as opções reais do cadastro. |
-| adapt | Assistente "Criar atividade · Passo 2 de 3": tema, slider "Quantos itens", Nível, Rodadas; ao lado, a prévia "O que a criança vê — ao vivo" | `js/pages/tutor/atividades.js` (`renderStep2`, prévia via iframe `?preview=1`), campos de `MOLDES_REGISTRO` | Assistente: representação fiel. **Prévia: casca + molde contar reais** (cópia), com a regra real de quantidade. |
-| child | Modo Criança: acolhimento → "Começar" → contagem 1, 2, 3 → "3 de 3" | `pages/modo-crianca.html`, `js/pages/modo-crianca.js`, `js/pages/moldes/contar.js` | **Componente real** (estrutura, CSS, textos e regras), dirigido por estado em vez de clique. |
-| mediate | Feedback → "Continuar" → toque e segure no botão do adulto → "Controles do adulto · Nível atual: 1 de 5" → "Mais difícil" → 4 dinossauros; card do que `atividade_execucao` grava | `modo-crianca.js` (`onAdultAction`, `bindLongPress`, `montarAtividadeExecucao`) | **Fluxo real.** O card usa os campos reais (`nivel_final`, `precisou_mais_facil`, `tempo_aproximado_segundos`, `como_encerrou`) com os rótulos reais de `sessoes.js`. |
-| followup | "Registrar sessão · Passo 2 de 3 · Como foi" + nota interna; a família vê a "Última devolutiva do tutor" e "O que vem agora" | `js/pages/tutor/sessoes.js`, `js/pages/responsavel.js` (`renderDevolutivaCard`) | Representação fiel. **O texto da devolutiva é gerado pela função real `composeFamilySummary`.** |
+| profile | Perfil pedagógico: faixa, Idade/Escolaridade/Tempo de atenção, "Perfil de aprendizagem", "Dificuldades e preferências" | `js/pages/perfil-crianca.js`, `css/ws-perfil.css` | Representação fiel ampliada; valores fictícios entre as opções reais do cadastro |
+| adapt | Assistente "Criar atividade · Passo 2 de 3" + prévia "O que a criança vê — ao vivo" | `js/pages/tutor/atividades.js`, `MOLDES_REGISTRO` | Assistente fiel; **prévia: casca + molde contar reais** |
+| child | Modo Criança: acolhimento → "Começar" → 1, 2, 3 → "3 de 3" | `pages/modo-crianca.html`, `modo-crianca.js`, `moldes/contar.js` | **Componente real**, dirigido por estado |
+| mediate | Feedback → "Continuar" → toque e segure → "Controles do adulto" → "Mais difícil" → 4 dinossauros; o que `atividade_execucao` grava | `modo-crianca.js` | **Fluxo real** com campos e rótulos reais |
+| followup | "Registrar sessão · Como foi" + nota interna; família vê a devolutiva | `sessoes.js`, `responsavel.js` | Representação fiel; devolutiva gerada pela função real `composeFamilySummary` |
 
-Marcações de palco, **que não são do produto**: o ciclo CONHECER → … → APRENDER ↺ no topo, a faixa "Do perfil de Lia", a etiqueta "Decisão do adulto", a seta "Devolutiva revisada pelo tutor", o ponteiro do mouse, o círculo de toque e o realce dourado dos chips. Todas ficam no palco escuro, fora das telas do produto, e o selo "Demonstração local · dados fictícios" fica visível a cena toda.
+Liberdades assumidas na Aplicabilidade:
 
-### Liberdades assumidas (para validar)
+1. O sorteio usa semente fixa.
+2. A batida `child` congela no "3 de 3".
+3. A frase de feedback é sempre a mesma.
+4. A mediação salta no tempo para mostrar o card do registro.
+5. Mostramos só o passo 2 do assistente e do registro.
 
-1. **Sorteio com semente.** No Hub, cada mudança de configuração e cada rodada sorteia dinossauros novos (`Math.random`). Na keynote, o sorteio usa semente fixa e o mesmo embaralhamento. Assim, ao reduzir de 5 para 3 ficam os 3 primeiros, e o "Mais difícil" acrescenta 1 aos mesmos 3. Isso deixa a causa e o efeito legíveis.
-2. **"3 de 3" congelado.** No Hub, o feedback aparece 650 ms depois da última contagem. A batida `child` para no "3 de 3", e o feedback abre a batida `mediate`, na mesma ordem do produto.
-3. **Feedback determinístico.** O Hub sorteia a frase de acerto; a keynote usa sempre a primeira ("Isso mesmo! Você contou certinho.").
-4. **Salto de tempo na mediação.** O card "Salvo ao encerrar a atividade" mostra o registro de uma atividade que, na cena, ainda está na rodada 2. O título deixa claro que ele é salvo ao encerrar.
-5. **Assistente e registro no passo 2.** Mostramos o passo que carrega a decisão (Ajustar / Como foi). Os passos 1 e 3 aparecem só como marcadores.
+## Modo defesa: o que já está pronto para reuso
+
+- **Dados:** `src/data/finance.js` (série, marcos, equilíbrio, formatação; o JSON também traz `sensitivityIllustrative`, `risks` R01/R08 e `warnings`, ainda não exibidos) e `src/data/validacao.js` (evidências, datas, recortes, status de autorização).
+- **Peças:** `criarComparativo`, `criarModelo`, `criarCustos`, `criarCaixa` (finance) e `criarEscuta`, `criarEvolucao`, `criarOrientacao` (validation). Todas montam o estado final a partir dos dados, sem timeline. São candidatas diretas às páginas de defesa, por exemplo o gráfico de caixa com a sensibilidade a 15,5% como anotação.
+- Ainda não implementado: a central de defesa e a tecla D.
 
 ## Divergências e conflitos encontrados
 
 | # | Onde | O quê | Tratamento |
 |---|---|---|---|
-| 1 | Memória/briefing antigo × CLAUDE.md | Uma nota anterior dizia React + TS; o CLAUDE.md e o pedido atual definem vanilla JS + Vite + GSAP | Segui o CLAUDE.md |
-| 2 | STORYBOARD.md ("18 batidas") × CONCORRENTES.md | O CONCORRENTES sugere `innovation.position` como 2ª batida, o que daria 19 | **Não incluída.** O catálogo tem as 18 do ROTEIRO. Decidir na construção da cena innovation e atualizar ROTEIRO e STORYBOARD juntos |
-| 3 | `sessoes.js` (TODO wiring:sessions) | Participação, apoio e resultado **não são persistidos** como colunas; só compõem a devolutiva | A keynote mostra as perguntas (que existem na UI) mas não as chama de "dado salvo" |
-| 4 | `public-shots/*.png` × código | As capturas de marketing mostram campos que não existem (ex.: "O que ajudou durante a atividade?") | Não uso as capturas como prova; a demo segue o código |
-| 5 | Hub `CLAUDE.md` | Aponta `docs/ARCHITECTURE.md`, que está **deletado no working tree** do Hub (existe no HEAD) | Li pelo `git show HEAD:`. Não mexi no Hub |
-| 6 | VALIDACAO.md §5 | Cita `validacao-ruake-grupo.png` etc. "incluídos no ZIP"; no disco existem `ruaké.jpg`, `equiep.jpg` e `EspaçoNatividade.jpg` | Registrado em ASSETS.md. Confirmar o mapeamento antes da cena validation |
-| 7 | Hub `ROADMAP.md` | Termos de Uso falam em 5 a 11 anos; PRODUCT, README e o pitch falam em 5 a 9 | Fora do escopo da keynote. A keynote usa 5 a 9, conforme CLAUDE.md e PRODUCT.md |
-| 8 | Hub × keynote | O Hub está em `redesign/noite-maracaja`, com alterações locais não commitadas (`ws-perfil.css`, `ws-familia.css` etc.) | Os tokens e o visual seguem esse checkout local (autoridade, conforme CLAUDE.md §1). Os arquivos copiados como código (`moldes-registro.js`, `contar.js`, trechos de `sessoes.js`) estão iguais no HEAD `cccb0e6` e no working tree |
+| 1 | Memória antiga × CLAUDE.md | Uma nota dizia React + TS; o CLAUDE.md define vanilla + Vite + GSAP | Segui o CLAUDE.md |
+| 2 | STORYBOARD ("18 batidas") × CONCORRENTES | `innovation.position` daria 19 batidas | Não incluída; decidir na cena innovation |
+| 3 | `sessoes.js` (TODO wiring) | Participação, apoio e resultado não são persistidos | Não chamamos de "dado salvo" |
+| 4 | `public-shots` × código | As capturas mostram campos que não existem | A demo segue o código |
+| 5 | Hub `CLAUDE.md` | `docs/ARCHITECTURE.md` está deletado no working tree do Hub | Lido via `git show HEAD:` |
+| 6 | VALIDACAO.md §5 × disco | O doc cita `validacao-ruake-apresentacao.png` (principal), `-grupo.png`, `validacao-espaco-natividade.png` e `validacao-site-demonstracao.png`. No disco: `ruaké.jpg` (**foto coletiva**), `EspaçoNatividade.jpg` (Meet), `equiep.jpg` | Usei `ruaké.jpg` como foto da escuta (a foto da apresentação presencial **não existe** no disco) e `EspaçoNatividade.jpg` recortada. **`equiep.jpg` não foi usada**: parece ser da mesma sala da Ruaké, mas isso não está confirmado. A captura do site não existe; o Mundo SENAI ficou em composição textual |
+| 7 | Termos de Uso do Hub × pitch | 5 a 11 anos × 5 a 9 | A keynote usa 5 a 9 |
+| 8 | Hub × keynote | O Hub está em `redesign/noite-maracaja` com WIP local | Tokens do checkout local; código copiado igual no HEAD e no WT |
+| 9 | FINANCEIRO.md × finance.json | A capacidade dos planos (Starter 20, Growth 50), necessária para os R$ 17,94, **não está no JSON** | Constante em `src/data/finance.js` com a fonte citada; o teste confere contra o FINANCEIRO.md. **Incluir no JSON na próxima regeneração** |
+| 10 | finance.json | `accumulatedBalance` difere da soma de `monthlyResult` em até R$ 0,02 (M7, M12) | Arredondamento da planilha, previsto no FINANCEIRO.md. O gráfico usa `accumulatedBalance` sem ajuste |
+| 11 | VALIDACAO.md × Hub | O VALIDACAO diz não haver datas detalhadas do Mundo SENAI; o `ARCHITECTURE.md` do Hub (HEAD) registra 5 e 6/11/2026 | Usei a data do Hub, com a fonte anotada em `validacao.js`. Confirmar |
+| 12 | VALIDACAO.md §3 | Sugere captura da página institucional para o Mundo SENAI | Composição textual com a ressalva "não mede aprendizagem", porque a captura não existe e o texto é mais honesto que um print do site |
 
 ## Testes executados
 
-- `npm test`: 21 testes (node:test). Cobrem o modelo de navegação; o catálogo contra o ROTEIRO.md (IDs, ordem e tempos, com soma de 280 s); a regra de quantidade do molde; o sorteio com semente; o caso sem diagnóstico ou nível de suporte; a devolutiva igual à do Hub e sem a nota interna; a cópia verbatim igual ao arquivo do Hub; e os assets.
-- `npm run smoke`: Edge headless + CDP sobre o `dist`, com movimento forçado. Verifica:
-  - fontes locais carregadas;
-  - todas as imagens carregadas;
-  - avanço animado por todas as batidas, provando que a animação roda e termina no mesmo estado do salto direto;
-  - voltar por todas as batidas;
-  - 6 avanços com 120 ms de intervalo;
-  - voltar e saltar no meio de uma animação;
-  - replay de cada batida;
-  - teclado real: PageDown/PageUp, autoRepeat, "7 + Enter", Home/End, B/Esc;
-  - reload com hash;
-  - escala em 1920×1080, 1366×768, 1024×768 e 1280×1024 sem scroll;
-  - modo estático;
-  - console sem erros;
-  - **zero requisições fora de 127.0.0.1**.
-- `iniciar-keynote.cmd -Verificar`: sobe o servidor do `dist`, responde e encerra.
+- `npm test`: **37 testes** (node:test). Além dos do P0:
+  - `finance.json` se declara projeção condicional, com patrocínio não confirmado e tutoria fora do caixa.
+  - 17,94 e 25,65; 39 famílias e 4 escolas recalculados iguais ao JSON e ao FINANCEIRO.md.
+  - Composição dos custos fixos.
+  - Coerência mês a mês: gateway, imposto, reserva, resultado e saldo.
+  - Marcos M2, M3, M4 e M12 e a reserva.
+  - O gráfico usa `accumulatedBalance`, com negativos abaixo do zero.
+  - Formatação pt-BR.
+  - O texto da cena não cita Santander e contém "proposta", "em validação" e "tutoria fora do caixa".
+  - Datas e durações da Validação (16/09, 14h30–17h50 = 3h20, 30 min previstos; 19/11).
+  - As três palavras-chave.
+  - O ciclo é idêntico ao do PRODUCT.md.
+  - Todas as fotos estão com autorização pendente.
+  - O recorte do Meet exclui o código da sala e os controles.
+  - Sem citações literais nem contagens; Mundo SENAI "não mede aprendizagem"; pilotos "a realizar".
+- `npm run smoke`: **114 checagens** no Edge headless sobre o `dist`, com movimento forçado. A assinatura de estado agora é **genérica**: uma impressão do DOM inteiro da camada ativa, com posição, opacidade, traço SVG e texto de cada elemento. Ela vale para qualquer cena e é mais estrita que a anterior. Verifica:
+  - avanço animado por todas as batidas, provando que a animação roda e termina igual ao salto;
+  - volta por todas;
+  - rajadas de avanço em quatro pontos;
+  - voltar no meio de **cada** transição das cenas prontas;
+  - saltos no meio de animações (inclusive entre cenas);
+  - replay de cada batida pronta;
+  - teclado real ("3 + Enter", "7 + Enter");
+  - reload em `#applicability.mediate`, `#finance.cash` e `#validation.learning1`;
+  - escala em quatro resoluções;
+  - modo estático nas três cenas;
+  - `?fotos=off`;
+  - console limpo e **zero requisições fora de 127.0.0.1**.
 
-Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows em 125/150%, tela estendida (`Win+P`), passador físico, modo avião com cache frio na máquina do evento e leitura a 5–8 m de distância.
+  A assinatura mais estrita encontrou um resíduo invisível na Aplicabilidade: o ponteiro e o círculo de toque ficavam ocultos, mas fora da origem. Foi corrigido no `apply`, sem mudança visual.
+- Comparação de pixels da Aplicabilidade antes e depois do P1a: idêntica (diferença máxima 0).
+
+Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows em 125/150%, tela estendida, passador físico, modo avião com cache frio na máquina do evento e leitura a 5–8 m.
 
 ## Limitações conhecidas
 
-- Sete cenas são placeholders (P1).
-- O modo apresentador (BroadcastChannel), o PDF de contingência e o modo defesa ainda não foram feitos (P2/P3). O motor já recebe todos os comandos por `presenter.dispatch(cmd)`; o canal do apresentador vai usar essa mesma API, acrescentando IDs de sequência para não duplicar avanços.
-- O fluxo da família mostra só o card de devolutiva. Histórico e jornada da família ficaram de fora para não poluir.
-- O caso usa a ação "Mais difícil". O "Mais fácil" com nível 1 não muda a quantidade (a regra mínima de 3 itens), então não seria visível. Trocar exige começar no nível 2 (ver `caso.js`).
+- intro, problem, innovation, product e closing são placeholders.
+- Modo apresentador, PDF de contingência e central de defesa: P2/P3.
+- Validação: sem foto da apresentação presencial na Ruaké e sem foto do Mundo SENAI (composição textual).
+- Financeiro: riscos (R01/R08), sensibilidade de 15,5% e avisos do JSON ficaram de fora do pitch, conforme o FINANCEIRO.md ("reservar detalhamento para arguição"). Estão prontos nos dados para a defesa.
+
+## Para validar com o humano
+
+1. **Fotos:** autorização de uso das imagens da Ruaké (adultos e equipe) e do Espaço Natividade (a psicopedagoga aparece). Sem autorização, apresentar com `?fotos=off`.
+2. **`equiep.jpg`:** é da reunião Ruaké de 16/09? Se for, pode virar a foto "da conversa" ao lado da coletiva.
+3. **Data do Mundo SENAI** (5 e 6/11/2026, vinda do Hub) e a frase "Exposição do produto, não mede aprendizagem".
+4. **Aprendizados em síntese** ("Pessoa antes do diagnóstico", "O adulto faz parte do processo") e "Antes: atividades relativamente padronizadas" como representação justa do registro da Ruaké.
+5. **Financeiro:** a capacidade Starter 20 / Growth 50 deve entrar no JSON. O tutor como "Tutoria de uma turma · proposta" e o rótulo "Escola ou clínica" estão de acordo com a equipe?
+6. **Tamanho dos rótulos** de premissa (21–25 px) no projetor real.
+7. Os pontos do P0 ainda abertos: `?motion=on` como padrão, ação "Mais difícil", nome "Lia".

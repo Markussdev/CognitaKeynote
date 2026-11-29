@@ -70,36 +70,39 @@ function cdpClient(wsUrl) {
   }
 }
 
-// Assinatura do estado visível da cena applicability (o que importa para
-// "voltar/saltar cai no mesmo lugar"). Para placeholders, só a batida.
+// Assinatura GENÉRICA do estado visível: cada elemento da camada de cena
+// ativa com classe, retângulo (px, arredondado), opacidade, visibilidade,
+// traço de SVG e texto próprio. Serve para qualquer cena: se o avanço
+// animado, o salto, o replay e o reload produzirem o mesmo DOM visível,
+// a navegação é determinística.
 const SIGNATURE = `(() => {
-  const k = window.__keynote; const s = k.presenter.state
-  const layer = document.querySelector('.scene-layer:last-child')
-  const op = (el) => el ? Math.round(parseFloat(getComputedStyle(el).opacity) * 100) / 100 : null
-  const sig = { beat: s.beatId, layers: document.querySelectorAll('.scene-layer').length }
-  const ap = layer && layer.querySelector('.ap')
-  if (ap) {
-    const st = ap.querySelector('.casca .stage')
-    const win = ap.querySelector('.win')
-    sig.win = [op(win), Math.round(win.getBoundingClientRect().width)]
-    sig.views = [...ap.querySelectorAll('[data-view]')].map((v) => v.dataset.view + ':' + op(v)).join(',')
-    sig.casca = st.dataset.state
-    sig.badge = ap.querySelector('.mission-badge').hidden ? '' : ap.querySelector('.mission-badge').textContent
-    sig.itens = ap.querySelectorAll('.molde-contar-item').length
-    sig.contados = ap.querySelectorAll('.molde-contar-item.contado').length
-    sig.contador = ap.querySelector('.molde-contar-contador')?.textContent
-    sig.botao = ap.querySelector('[data-ref="btnPrincipal"]').textContent
-    sig.slider = ap.querySelector('[data-ref="qtdNum"]').textContent
-    sig.dev = [op(ap.querySelector('.dev')), Math.round(ap.querySelector('.dev').getBoundingClientRect().width)]
-    sig.sheet = Math.round(ap.querySelector('.adult-sheet').getBoundingClientRect().top)
-    sig.exec = op(ap.querySelector('.ap-exec'))
-    sig.ph = op(ap.querySelector('.ph'))
-    sig.focus = ap.querySelectorAll('.k-chip.is-focus').length
-    sig.cycle = [...ap.querySelectorAll('.ap-cycle .st.on')].map((n) => n.textContent).join('+')
-    sig.cursor = op(ap.querySelector('.ap-cursor')); sig.touch = op(ap.querySelector('.ap-touch'))
+  const s = window.__keynote.presenter.state
+  const layers = document.querySelectorAll('.scene-layer')
+  const layer = layers[layers.length - 1]
+  const out = ['beat:' + s.beatId + ' layers:' + layers.length]
+  for (const el of layer.querySelectorAll('*')) {
+    const cs = getComputedStyle(el)
+    const r = el.getBoundingClientRect()
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('').slice(0, 40)
+    out.push([
+      el.tagName.toLowerCase() + '.' + String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).trim().replace(/\\s+/g, '.'),
+      Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height),
+      Math.round(parseFloat(cs.opacity) * 100), cs.visibility[0],
+      el instanceof SVGPathElement ? Math.round(parseFloat(cs.strokeDashoffset) || 0) : '',
+      own,
+    ].join('|'))
   }
-  return JSON.stringify(sig)
+  return JSON.stringify(out)
 })()`
+
+function diffSig(a, b) {
+  const x = JSON.parse(a); const y = JSON.parse(b)
+  const linhas = []
+  for (let i = 0; i < Math.max(x.length, y.length) && linhas.length < 4; i += 1) {
+    if (x[i] !== y[i]) linhas.push(`       #${i}\n         esperado ${x[i]}\n         obtido   ${y[i]}`)
+  }
+  return linhas.join('\n')
+}
 
 async function main() {
   const browser = BROWSERS.find((p) => existsSync(p))
@@ -143,7 +146,7 @@ async function main() {
       await cdp.send('Page.navigate', { url })
       for (let i = 0; i < 100; i += 1) {
         await sleep(100)
-        if (await evaluate('!!(window.__keynote && document.fonts && document.fonts.status === "loaded")').catch(() => false)) break
+        if (await evaluate('!!(window.__keynote && document.fonts && document.fonts.status === "loaded" && [...document.images].every((i) => i.complete))').catch(() => false)) break
       }
       await sleep(250)
     }
@@ -172,14 +175,24 @@ async function main() {
     const fonts = await evaluate(`Promise.all([document.fonts.load('700 30px "Baloo 2"'), document.fonts.load('400 20px "Atkinson Hyperlegible"')]).then(() => [document.fonts.check('700 30px "Baloo 2"'), document.fonts.check('400 20px "Atkinson Hyperlegible"')])`)
     check(fonts.every(Boolean), 'fontes locais Baloo 2 e Atkinson Hyperlegible carregadas')
 
+    const prontas = await evaluate(`window.__keynote.catalog.filter((s) => s.status === 'pronta').map((s) => s.id)`)
+    const pronta = (id) => prontas.includes(id.split('.')[0])
+    const beatAtual = () => evaluate('window.__keynote.presenter.state.beatId')
+    const confere = async (id, msg) => {
+      const s = await sig()
+      check(s === ref[id], msg)
+      if (s !== ref[id]) console.log(diffSig(ref[id], s))
+    }
+    console.log(`   cenas prontas: ${prontas.join(', ')}`)
+
     // ── 2. Estado de referência: salto direto para cada batida ─────────
     console.log('\n2. Salto direto para cada batida (referência + screenshots)')
     const ref = {}
     for (const id of beats) {
       await dispatch({ type: 'goto', beatId: id })
-      await sleep(id.startsWith('applicability') ? 350 : 60)
+      await sleep(pronta(id) ? 350 : 60)
       ref[id] = await sig()
-      if (id.startsWith('applicability') || id === 'intro.origin') await shot(`beat-${id}`)
+      if (pronta(id) || id === 'intro.origin') await shot(`beat-${id}`)
     }
     const imgs = await evaluate(`[...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src)`)
     check(imgs.length === 0, `todas as imagens carregadas (${imgs.join(', ') || 'nenhuma quebrada'})`)
@@ -190,7 +203,7 @@ async function main() {
     for (let i = 1; i < beats.length; i += 1) {
       await dispatch({ type: 'next' })
       const id = beats[i]
-      if (id.startsWith('applicability')) {
+      if (pronta(id)) {
         check(await evaluate('window.__keynote.presenter.busy'), `animação de fato em curso logo após avançar para ${id}`)
         const t0 = Date.now()
         for (const ms of [500, 1600, 3000]) {
@@ -200,9 +213,7 @@ async function main() {
       }
       await waitIdle()
       await sleep(80)
-      const s = await sig()
-      check(s === ref[id], `avanço animado → ${id}`)
-      if (s !== ref[id]) console.log('     esperado', ref[id], '\n     obtido  ', s)
+      await confere(id, `avanço animado → ${id}`)
     }
 
     // ── 4. Volta = mesmo estado ────────────────────────────────────────
@@ -210,33 +221,40 @@ async function main() {
     for (let i = beats.length - 2; i >= 0; i -= 1) {
       await dispatch({ type: 'prev' })
       await sleep(40)
-      const s = await sig()
-      check(s === ref[beats[i]], `voltar → ${beats[i]}`)
+      await confere(beats[i], `voltar → ${beats[i]}`)
     }
 
     // ── 5. Cliques rápidos durante transições ──────────────────────────
     console.log('\n5. Comandos durante transições (interrupção)')
-    await dispatch({ type: 'goto', beatId: 'product.ecosystem' })
-    for (let n = 0; n < 6; n += 1) { await dispatch({ type: 'next' }); await sleep(120) }
-    await settle(); await waitIdle(); await sleep(80)
-    let st = await evaluate('window.__keynote.presenter.state.beatId')
-    check(await sig() === ref[st], `6 avanços rápidos (120 ms) terminam limpos em ${st}`)
-    await dispatch({ type: 'goto', beatId: 'applicability.adapt' })
-    await dispatch({ type: 'next' }); await sleep(700)
-    await dispatch({ type: 'prev' }); await sleep(60)
-    check(await sig() === ref['applicability.adapt'], 'voltar no meio da animação de child → adapt íntegro')
-    await dispatch({ type: 'next' }); await sleep(300)
-    await dispatch({ type: 'goto', beatId: 'applicability.followup' }); await sleep(60)
-    check(await sig() === ref['applicability.followup'], 'salto no meio da animação → followup íntegro')
+    for (const [inicio, n] of [['product.ecosystem', 6], ['validation.listen', 3], ['finance.learning', 3], ['innovation.compare', 3]]) {
+      await dispatch({ type: 'goto', beatId: inicio })
+      for (let k = 0; k < n; k += 1) { await dispatch({ type: 'next' }); await sleep(120) }
+      await settle(); await waitIdle(); await sleep(80)
+      const st = await beatAtual()
+      await confere(st, `${n} avanços rápidos (120 ms) a partir de ${inicio} terminam limpos em ${st}`)
+    }
+    // Voltar e saltar no meio de cada transição das cenas prontas.
+    for (const id of beats.filter((b) => pronta(b))) {
+      const i = beats.indexOf(id)
+      if (i === 0 || !pronta(beats[i - 1])) continue
+      await dispatch({ type: 'goto', beatId: beats[i - 1] })
+      await dispatch({ type: 'next' }); await sleep(900)
+      await dispatch({ type: 'prev' }); await sleep(60)
+      await confere(beats[i - 1], `voltar no meio da animação de ${id} → ${beats[i - 1]} íntegro`)
+    }
+    for (const [a, b] of [['applicability.adapt', 'applicability.followup'], ['finance.revenue', 'finance.cash'], ['validation.listen', 'validation.learning2'], ['finance.costs', 'validation.learning1']]) {
+      await dispatch({ type: 'goto', beatId: a })
+      await dispatch({ type: 'next' }); await sleep(400)
+      await dispatch({ type: 'goto', beatId: b }); await sleep(60)
+      await confere(b, `salto para ${b} no meio da animação de ${a} → íntegro`)
+    }
 
     // ── 6. Replay ──────────────────────────────────────────────────────
-    console.log('\n6. Replay (R) de cada batida da aplicabilidade')
-    for (const id of beats.filter((b) => b.startsWith('applicability'))) {
+    console.log('\n6. Replay (R) de cada batida das cenas prontas')
+    for (const id of beats.filter((b) => pronta(b))) {
       await dispatch({ type: 'goto', beatId: id })
       await dispatch({ type: 'replay' }); await waitIdle(); await sleep(80)
-      const s = await sig()
-      check(s === ref[id], `replay ${id}`)
-      if (s !== ref[id]) console.log('     esperado', ref[id], '\n     obtido  ', s)
+      await confere(id, `replay ${id}`)
     }
 
     // ── 7. Repetição de tecla segurada e teclado real ──────────────────
@@ -247,17 +265,19 @@ async function main() {
       await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: extra.vk })
     }
     await key('PageDown', 'PageDown', { vk: 34 }); await settle(); await waitIdle(); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'applicability.adapt', 'PageDown avança uma batida')
+    check(await beatAtual() === 'applicability.adapt', 'PageDown avança uma batida')
     await key('ArrowRight', 'ArrowRight', { vk: 39, autoRepeat: true }); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'applicability.adapt', 'tecla segurada (autoRepeat) não avança')
+    check(await beatAtual() === 'applicability.adapt', 'tecla segurada (autoRepeat) não avança')
     await key('PageUp', 'PageUp', { vk: 33 }); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'applicability.profile', 'PageUp volta')
+    check(await beatAtual() === 'applicability.profile', 'PageUp volta')
     await key('7', 'Digit7', { vk: 55, text: '7' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'finance.learning', '7 + Enter salta para a cena 7 (finance)')
+    check(await beatAtual() === 'finance.learning', '7 + Enter salta para a cena 7 (finance)')
+    await key('3', 'Digit3', { vk: 51, text: '3' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'validation.listen', '3 + Enter salta para a cena 3 (validation)')
     await key('Home', 'Home', { vk: 36 }); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'intro.origin', 'Home vai ao início')
+    check(await beatAtual() === 'intro.origin', 'Home vai ao início')
     await key('End', 'End', { vk: 35 }); await sleep(250)
-    check(await evaluate('window.__keynote.presenter.state.beatId') === 'closing.purpose', 'End vai ao fim')
+    check(await beatAtual() === 'closing.purpose', 'End vai ao fim')
     await key('b', 'KeyB', { vk: 66, text: 'b' }); await sleep(350)
     check(await evaluate('document.getElementById("blackout").classList.contains("on")'), 'B liga a tela preta')
     await key('Escape', 'Escape', { vk: 27 }); await sleep(350)
@@ -265,12 +285,14 @@ async function main() {
 
     // ── 8. Reload com hash ─────────────────────────────────────────────
     console.log('\n8. Reload')
-    await navigate(`${BASE}#applicability.mediate`)
-    check(await sig() === ref['applicability.mediate'], 'reload em #applicability.mediate reconstrói o mesmo estado')
-    await shot('reload-applicability.mediate')
+    for (const id of ['applicability.mediate', 'finance.cash', 'validation.learning1']) {
+      await navigate(`${BASE}#${id}`)
+      await confere(id, `reload em #${id} reconstrói o mesmo estado`)
+    }
 
     // ── 9. Escala / letterbox ──────────────────────────────────────────
     console.log('\n9. Escala do palco')
+    await dispatch({ type: 'goto', beatId: 'finance.cash' }); await sleep(200)
     for (const [w, h] of [[1920, 1080], [1366, 768], [1024, 768], [1280, 1024]]) {
       await viewport(w, h); await sleep(200)
       const r = await evaluate(`(() => { const b = document.getElementById('stage').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight } })()`)
@@ -283,14 +305,27 @@ async function main() {
     // ── 10. Modo estático (?motion=off / sistema com movimento reduzido) ──
     console.log('\n10. Modo estático')
     await viewport(1920, 1080)
-    await navigate(`${ORIGIN}?motion=off#applicability.profile`)
-    check(await evaluate('document.documentElement.dataset.motion') === 'reduced', '?motion=off marca modo reduzido')
-    for (const id of ['applicability.adapt', 'applicability.child', 'applicability.mediate', 'applicability.followup']) {
-      await dispatch({ type: 'next' }); await sleep(30)
-      const busy = await evaluate('window.__keynote.presenter.busy')
-      check(!busy && (await sig()) === ref[id], `avanço estático instantâneo e idêntico → ${id}`)
+    for (const inicio of ['validation.listen', 'applicability.profile', 'finance.learning']) {
+      await navigate(`${ORIGIN}?motion=off#${inicio}`)
+      check(await evaluate('document.documentElement.dataset.motion') === 'reduced', `?motion=off marca modo reduzido (${inicio.split('.')[0]})`)
+      const cena = inicio.split('.')[0]
+      for (const id of beats.filter((b) => b.startsWith(`${cena}.`)).slice(1)) {
+        await dispatch({ type: 'next' }); await sleep(30)
+        const busy = await evaluate('window.__keynote.presenter.busy')
+        const s = await sig()
+        check(!busy && s === ref[id], `avanço estático instantâneo e idêntico → ${id}`)
+        if (s !== ref[id]) console.log(diffSig(ref[id], s))
+      }
     }
 
+    // ── 10b. Validação sem fotos (?fotos=off) ──────────────────────────
+    console.log('\n10b. Validação sem fotos (contingência de autorização)')
+    for (const id of ['validation.listen', 'validation.learning2']) {
+      await navigate(`${BASE}&fotos=off#${id}`)
+      const r = await evaluate(`(() => { const l = document.querySelector('.scene-layer'); return { imgs: l.querySelectorAll('.vx-foto img').length, textos: l.querySelectorAll('.vx-foto--texto').length } })()`)
+      check(r.imgs === 0 && r.textos === 2, `${id}: nenhuma foto, composição textual no lugar (${r.textos})`)
+      await shot(`fotos-off-${id}`)
+    }
     // ── 11. Console e rede ─────────────────────────────────────────────
     console.log('\n11. Console e rede')
     check(consoleErrors.length === 0, `sem erros de console (${consoleErrors.length})`)

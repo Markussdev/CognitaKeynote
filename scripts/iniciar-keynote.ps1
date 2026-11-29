@@ -3,10 +3,12 @@
 #
 #   .\iniciar-keynote.cmd                 # porta 4180 (ou a próxima livre), com movimento
 #   .\iniciar-keynote.cmd -SemMovimento   # modo estático
+#   .\iniciar-keynote.cmd -SemFotos       # Validação sem fotografias (composição textual)
 #   .\iniciar-keynote.cmd -Verificar      # só testa se sobe e responde, depois encerra
 param(
   [int]$Porta = 4180,
   [switch]$SemMovimento,
+  [switch]$SemFotos,
   [switch]$Verificar
 )
 
@@ -32,6 +34,7 @@ if (-not $livre) { Write-Host "Portas $Porta a $($Porta + 5) ocupadas." -Foregro
 
 $movimento = if ($SemMovimento) { 'off' } else { 'on' }
 $url = "http://127.0.0.1:$livre/?motion=$movimento"
+if ($SemFotos) { $url = "$url&fotos=off" }
 
 $srv = Start-Process -FilePath 'node' -ArgumentList @('node_modules/vite/bin/vite.js', 'preview', '--port', "$livre", '--strictPort') -PassThru -NoNewWindow
 

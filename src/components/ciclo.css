@@ -1,0 +1,33 @@
+/* Ciclo do produto — ver src/components/ciclo.js.
+   Os valores da variante "faixa" são exatamente os do marcador original da
+   Aplicabilidade (antes .ap-cycle). */
+.ciclo {
+  --ciclo-fs: 30px;
+  --ciclo-gap: 18px;
+  --ciclo-dot: 10px;
+  --ciclo-sep: 26px;
+  display: flex;
+  align-items: center;
+  gap: var(--ciclo-gap);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--ciclo-fs);
+  line-height: 1;
+  color: rgba(234, 220, 244, .38);
+  white-space: nowrap;
+}
+.ciclo .st { display: inline-flex; align-items: center; gap: calc(var(--ciclo-dot) * 1); }
+.ciclo .st::before { content: ""; width: var(--ciclo-dot); height: var(--ciclo-dot); border-radius: 50%; background: currentColor; opacity: .7; }
+.ciclo .st.on { color: var(--c-ouro-claro); }
+.ciclo .st.on::before { background: var(--c-ouro); opacity: 1; box-shadow: 0 0 0 calc(var(--ciclo-dot) / 2) rgba(255, 182, 44, .2); }
+.ciclo .st.done { color: rgba(234, 220, 244, .78); }
+.ciclo .sep { width: var(--ciclo-sep); height: 2px; background: rgba(234, 220, 244, .25); }
+.ciclo .loop { color: var(--c-ouro); font-size: calc(var(--ciclo-fs) * 1.2); margin-left: -4px; }
+
+.ciclo--palco {
+  --ciclo-fs: 60px;
+  --ciclo-gap: 26px;
+  --ciclo-dot: 18px;
+  --ciclo-sep: 44px;
+}
+.ciclo--palco .sep { height: 3px; }

@@ -28,7 +28,7 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'validation', titulo: 'Validação', seg: 45, rubrica: ['E1', 'E2', 'E3', 'E4', 'P2', 'C2', 'I2'], status: 'esboco',
+    id: 'validation', titulo: 'Validação', seg: 45, rubrica: ['E1', 'E2', 'E3', 'E4', 'P2', 'C2', 'I2'], status: 'pronta',
     beats: [
       { id: 'validation.listen', rotulo: 'Escuta', seg: 15,
         fala: 'Para entender esse público, fomos à UFPA. Uma conversa prevista para meia hora virou mais de três horas de discussão com professores e pesquisadores, que nos fizeram repensar a proposta.' },
@@ -70,7 +70,7 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'finance', titulo: 'Viabilidade financeira', seg: 60, rubrica: ['F1', 'F2', 'F3', 'F4', 'F5'], status: 'esboco',
+    id: 'finance', titulo: 'Viabilidade financeira', seg: 60, rubrica: ['F1', 'F2', 'F3', 'F4', 'F5'], status: 'pronta',
     beats: [
       { id: 'finance.learning', rotulo: 'Aprendizado', seg: 13,
         fala: 'Começamos calculando a tecnologia, mas descobrimos que uma hora de tutoria já custa mais do que a licença institucional rende por criança. Por isso, separamos o software da mediação.' },

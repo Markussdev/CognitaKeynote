@@ -22,14 +22,21 @@ Atualizado em 29/11/2026. Pasta única e plana: `cognita-keynote/assets/` (sem s
 | `cognita-logo-horizontal-trim.png` | Já estava na pasta; é idêntico (md5) a `cognita-hub/public/assets/brand/cognita-logo-horizontal-trim.png` | Original | Rail do workspace do tutor | Marca do produto |
 | `rosetas-maracaja (1).svg` | Já estava na pasta; é idêntico a `cognita-hub/public/assets/brand/rosetas-maracaja.svg` | Original, sem renomear | Textura discreta do rail (só sobre o fundo ameixa, nunca atrás de texto essencial) | Marca do produto |
 
-## Já na pasta, ainda sem uso (cenas futuras)
+## Em uso (cena validation) — autorização de imagem PENDENTE
+
+As fotos só entram com autorização confirmada pela equipe. Até lá, ficam registradas como `autorizacao: 'pendente'` em `src/data/validacao.js`. Se a autorização não vier, apresente com `?fotos=off`: cada moldura vira uma composição textual com as mesmas informações, e o teste de fumaça cobre esse modo.
+
+| Arquivo | O que é | Uso | Tratamento | Pendência |
+|---|---|---|---|---|
+| `ruaké.jpg` (1280×597) | Foto **coletiva** da reunião Ruaké/UFPA (equipe + professores e pesquisadores) | `validation.listen`, protagonista | Original, `object-fit: cover` em 1120×522 | Autorização de imagem de todas as pessoas. A foto da "apresentação presencial" citada no VALIDACAO.md (`validacao-ruake-apresentacao.png`) **não está no disco** |
+| `EspaçoNatividade.jpg` (1600×899) | Captura do Google Meet (tela do Cognita compartilhada + participantes) | `validation.learning2` | **Recorte via CSS** (`recorte` em `validacao.js`: x 16, y 92, 1572×642) que exclui a hora, o código da sala, o aviso "meet.google.com está a partilhar" e a barra de controles. Teste automatizado confere os limites | Autorização da psicopedagoga (rosto visível) e da equipe |
+
+## Já na pasta, ainda sem uso
 
 | Arquivo | Provável cena | Pendência |
 |---|---|---|
 | `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | intro, closing | Existe uma versão recortada no Hub (`cforce-emblema-trim.png`, 211×288). Decidir qual usar. |
-| `ruaké.jpg` (1280×597) | validation.listen | Confirmar a autorização de imagem das pessoas. O VALIDACAO.md cita `validacao-ruake-*.png` "do ZIP", que **não estão no disco**. Ver qual é a foto principal e qual é a coletiva. |
-| `equiep.jpg` (1280×597) | intro ou closing | Autorização de imagem. O nome tem um erro de digitação ("equiep"). Proposta: criar uma cópia ASCII `equipe-cforce.jpg` quando for usada. |
-| `EspaçoNatividade.jpg` (1600×899) | validation.learning2 | Ocultar o código da sala, URLs e controles do Meet (recorte via CSS). Autorização. |
+| `equiep.jpg` (1280×597) | validation (?), intro ou closing | Parece ter sido feita **na mesma sala da reunião Ruaké** (mesma lousa e camisetas), com a equipe ouvindo. **Não usada** até a equipe confirmar que é de 16/09. Autorização. Nome com erro de digitação; propor uma cópia `equipe-ruake-escuta.jpg` quando for usada. |
 
 ## Candidatos no Hub, não copiados (escolher quando a cena for construída)
 
@@ -53,7 +60,7 @@ Ficam em `C:\Users\marku\Downloads`. Confirmar com o humano antes de trazer qual
 ## Faltando (registrar quando chegar)
 
 - Logos SENAI/SESI e Liga Jovem **autorizados**, em arquivo (não baixar da internet).
-- Fotos das apresentações do Mundo SENAI, se houver.
+- Fotos das apresentações do Mundo SENAI, se houver. Hoje a batida `validation.learning2` usa uma composição textual provisória no lugar delas.
 - Autorização de uso das fotos de adultos: Ruaké/UFPA, Espaço Natividade e equipe.
-- Os quatro arquivos `validacao-*.png` citados no VALIDACAO.md §5.
+- Dos quatro `validacao-*.png` citados no VALIDACAO.md §5, existem no disco apenas os equivalentes da foto coletiva (`ruaké.jpg`) e do Meet (`EspaçoNatividade.jpg`). Faltam a foto da apresentação presencial e a captura do site.
 - Matriz de riscos (`matriz de riscos v1.xlsx`), citada no FINANCEIRO.md, para o modo defesa.

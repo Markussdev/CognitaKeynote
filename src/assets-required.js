@@ -8,4 +8,8 @@ export const REQUIRED = [
   'mascote-gato-matematico.webp',
   'mascote-gato-plaquinha.webp',
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `atividade-dino-${n}.webp`),
+  // Validação (autorização de imagem PENDENTE; sem o arquivo, ou com
+  // ?fotos=off, a cena usa a composição textual equivalente).
+  'ruaké.jpg',
+  'EspaçoNatividade.jpg',
 ]

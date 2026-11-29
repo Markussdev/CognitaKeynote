@@ -15,8 +15,8 @@ import { buildTutorWindow, buildFamilyPhone } from '../../demo/telas-adulto.js'
 import { MOLDES_REGISTRO } from '../../demo/moldes-registro.js'
 import { composeFamilySummary, fraseAtividades, COMO_ENCERROU_LABEL, formatDuracaoAprox } from '../../demo/registro-sessao.js'
 import { CASO } from './caso.js'
+import { criarCiclo, marcarCiclo } from '../../components/ciclo.js'
 
-const CYCLE = ['Conhecer', 'Adaptar', 'Mediar', 'Observar', 'Aprender']
 
 // ── Geometria (px do palco 1920×1080) ─────────────────────────────────
 const WIN = { left: 96, top: 184, h: 840, wFull: 1728, wSide: 1060 }
@@ -82,11 +82,6 @@ function create({ root, stage }) {
   const wrap = document.createElement('div')
   wrap.className = 'ap stage-night'
   wrap.innerHTML = `
-    <div class="ap-cycle" data-ref="cycle">
-      ${CYCLE.map((s, i) => `${i ? '<span class="sep"></span>' : ''}<span class="st" data-st="${i}">${s}</span>`).join('')}
-      <span class="loop" data-ref="loop">↺</span>
-    </div>
-    <div class="demo-seal">Demonstração local · dados fictícios</div>
     <div class="ap-from" data-ref="from">
       <span class="lbl" data-ref="fromLbl">Do perfil de ${esc(c.nome)}</span>
       <span class="ap-tag" data-ref="tagTema"><i>Motiva</i>${esc(c.motiva[0])}</span>
@@ -119,6 +114,10 @@ function create({ root, stage }) {
   const ref = {}
   wrap.querySelectorAll('[data-ref]').forEach((n) => { ref[n.dataset.ref] = n })
   wrap.style.setProperty('--tex-rosetas', `url("${asset('rosetas-maracaja (1).svg')}")`)
+  const ciclo = criarCiclo({ tamanho: 'faixa', className: 'ap-cycle' })
+  wrap.prepend(ciclo.el)
+  ref.cycle = ciclo.el
+  ref.loop = ciclo.loop
 
   const tw = buildTutorWindow(CASO)
   Object.assign(tw.root.style, { left: `${WIN.left}px`, top: `${WIN.top}px`, height: `${WIN.h}px` })
@@ -139,13 +138,7 @@ function create({ root, stage }) {
   const answerRows = [tw.ref.exec, ...tw.ref.answers.children, tw.ref.note]
   const at = (el) => centerInStage(stage, el)
 
-  function markCycle(step, loop) {
-    ref.cycle.querySelectorAll('.st').forEach((n) => {
-      const i = Number(n.dataset.st)
-      n.classList.toggle('on', loop ? true : i === step)
-      n.classList.toggle('done', !loop && i < step)
-    })
-  }
+  const markCycle = (step, loop) => marcarCiclo(ciclo, step, loop)
 
   function setCycle({ a, step, loop }) {
     gsap.set(ref.cycle, { autoAlpha: a })
@@ -186,7 +179,8 @@ function create({ root, stage }) {
     gsap.set(ph.root, { autoAlpha: L.ph, x: 0 })
     gsap.set(ref.flow, { autoAlpha: L.flow })
     gsap.set(ref.flowPath, { strokeDasharray: flowLen, strokeDashoffset: 0 })
-    gsap.set([ref.cursor, ref.touch], { autoAlpha: 0 })
+    // Ocultos E na origem: sem resíduo de posição da última animação.
+    gsap.set([ref.cursor, ref.touch], { autoAlpha: 0, x: 0, y: 0, scale: 1 })
   }
 
   // ── Micro-ações reutilizáveis ───────────────────────────────────────
