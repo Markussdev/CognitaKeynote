@@ -1,0 +1,71 @@
+/* Superfície "Noite Maracajá" do hero da landing do Cognita Hub, recriada
+   para o palco 1920×1080 (só valores; nada do CSS global do Hub).
+   Origem: cognita-hub css/brand-surface.css (.surface-night: base ameixa,
+   brilhos âmbar e magenta, rosetas, grão) e css/home-refresh.css
+   (.home .hero.surface-night--hero: âmbar assimétrico, longe do texto).
+   Uso só na abertura e no encerramento; as cenas informativas ficam limpas.
+   A textura vem por --tex-rosetas (url do asset, definida pela cena). */
+.noite {
+  --n-base: #270322;
+  --n-warm: 255, 160, 10;
+  --n-cool: 98, 4, 78;
+  --warm-a-pos: -7% 20%;   --warm-a-size: 760px 820px;
+  --warm-b-pos: 106% 96%;  --warm-b-size: 680px 640px;
+  --cool-a-pos: 40% -14%;  --cool-a-size: 1400px 760px;
+  --cool-b-pos: 64% 114%;  --cool-b-size: 1300px 720px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--n-base);
+  background-image:
+    radial-gradient(var(--warm-a-size) at var(--warm-a-pos),
+      rgba(var(--n-warm), .62) 0%, rgba(var(--n-warm), .30) 28%, rgba(var(--n-warm), .08) 55%, rgba(var(--n-warm), 0) 76%),
+    radial-gradient(var(--warm-b-size) at var(--warm-b-pos),
+      rgba(var(--n-warm), .55) 0%, rgba(var(--n-warm), .26) 28%, rgba(var(--n-warm), .07) 55%, rgba(var(--n-warm), 0) 76%),
+    radial-gradient(var(--cool-a-size) at var(--cool-a-pos),
+      rgba(var(--n-cool), 1) 0%, rgba(var(--n-cool), .55) 38%, rgba(var(--n-cool), 0) 70%),
+    radial-gradient(var(--cool-b-size) at var(--cool-b-pos),
+      rgba(var(--n-cool), .95) 0%, rgba(var(--n-cool), .50) 38%, rgba(var(--n-cool), 0) 70%);
+  background-repeat: no-repeat;
+}
+/* Rosetas numa camada própria, um pouco mais calmas que no site (o título
+   fica por cima delas no palco). */
+.noite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .75;
+  background-image: var(--tex-rosetas, none);
+  background-size: 400px 400px;
+}
+/* Grão leve (evita degraus nos gradientes escuros), como no Hub. */
+.noite::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Encerramento: brilhos espelhados (continuação da abertura). */
+.noite--espelho {
+  --warm-a-pos: 107% 20%;
+  --warm-b-pos: -6% 96%;
+  --cool-a-pos: 60% -14%;
+  --cool-b-pos: 36% 114%;
+}
+
+/* Luz dourada suave atrás da marca (posição por cena). */
+.noite-luz {
+  position: absolute;
+  width: 1100px;
+  height: 820px;
+  margin: -410px 0 0 -550px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 182, 44, .16) 0%, rgba(255, 182, 44, .06) 50%, rgba(255, 182, 44, 0) 100%);
+}

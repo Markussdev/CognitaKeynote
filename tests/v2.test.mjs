@@ -10,6 +10,7 @@ import { REQUIRED } from '../src/assets-required.js'
 
 test('equipe: nenhum nome inventado; a linha só aparece com nomes cadastrados', () => {
   assert.equal(EQUIPE.nome, 'C-FORCE')
+  assert.equal(EQUIPE.agradecimento, 'Obrigada pela atenção!') // página 12 do deck
   assert.deepEqual(EQUIPE.integrantes, [])
   assert.equal(EQUIPE.tecnico, null)
   assert.equal(linhaEquipe(), '')
@@ -33,8 +34,8 @@ test('ciclo: a Aplicabilidade usa os quatro passos do deck; o ciclo completo do 
   assert.ok(CICLO.includes('Observar'))
 })
 
-test('assets da V2 no manifesto e no disco (moldura, ODS, logos, mascote)', () => {
-  for (const n of ['Pará.jpg', 'Brasil.jpg', 'Selo-DLJ-1.png', 'senai-logo-recorte.webp', 'ODS4.png', 'ODS10.jpg', 'ufpa.png', 'espaco-natividade-logo.webp', 'mascote-aceno.webp']) {
+test('assets da V2 no manifesto e no disco (moldura, ODS, logos, textura)', () => {
+  for (const n of ['Pará.jpg', 'Brasil.jpg', 'Selo-DLJ-1.png', 'senai-logo-recorte.webp', 'ODS4.png', 'ODS10.jpg', 'ufpa.png', 'espaco-natividade-logo.webp', 'rosetas-maracaja (1).svg', 'cognita-logo-horizontal-trim.png']) {
     assert.ok(REQUIRED.includes(n), `${n} no manifesto`)
     assert.ok(existsSync(new URL(`../assets/${n}`, import.meta.url)), `${n} no disco`)
   }

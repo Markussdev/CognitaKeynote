@@ -14,7 +14,7 @@ export default cenaUnica('audience', 'audience.data', () => {
   const wrap = document.createElement('div')
   wrap.className = 'au stage-night'
   const marcador = criarMarcador({ titulo: 'Público-alvo' })
-  const c = criarPublico({ mascote: asset('mascote-gato-matematico.webp') })
+  const c = criarPublico({ mascote: asset('logo-icon.webp') })
   wrap.append(c.root, marcador.el)
 
   const FINAL = { b: 91, c: PA_MATRICULAS.crescimentoDivulgado }

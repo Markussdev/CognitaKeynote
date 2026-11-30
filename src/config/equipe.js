@@ -13,6 +13,9 @@ export const EQUIPE = {
   cidade: 'Belém, Pará',
   integrantes: [],
   tecnico: null,
+  // Encerramento. Texto da página 12 do deck original; troque por
+  // 'Obrigado pela atenção!' se for o caso de quem encerra.
+  agradecimento: 'Obrigada pela atenção!',
 }
 
 // ─────────────────────────────────────────────────────────────────────

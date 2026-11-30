@@ -1,13 +1,13 @@
 /* Moldura institucional (abertura e encerramento) — nos cantos, pequena,
    sem competir com a marca do produto. */
 .md { position: absolute; inset: 0; pointer-events: none; }
-.md-bandeiras { position: absolute; left: var(--safe-x); top: 60px; display: flex; gap: 14px; }
-.md-bandeiras img { height: 52px; width: auto; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
-.md-dlj { position: absolute; right: var(--safe-x); top: 46px; height: 88px; width: auto; }
-.md-cforce { position: absolute; left: var(--safe-x); bottom: 56px; display: flex; align-items: center; gap: 18px; }
-.md-cforce img { height: 92px; width: auto; }
+.md-bandeiras { position: absolute; left: var(--safe-x); top: 62px; display: flex; gap: 12px; }
+.md-bandeiras img { height: 42px; width: auto; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
+.md-dlj { position: absolute; right: var(--safe-x); top: 52px; height: 70px; width: auto; }
+.md-cforce { position: absolute; left: var(--safe-x); bottom: 58px; display: flex; align-items: center; gap: 16px; }
+.md-cforce img { height: 76px; width: auto; }
 .md-cforce p { margin: 0; display: flex; flex-direction: column; }
-.md-cforce b { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.05; color: var(--c-ouro-claro); letter-spacing: .04em; }
+.md-cforce b { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.05; color: var(--c-ouro-claro); letter-spacing: .04em; }
 .md-cforce span { font-size: 24px; color: var(--c-on-dark-soft); }
-.md-senai { position: absolute; right: var(--safe-x); bottom: 70px; height: 68px; width: auto; }
+.md-senai { position: absolute; right: var(--safe-x); bottom: 70px; height: 52px; width: auto; }
 .md-equipe { position: absolute; left: 520px; right: 520px; bottom: 82px; margin: 0; text-align: center; font-size: 26px; line-height: 1.35; color: var(--c-on-dark); }

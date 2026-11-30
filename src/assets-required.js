@@ -20,7 +20,8 @@ export const REQUIRED = [
   'Brasil.jpg',
   'Selo-DLJ-1.png',
   'senai-logo-recorte.webp',
-  'mascote-aceno.webp',
   'ODS4.png',
   'ODS10.jpg',
+  // Faixa de identidade da cena audience.
+  'logo-icon.webp',
 ]

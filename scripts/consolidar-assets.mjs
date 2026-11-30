@@ -41,8 +41,6 @@ const LISTA = [
   // Emblema da C-FORCE recortado (sem a margem transparente) em alta
   // resolução, para a abertura. O original 1254×1254 continua em assets/.
   ['public/assets/brand/cforce-emblema.png', 'cforce-emblema-recorte.webp', 640, { trim: true }],
-  // V2: mascote acenando, para o encerramento.
-  ['public/assets/mascot-hero-wave.png', 'mascote-aceno.webp', 720, { trim: true }],
   // V2: logos que a equipe colocou em assets/ (originais preservados).
   // SENAI oficial (caixa azul, letras brancas) sem a margem transparente.
   ['keynote:assets/senai1.png', 'senai-logo-recorte.webp', 520, { trim: true }],

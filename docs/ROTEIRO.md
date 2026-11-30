@@ -28,7 +28,7 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| intro.origin / 0–15s | Somos a C-FORCE, de Belém do Pará. Criamos o Cognita Hub porque cada criança merece encontrar um caminho próprio para aprender matemática. | Marca do Cognita Hub e slogan no centro; rio; moldura com bandeiras do Pará e do Brasil, Desafio Liga Jovem, C-FORCE e SENAI. Nomes da equipe e do técnico vêm de `src/config/equipe.js` (hoje vazios, linha oculta). Fica parada: serve de tela de espera. |
+| intro.origin / 0–15s | Somos a C-FORCE, de Belém do Pará. Criamos o Cognita Hub porque cada criança merece encontrar um caminho próprio para aprender matemática. | Fundo Noite Maracajá do site (rosetas, âmbar suave). À esquerda, "Cognita Hub" e "A matemática ao alcance de cada mente."; à direita, a marca completa, grande. Moldura: bandeiras do Pará e do Brasil, Desafio Liga Jovem, C-FORCE · Belém, Pará e SENAI. Nomes da equipe e do técnico vêm de `src/config/equipe.js` (hoje vazios, linha oculta). Fica parada: serve de tela de espera. |
 
 ## 02 — problem (20s) · página 2
 
@@ -97,7 +97,7 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| closing.purpose / 0–10s | Desenvolvido na Amazônia, o Cognita Hub existe para colocar a matemática ao alcance de cada mente. Obrigado. | Mascote acenando, marca e "A matemática ao alcance de cada mente."; mesma moldura da abertura. Fica no telão depois do pitch (repouso do modo defesa). |
+| closing.purpose / 0–10s | Desenvolvido na Amazônia, o Cognita Hub existe para colocar a matemática ao alcance de cada mente. Obrigado. | Continuação da abertura, espelhada: marca à esquerda; à direita, "Obrigada pela atenção!" (texto em `src/config/equipe.js`) e o slogan. Mesmo fundo e moldura. Fica no telão depois do pitch (repouso do modo defesa). |
 
 ## Ensaios e contingência
 
