@@ -6,11 +6,13 @@ import { CATALOG } from '../src/scenes/catalog.js'
 
 const doc = readFileSync(new URL('../docs/CONCORRENTES.md', import.meta.url), 'utf8')
 
-test('innovation dividida em compare (11 s) + position (14 s), mantendo 25 s', () => {
+// V2: a cena de concorrentes (página 6) tem 20 s. Até a reconstrução, ainda
+// roda as duas batidas da V1 (compare + position), proporcionalmente.
+test('innovation (página 6): compare (9 s) + position (11 s) = 20 s no orçamento da V2', () => {
   const cena = CATALOG.find((s) => s.id === 'innovation')
-  assert.deepEqual(cena.beats.map((b) => [b.id, b.seg]), [['innovation.compare', 11], ['innovation.position', 14]])
-  assert.equal(cena.seg, 25)
-  assert.equal(CATALOG.flatMap((s) => s.beats).length, 19)
+  assert.equal(cena.pagina, 6)
+  assert.deepEqual(cena.beats.map((b) => [b.id, b.seg]), [['innovation.compare', 9], ['innovation.position', 11]])
+  assert.equal(cena.seg, 20)
 })
 
 test('alternativas e ênfases conforme CONCORRENTES.md §5 (Matific, Jade, tutoria)', () => {

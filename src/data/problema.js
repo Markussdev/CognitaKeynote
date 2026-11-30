@@ -1,7 +1,48 @@
-// Indicadores da cena problem. Fonte: docs/FONTES.md (§1, §2, §7).
-// Só entram no palco indicadores com status suficientemente verificado.
-// Puro (sem DOM): usado pela cena, pelos testes e, depois, pelo modo defesa.
+// Indicadores da Problemática (cena problem, V2) e do público-alvo (cena
+// audience). Fonte: docs/FONTES.md (§1, §2, §7). Só entram no palco
+// indicadores com status suficientemente verificado.
+// Puro (sem DOM): usado pelas cenas, pelos testes e pelo modo defesa.
 
+// ── Cena problem (V2) · página 2 do deck original ────────────────────
+// Contexto geral da matemática no Brasil. O deck original usava PISA 2025
+// (72%) e posições em ranking; AVALIACAO.md veta 2025 sem comprovação da
+// divulgação oficial e FONTES.md §5 veta rankings — fica o PISA 2022,
+// verificado no Inep. É contexto de estudantes de 15 anos, NÃO resultado do
+// público de 5 a 9 anos (FONTES.md §7): o recorte aparece no próprio rótulo.
+export const PISA_2022 = {
+  id: 'pisa-2022',
+  percentual: 73,
+  ano: 2022,
+  idade: 15,
+  recorte: 'dos estudantes brasileiros de 15 anos ficaram abaixo do nível básico em matemática',
+  nivel: 'nível básico = nível 2 de proficiência',
+  fonte: 'PISA 2022 · Inep/OCDE',
+  url: 'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/acoes-internacionais/divulgados-os-resultados-do-pisa-2022',
+}
+
+// Barreiras da página 2 do deck, reescritas como barreiras que PODEM surgir
+// quando o ensino não considera a criança — não como características
+// universais do autismo (FONTES.md §7; ROTEIRO, problem.barriers da V1:
+// "enunciados, quantidade de estímulos e nível de abstração podem exigir
+// estratégias diferentes de ensino"). Sem números: não há prevalência aqui.
+export const BARREIRAS = [
+  { id: 'abstracao', titulo: 'Abstração', desc: 'passar do concreto para o símbolo' },
+  { id: 'enunciados', titulo: 'Enunciados', desc: 'linguagem longa ou ambígua' },
+  { id: 'funcoes', titulo: 'Funções executivas', desc: 'muitas etapas ao mesmo tempo' },
+  { id: 'generalizacao', titulo: 'Generalização', desc: 'levar o que aprendeu a outro contexto' },
+  { id: 'sensorial', titulo: 'Estímulos sensoriais', desc: 'excesso de som, cor e movimento' },
+]
+
+export const PROBLEMATICA = {
+  lacuna: 'Lacuna na aprendizagem matemática',
+  barreiras: 'Barreiras que podem surgir',
+  barreirasSub: 'quando o ensino não considera cada criança',
+  // Distinção pedida pela equipe e pelo FONTES.md §7 (TEA ≠ discalculia).
+  ressalva: ['Variam de criança para criança.', 'TEA e discalculia são condições distintas: uma não implica a outra.'],
+  mensagem: { antes: 'Por isso, a experiência pedagógica precisa partir de ', destaque: 'cada criança', depois: '.' },
+}
+
+// ── Cena audience · página 4 do deck original ─────────────────────────
 export const BR_5A9 = {
   id: 'tea-br-age',
   percentual: 2.6,
@@ -46,9 +87,11 @@ export function multiplicador() {
 export const EXCLUIDOS = [
   { id: 'tea-pa-age', motivo: '13.413 de 5 a 9 anos no Pará: reprodução intermediária da tabela SIDRA 10145; FONTES pede conferir antes do palco' },
   { id: 'tea-pa-share', motivo: '~45% do Norte: aproximação de imprensa regional' },
-  { id: 'pisa-2025', motivo: 'AVALIACAO.md: não apresentar dados de 2025 sem comprovação da divulgação oficial' },
-  { id: 'pisa-2022', motivo: 'Verificado, mas é contexto de estudantes de 15 anos; FONTES marca como opcional — omitido para não diluir o recorte 5–9' },
-  { id: 'discalculia', motivo: 'Prevalência não confirmada em estudo primário; TEA e discalculia são condições distintas' },
+  { id: 'pisa-2025', motivo: 'AVALIACAO.md: não apresentar dados de 2025 sem comprovação da divulgação oficial (o deck original usava 72% e a 71ª posição)' },
+  { id: 'pisa-ranking', motivo: 'FONTES.md §5: posições em ranking (65ª, 71ª) ficam fora sem conferir metodologia e empates' },
+  { id: 'discalculia', motivo: 'Prevalência não confirmada em estudo primário; no palco, só a distinção TEA ≠ discalculia, sem números' },
+  // pisa-2022 (73%) saiu desta lista na V2: entrou na Problemática como
+  // contexto geral, com "15 anos" e o ano no rótulo (pedido da equipe).
 ]
 
 const int = new Intl.NumberFormat('pt-BR')

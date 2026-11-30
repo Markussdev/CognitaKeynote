@@ -7,8 +7,9 @@
 | P2 | 29/11/2026 | Cenas **Problema** (30 s), **Inovação** (25 s, agora em duas batidas) e **Produto** (15 s) completas. Passagem contínua Produto → Aplicabilidade. |
 | Abertura | 29/11/2026 | **`intro.origin`** (10 s) implementada para validação visual isolada. |
 | P3a | 29/11/2026 | **Modo defesa**: infraestrutura, central privada (`controle.html`) e três painéis (Financeiro, Riscos, Concorrentes; 13 telas). Pesquisa, Produto e Segurança reservados. |
+| **V2 · A** | 30/11/2026 | **Reestruturação V2** pelas 12 páginas do deck original (`docs/V2.md`): catálogo com 12 cenas e 265 s, ponte V1 → V2, Problemática da V1 movida para a cena `audience`, **nova Problemática** (`problem.context`, página 2). Checkpoint da V1: tag `v1-final` + `backups/keynote-v1-f1b2104-dist.zip`. |
 
-Falta só **closing** (10 s), ainda placeholder navegável. Total do pitch inalterado: **280 s**; agora **19 batidas** (innovation dividida em compare + position, aprovado pela equipe no P2).
+**V2 em andamento.** O plano, o mapeamento das 12 páginas, a estratégia de navegação e os padrões visuais estão em `docs/V2.md`. Hoje: 12 cenas, 265 s (margem de 35 s), **21 batidas na transição** (alvo da V2: 15). Reconstruída na V2: Problemática. Ainda V1: abertura, pesquisa, dados, concorrentes, estruturação, aplicabilidade e as três de viabilidade. Placeholder: solução e conclusão. As seções abaixo descrevem a V1 e continuam válidas para as cenas que ainda a usam.
 
 ## Arquitetura
 
@@ -32,13 +33,15 @@ src/components/         peças visuais compartilhadas entre cenas
   ciclo.js/.css         ciclo CONHECER → … → APRENDER ↺ (faixa na Aplicabilidade, palco na Validação)
   marcador.js           marcador de cena (topo esquerdo) + selo de honestidade (topo direito)
 src/scenes/
-  catalog.js            8 cenas, 19 batidas, IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
-  registry.js           id → módulo de cena (placeholder até ser implementada)
+  catalog.js            V2: 12 cenas (pagina, v2), IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
+  registry.js           id → módulo de cena (placeholder até ser implementada; ponte V1 → V2)
   placeholder.js        cena provisória (só título/batida)
-  problem/              index.js, partes.js (matriz 1.000 pontos, colunas de matrículas), CSS
+  problem/              V2: Problemática (lacuna PISA 2022 + barreiras), index.js, partes.js, CSS
+  audience/             a Problemática da V1 (matriz 1.000 pontos, colunas de matrículas), hoje na página 4
   innovation/           index.js, partes.js (alternativas, posicionamento), CSS
   product/              index.js (as três telas da demo em composição), CSS
   shared/handoff.js     posição do painel do tutor compartilhada por product e applicability
+  shared/ponte-v1.js    roda um módulo da V1 sob IDs novos da V2 (costs, cashflow) até a reconstrução
   applicability/        index.js (estados + transições), caso.js (dados fictícios + devolutiva), CSS
   validation/           index.js (estados + transições), partes.js (construtores sem timeline), CSS
   finance/              index.js, partes.js, CSS, finance.json (gerado da planilha, não editar)
@@ -75,7 +78,7 @@ tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hu
 | → · PageDown · Espaço | avança uma batida |
 | ← · PageUp | volta uma batida (sem animação) |
 | Home / End | início / fim |
-| 1–8 e depois Enter (em até 2 s) | salta para o início da cena N (3 = Validação, 6 = Aplicabilidade, 7 = Financeiro) |
+| 1–12 e depois Enter (em até 2 s) | salta para o início da cena N, uma por página do deck (2 = Problemática, 8 = Aplicabilidade, 11 = Fluxo de caixa) |
 | R | refaz a animação da batida atual |
 | F | tela cheia |
 | B ou . | tela preta (liga/desliga) · Esc desliga |
@@ -148,9 +151,13 @@ Escala do gráfico: linear de −R$ 2.500 a R$ 25.000, sem eixo quebrado. As bar
    - Os estados finais da Aplicabilidade não mudaram. A comparação de pixels deu 0 nas batidas sem o painel do tutor. Nas outras, a única diferença é a reamostragem subpixel da logo do rail, vinda da correção de `aspect-ratio` do P1a, imperceptível.
 4. **Mesma história em todas as telas.** O Produto usa o mesmo caso fictício (Lia), o mesmo molde e a mesma devolutiva (`devolutivaDoCaso()` em `caso.js`) da Aplicabilidade.
 
-## Cena Problema (30 s)
+## Problemática V2 (20 s) — `problem.context`
 
-Tela e fala seguem o **FONTES.md §6** (revisão temática mais recente), com os IDs e tempos do ROTEIRO preservados.
+Ver `docs/V2.md` ("Decisões da Problemática"). Composição dividida sem cards: 73% (PISA 2022, 15 anos, Inep/OCDE) + barra de 100 à esquerda; cinco barreiras com ícones à direita, com as ressalvas; mensagem na base. Uma batida, entrada de ~2,3 s.
+
+## Cena Problema da V1 (hoje cena `audience`, página 4)
+
+Tela e fala seguem o **FONTES.md §6** (revisão temática mais recente). Na V2, as batidas viraram `audience.scope` (8 s) e `audience.enrollment` (12 s).
 
 | Batida | Tela | Dados (FONTES.md) |
 |---|---|---|
@@ -331,6 +338,18 @@ src/data/riscos.js       matriz de riscos (planilha), puro
 | 19 | CLAUDE.md §9 ("retorno à tela final") × closing ainda placeholder | O repouso da defesa mostra o encerramento atual | Hoje aparece o placeholder "Cena em construção". Quando o closing for implementado, o repouso passa a mostrá-lo sem mudar nada na defesa |
 
 ## Testes executados
+
+- **V2 · A (30/11/2026):**
+  - `npm test` passou nos **80 testes**. Mudaram (sem perder a intenção):
+    - catálogo: IDs = ROTEIRO v0.2; 12 cenas, uma por página, na ordem; orçamento 15/20/25/20/15/20/15/55/25/20/25/10 = 265 s, margem de 35 s; cenas V2 com composição única; `closing.purpose` como última batida; saltos de 1 a 12;
+    - problema: PISA 2022 = FONTES; sem PISA 2025, ranking, 13.413, 45% ou prevalência de discalculia na Problemática; "discalculia" só na frase da distinção; cinco barreiras sem números e sem generalização ("todas as crianças autistas", "incapaz", "sempre"); barra proporcional. A cena `audience` mantém as proibições da V1;
+    - concorrentes: 9 + 11 = 20 s;
+    - defesa: telas fora do pitch e `closing.purpose` como última batida (no lugar de "19 batidas").
+  - `npm run smoke` passou nas **246 checagens**. Mudanças:
+    - a contagem de batidas vem do catálogo;
+    - IDs fixos da V1 trocados (`finance.cash` → `cashflow.year1`, `finance.costs` → `costs.plan`, 7 + Enter → `product.ecosystem`);
+    - entraram: interrupção e salto a partir da abertura (entrada da Problemática), salto de dois dígitos (1 1 + Enter → cena 11), reload em `#problem.context` e avanço estático para a Problemática.
+    - **Nova seção 2b (legibilidade das cenas V2):** nada fora do palco, nenhum texto sobre outro (tinta real dos glifos, a mesma checagem da defesa, agora parametrizada) e **nenhum texto abaixo de 22 px**. Ela reprovou o marcador de cena (20 px), que passou a usar `--t-meta` (22 px) em todas as cenas.
 
 - **P3a (modo defesa):**
   - `npm test` passou para **72 testes**. Os novos:

@@ -1,6 +1,6 @@
 # Cognita Keynote — Inventário de assets
 
-Atualizado em 29/11/2026. Pasta única e plana: `cognita-keynote/assets/` (sem subpastas, sem `public/`).
+Atualizado em 30/11/2026 (V2). Pasta única e plana: `cognita-keynote/assets/` (sem subpastas, sem `public/`).
 
 ## Como os assets entram no build
 
@@ -43,7 +43,24 @@ As fotos só entram com autorização confirmada pela equipe. Até lá, ficam re
 | Arquivo | Provável cena | Pendência |
 |---|---|---|
 | `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | closing | A abertura usa a cópia recortada `cforce-emblema-recorte.webp` (o `-trim` do Hub tem só 211×288, pouco para o palco). O original fica preservado. |
-| `equiep.jpg` (1280×597) | validation (?), intro ou closing | Parece ter sido feita **na mesma sala da reunião Ruaké** (mesma lousa e camisetas), com a equipe ouvindo. **Não usada** até a equipe confirmar que é de 16/09. Autorização. Nome com erro de digitação; propor uma cópia `equipe-ruake-escuta.jpg` quando for usada. |
+| `equiep.jpg` (1280×597) | validation (página 3) | Parece ter sido feita **na mesma sala da reunião Ruaké** (mesma lousa e camisetas), com a equipe ouvindo. **O deck original da equipe usa esta foto na página da pesquisa** (V2, 30/11), o que reforça a origem. Ainda falta autorização. Nome com erro de digitação; propor uma cópia `equipe-ruake-escuta.jpg` quando for usada. |
+
+### Adicionados pela equipe para a V2 (30/11/2026)
+
+Nenhum está em uso ainda. Conferidos no disco: dimensões, transparência e tamanho.
+
+| Arquivo | Dimensões | Cena prevista (página do deck) | Observação |
+|---|---|---|---|
+| `Brasil.jpg` | 735×418, sem alfa | intro (1), closing (12) | Bandeira; usar pequena, com borda fina, como no deck |
+| `Pará.jpg` | 736×490, sem alfa | intro (1), closing (12) | Bandeira; nome com acento (o manifesto aceita) |
+| `SENAI.png` | 597×335, alfa | intro (1), closing (12) | **Azul sobre transparente: some no fundo ameixa.** No deck, aparece sobre placa branca. Usar placa clara ou pedir uma versão monocromática oficial; não recolorir |
+| `Selo-DLJ-1.png` | 348×153, alfa | intro (1), closing (12) | Desafio Liga Jovem, gradiente rosa/laranja; legível no escuro |
+| `ODS4.png` | 426×426, sem alfa | solution (5) | Ícone oficial ODS 4. Apresentar como alinhamento, não certificação |
+| `ODS10.jpg` | 492×492, sem alfa | solution (5) | Ícone oficial ODS 10 ("Reduzir as desigualdades"). Idem |
+| `ufpa.png` | 300×281, alfa | validation (3) | Brasão da UFPA. **Cuidado:** logo institucional pode sugerir parceria formal; preferir texto, salvo confirmação da equipe |
+| `Espaco_Natividade.png` | 2428×1024, alfa, 920 KB | validation (3) | Logo do Espaço Natividade. Mesmo cuidado. Abaixo do limite de 2 MB do teste; reduzir se entrar no build |
+
+**Foto ainda fora da pasta:** a foto do meio da página 3 do deck (apresentação diante da TV) é a "apresentação presencial" que o VALIDACAO.md citava e faltava no disco. Ela está embutida em `Downloads/cforce - presentation.pdf` e pode ser extraída se a equipe autorizar o uso.
 
 ## Candidatos no Hub, não copiados (escolher quando a cena for construída)
 

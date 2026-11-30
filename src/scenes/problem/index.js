@@ -1,83 +1,79 @@
-// Cena problem (30 s) — recorte nacional 5–9 + Pará, e matrículas na rede
-// estadual paraense. Mesmo contrato/disciplina das outras cenas.
+// Cena problem (V2 · 20 s) — página 2 do deck original: lacuna na
+// aprendizagem matemática + barreiras que podem surgir quando o ensino não
+// considera a criança. UMA batida (problem.context): a composição se monta
+// sozinha em ~2,3 s enquanto quem apresenta já fala; nada espera a
+// animação terminar e não há comando interno.
+//
+// Mesmo contrato das outras cenas: `apply(chave)` redefine toda propriedade
+// que a timeline anima; a timeline termina chamando `apply` de novo.
 import './problem.css'
 import { gsap, MOTION, newTimeline } from '../../engine/timeline.js'
 import { criarMarcador } from '../../components/marcador.js'
-import { criarRecorte, criarMatriculas } from './partes.js'
-
-const PASSOS = ['Recorte', 'Rede estadual']
-const ORDEM = ['pre', 'scope', 'barriers']
-const GRUPO = { pre: null, scope: 'rec', barriers: 'mat' }
+import { PISA_2022 } from '../../data/problema.js'
+import { criarProblematica } from './partes.js'
 
 function create({ root }) {
   const wrap = document.createElement('div')
-  wrap.className = 'pb stage-night'
-  const marcador = criarMarcador({ titulo: 'Problema', passos: PASSOS })
-  const rec = criarRecorte()
-  const mat = criarMatriculas()
-  const grupos = { rec, mat }
-  wrap.append(rec.root, mat.root, marcador.el)
+  wrap.className = 'pq stage-night'
+  const marcador = criarMarcador({ titulo: 'Problemática' })
+  const c = criarProblematica()
+  wrap.append(c.root, marcador.el)
   root.appendChild(wrap)
 
-  const movidos = () => [
-    rec.big, ...rec.big.children, rec.matrizLbl, rec.pa, ...rec.pontosOn,
-    mat.kicker, mat.col0, mat.col1, mat.val0, mat.val1, mat.ano0, mat.ano1, mat.cresc, ...mat.cresc.children, mat.fonte,
+  const textos = () => [
+    c.hLacuna, c.numBloco, c.desc, c.barraLbl, c.fonte,
+    c.hBarreiras, c.sub, ...c.itens, c.ressalva, c.msg,
   ]
-  const raizes = () => [marcador.el, rec.root, mat.root, rec.matriz]
+  const formas = () => [c.barra, c.fill, c.divisor, c.rule]
+  const todos = () => [marcador.el, ...textos(), ...formas()]
+  const contador = { v: PISA_2022.percentual }
 
   function apply(key) {
-    gsap.killTweensOf([...raizes(), ...movidos()])
-    marcador.marcar(ORDEM.indexOf(key) - 1)
-    gsap.set(marcador.el, { autoAlpha: key === 'pre' ? 0 : 1 })
-    Object.entries(grupos).forEach(([nome, g]) => gsap.set(g.root, { autoAlpha: GRUPO[key] === nome ? 1 : 0 }))
-    gsap.set(rec.matriz, { autoAlpha: 1 })
-    gsap.set(movidos(), { autoAlpha: 1, x: 0, y: 0, scale: 1, scaleY: 1 })
+    gsap.killTweensOf([...todos(), contador])
+    const visivel = key !== 'pre'
+    contador.v = PISA_2022.percentual
+    c.num.textContent = String(PISA_2022.percentual)
+    gsap.set(todos(), { autoAlpha: visivel ? 1 : 0, x: 0, y: 0, scaleX: 1, scaleY: 1 })
   }
 
-  const entra = (tl, els, pos, vars = {}) => tl.fromTo(els, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: MOTION.base, ...vars }, pos)
+  const entra = (tl, els, pos, vars = {}) => tl.fromTo(els, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.42, ...vars }, pos)
 
-  const BUILD = {
-    scope(tl) {
-      tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: MOTION.base }, 0)
-      tl.set(rec.root, { autoAlpha: 1 }, 0)
-      const [num, desc, fonte] = rec.big.children
-      entra(tl, num, 0.15, { duration: MOTION.slow })
-      entra(tl, desc, 0.55)
-      entra(tl, fonte, 0.8)
-      // 1.000 crianças → 26 se acendem.
-      tl.fromTo(rec.matriz, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.9)
-      tl.fromTo(rec.pontosOn, { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: 0.3, stagger: 0.045, ease: 'back.out(2)' }, 1.4)
-      entra(tl, rec.matrizLbl, 2.6)
-      // E no Pará.
-      entra(tl, rec.pa, 3.3)
-    },
-    barriers(tl) {
-      tl.to(rec.root, { autoAlpha: 0, duration: 0.35, ease: 'none' }, 0)
-      tl.set(mat.root, { autoAlpha: 1 }, 0)
-      entra(tl, mat.kicker, 0.3)
-      tl.fromTo(mat.col0, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: 'power2.out' }, 0.7)
-      entra(tl, [mat.ano0, mat.val0], 0.9)
-      tl.fromTo(mat.col1, { scaleY: 0 }, { scaleY: 1, duration: 1.0, ease: 'power2.out' }, 1.6)
-      entra(tl, [mat.ano1, mat.val1], 2.2)
-      entra(tl, mat.cresc.children, 2.7, { stagger: 0.25, duration: MOTION.slow })
-      entra(tl, mat.fonte, 3.2)
-    },
+  function build(tl) {
+    tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0)
+    // Esquerda: o indicador cresce junto com a barra (73 de cada 100).
+    entra(tl, c.hLacuna, 0.05)
+    tl.call(() => { c.num.textContent = '0' }, null, 0)
+    entra(tl, c.numBloco, 0.15, { duration: 0.5 })
+    tl.fromTo(contador, { v: 0 }, {
+      v: PISA_2022.percentual, duration: 0.8, ease: 'power2.out',
+      onUpdate: () => { c.num.textContent = String(Math.round(contador.v)) },
+    }, 0.15)
+    tl.fromTo(c.barra, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.2)
+    tl.fromTo(c.fill, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 0.15)
+    entra(tl, c.desc, 0.45)
+    entra(tl, [c.barraLbl, c.fonte], 0.85, { stagger: 0.08 })
+    // Direita: as barreiras chegam uma a uma, sem esperar a fala.
+    tl.fromTo(c.divisor, { autoAlpha: 1, scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: MOTION.easeInOut }, 0.3)
+    entra(tl, [c.hBarreiras, c.sub], 0.55, { stagger: 0.08 })
+    tl.fromTo(c.itens, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1 }, 0.8)
+    entra(tl, c.ressalva, 1.45)
+    // Base: a mensagem que leva à solução.
+    tl.fromTo(c.rule, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: MOTION.easeInOut }, 1.6)
+    entra(tl, c.msg, 1.75, { duration: 0.5 })
   }
 
   return {
-    enter(beatId, { from, animate }) {
-      const key = beatId.split('.')[1]
-      if (!GRUPO[key]) throw new Error(`[problem] batida desconhecida: ${beatId}`)
-      if (!animate) { apply(key); return null }
-      apply(from ? from.split('.')[1] : 'pre')
+    enter(beatId, { animate }) {
+      if (beatId !== 'problem.context') throw new Error(`[problem] batida desconhecida: ${beatId}`)
+      if (!animate) { apply('context'); return null }
+      apply('pre')
       const tl = newTimeline(beatId)
-      tl.call(() => marcador.marcar(ORDEM.indexOf(key) - 1), null, 0)
-      BUILD[key](tl)
-      tl.call(() => apply(key))
+      build(tl)
+      tl.call(() => apply('context'))
       return tl
     },
     destroy() {
-      gsap.killTweensOf([...raizes(), ...movidos()])
+      gsap.killTweensOf([...todos(), contador])
       wrap.remove()
     },
   }

@@ -12,9 +12,11 @@ import { bindKeyboard } from '../src/engine/navigation.js'
 const FIM = { atEnd: true, enabled: true }
 const MEIO = { atEnd: false, enabled: true }
 
-test('catálogo da defesa fica fora das 19 batidas do pitch', () => {
+test('catálogo da defesa fica fora das batidas do pitch (e o pitch termina em closing.purpose)', () => {
   const batidas = CATALOG.flatMap((s) => s.beats.map((b) => b.id))
-  assert.equal(batidas.length, 19)
+  // V2: a contagem de batidas muda a cada cena reconstruída; o que a defesa
+  // exige é estar fora do pitch e entrar só na última batida.
+  assert.equal(batidas.at(-1), 'closing.purpose')
   for (const t of TELAS) assert.ok(!batidas.includes(t.id), `${t.id} colide com uma batida`)
   assert.ok(!CATALOG.some((s) => s.id === 'defense' || s.id === 'defesa'))
 })

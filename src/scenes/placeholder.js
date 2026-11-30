@@ -11,11 +11,11 @@ export function placeholderScene(sceneId) {
       wrap.className = 'wip-scene stage-night'
       const n = scene.beats.length
       wrap.innerHTML = `
-        <p class="wip-kicker">Cena em construção · ${scene.seg} s</p>
+        <p class="wip-kicker">Cena em construção · ${scene.seg} s${scene.pagina ? ` · página ${scene.pagina} do deck` : ''}</p>
         <h1 class="wip-title">${scene.titulo}</h1>
         <p class="wip-beat" data-ref="beat"></p>
         <div class="wip-dots">${scene.beats.map((b) => `<span data-dot="${b.id}"></span>`).join('')}</div>
-        <p class="wip-note">${n} batida${n > 1 ? 's' : ''} no roteiro · a construir depois da validação da Aplicabilidade</p>`
+        <p class="wip-note">${n} batida${n > 1 ? 's' : ''} no roteiro · a construir na V2 (docs/V2.md)</p>`
       root.appendChild(wrap)
       const beatEl = wrap.querySelector('[data-ref="beat"]')
       const dots = wrap.querySelectorAll('[data-dot]')

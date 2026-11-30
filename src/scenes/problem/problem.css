@@ -1,38 +1,64 @@
-/* Cena problem — números grandes, fonte sempre visível, Pará em destaque. */
-.pb { position: absolute; inset: 0; --pb-dot: rgba(234, 220, 244, .2); }
-.pb-recorte, .pb-matr { position: absolute; inset: 0; }
+/* Cena problem (V2) — composição dividida, sem cards: indicador + barra à
+   esquerda, barreiras com ícones à direita, mensagem na base.
+   Grade: coluna A 96–816 · divisor 912 · coluna B 1008–1824. */
+.pq { position: absolute; inset: 0; --pq-ico: rgba(234, 220, 244, .92); --pq-linha: rgba(234, 220, 244, .16); }
+.pq-comp { position: absolute; inset: 0; }
 
-/* ── 1. Recorte ────────────────────────────────────────────────── */
-.pb-big { position: absolute; left: var(--safe-x); top: 170px; width: 760px; }
-.pb-num { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 250px; line-height: .9; color: var(--c-ouro-claro); }
-.pb-desc { margin: 24px 0 0; font-size: 42px; line-height: 1.25; color: #fff; }
-.pb-fonte { margin: 22px 0 0; font-size: 22px; font-weight: 700; letter-spacing: .06em; color: var(--c-on-dark-soft); }
-.pb-matriz { position: absolute; left: 944px; top: 196px; display: grid; }
-.pb-matriz span { width: 14px; height: 14px; border-radius: 50%; background: var(--pb-dot); }
-.pb-matriz span.on { background: var(--c-ouro); box-shadow: 0 0 0 4px rgba(255, 182, 44, .22); }
-.pb-matriz-lbl { position: absolute; left: 944px; top: 762px; margin: 0; font-size: 28px; color: var(--c-on-dark); }
-.pb-matriz-lbl b { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--c-ouro-claro); }
+.pq-h { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: #fff; }
 
-.pb-pa {
-  position: absolute; left: var(--safe-x); right: var(--safe-x); top: 850px;
-  display: flex; align-items: center; gap: 34px;
-  padding-top: 30px;
-  border-top: 2px solid rgba(234, 220, 244, .16);
+/* ── A. Lacuna ─────────────────────────────────────────────────── */
+.pq-lacuna { position: absolute; left: var(--safe-x); top: 164px; width: 720px; }
+.pq-num {
+  margin: 22px 0 0;
+  font-family: var(--font-display); font-weight: 800; font-size: 236px; line-height: .86;
+  color: var(--c-ouro-claro);
 }
-.pb-pa-k { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
-.pb-pa-num { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 96px; line-height: 1; color: #fff; }
-.pb-pa-desc { margin: 0; font-size: 32px; line-height: 1.3; color: var(--c-on-dark); }
-.pb-pa-desc span { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; letter-spacing: .06em; color: var(--c-on-dark-soft); }
+.pq-pct { font-size: .62em; margin-left: 6px; }
+.pq-desc { margin: 18px 0 0; font-size: 38px; line-height: 1.28; color: #fff; }
 
-/* ── 2. Matrículas na rede estadual ───────────────────────────── */
-.pb-k { top: 140px; }
-.pb-col { position: absolute; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; }
-.pb-col--antes { background: #c4a3dc; }
-.pb-col--depois { background: linear-gradient(180deg, var(--c-ouro-claro) 0%, var(--c-ouro) 100%); }
-.pb-col-v { position: absolute; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 76px; line-height: 1; color: #fff; }
-.pb-col-a { position: absolute; margin: 0; text-align: center; font-size: 32px; font-weight: 700; color: var(--c-on-dark); }
-.pb-base { position: absolute; left: var(--safe-x); width: 860px; height: 0; border-top: 3px solid rgba(255, 255, 255, .75); }
-.pb-cresc { position: absolute; left: 1060px; top: 330px; }
-.pb-cresc-n { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 230px; line-height: .9; color: var(--c-ouro-claro); }
-.pb-cresc-d { margin: 18px 0 0; font-size: 44px; color: #fff; }
-.pb-fonte--rodape { position: absolute; left: var(--safe-x); top: 984px; margin: 0; }
+.pq-barra {
+  position: relative; margin-top: 40px; height: 52px;
+  border-radius: 26px; overflow: hidden;
+  background: rgba(234, 220, 244, .14);
+}
+.pq-barra-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--c-ouro) 0%, var(--c-ouro-claro) 100%);
+  transform-origin: 0 50%;
+}
+/* Divisões de 10 em 10: a barra lê como "de cada 100". */
+.pq-barra-div i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--c-night); opacity: .55; }
+.pq-barra-lbl { margin: 16px 0 0; font-size: 28px; color: var(--c-on-dark); }
+.pq-barra-lbl b { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--c-ouro-claro); }
+.pq-fonte { margin: 26px 0 0; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }
+
+/* ── Divisor ───────────────────────────────────────────────────── */
+.pq-div { position: absolute; left: 911px; top: 172px; width: 2px; height: 664px; background: var(--pq-linha); transform-origin: 50% 0; }
+
+/* ── B. Barreiras ──────────────────────────────────────────────── */
+.pq-barreiras { position: absolute; left: 1008px; top: 164px; width: 816px; }
+.pq-sub { margin: 10px 0 0; font-size: 30px; line-height: 1.25; color: var(--c-on-dark-soft); }
+.pq-lista { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pq-item { display: flex; align-items: center; gap: 30px; height: 92px; }
+.pq-ico {
+  flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(234, 220, 244, .08);
+}
+.pq-ico svg { width: 66px; height: 66px; overflow: visible; }
+.pq-ico .s { fill: none; stroke: var(--pq-ico); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.pq-ico .s-a { fill: none; stroke: var(--c-ouro); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.pq-ico .f { fill: var(--pq-ico); }
+.pq-ico .a { fill: var(--c-ouro); }
+.pq-ico .t { font-family: var(--font-display); font-weight: 800; font-size: 32px; fill: var(--c-ouro-claro); text-anchor: middle; }
+.pq-ico .t-escuro { fill: var(--c-night); font-size: 22px; }
+.pq-txt { display: flex; flex-direction: column; gap: 2px; }
+.pq-txt b { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1.05; color: #fff; }
+.pq-txt span { font-size: 28px; line-height: 1.2; color: var(--c-on-dark); }
+.pq-ressalva { margin: 22px 0 0; font-size: 23px; line-height: 1.4; color: var(--c-on-dark-soft); }
+.pq-ressalva span { display: block; }
+
+/* ── Base: mensagem ────────────────────────────────────────────── */
+.pq-rule { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 906px; height: 2px; background: var(--pq-linha); transform-origin: 0 50%; }
+.pq-msg { position: absolute; left: var(--safe-x); top: 936px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1.1; color: #fff; }
+.pq-msg em { font-style: normal; color: var(--c-ouro-claro); }

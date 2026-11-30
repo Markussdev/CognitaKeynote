@@ -2,6 +2,8 @@
 
 Versão 0.1. Acompanha `ROTEIRO.md` e `AVALIACAO.md`. Direção de arte proposta, não arte final nem implementação testada.
 
+> **V2 (30/11/2026):** este storyboard descreve a V1 (8 cenas, 19 batidas). A estrutura agora segue as 12 páginas do deck original — mapeamento, regras de composição e de animação em `docs/V2.md`; IDs e tempos em `ROTEIRO.md` v0.2. O contrato visual e técnico abaixo continua valendo.
+
 ## Contrato visual e técnico
 
 - Vanilla JS + Vite + GSAP, projeto independente; não modificar o Cognita Hub de produção.

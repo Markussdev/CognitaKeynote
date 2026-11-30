@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { CATALOG } from '../src/scenes/catalog.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -165,13 +166,49 @@ async function main() {
       throw new Error('animação não terminou')
     }
     const sig = () => evaluate(SIGNATURE)
+    // Dentro do palco: nenhum texto ou bloco de `sel` sai dos 1920×1080.
+    const foraDoPalco = (sel) => evaluate(`(() => { const s = document.getElementById('stage').getBoundingClientRect(); const k = s.width / 1920; const out = []; for (const el of document.querySelectorAll(${JSON.stringify(sel + ' *')})) { const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; const x0 = (r.left - s.left) / k, y0 = (r.top - s.top) / k, x1 = (r.right - s.left) / k, y1 = (r.bottom - s.top) / k; if (x0 < -1 || y0 < -1 || x1 > 1921 || y1 > 1081) out.push(el.tagName + '.' + el.className + ' ' + [x0, y0, x1, y1].map(Math.round).join(',')) } return out.slice(0, 4) })()`)
+    // Textos que se atropelam: compara a TINTA de cada nó de texto — caixa
+    // da linha (Range.getClientRects) recortada pelas métricas reais dos
+    // glifos (canvas measureText, mesma fonte computada). A caixa de conteúdo
+    // da Baloo é bem mais alta que as letras; a tinta não.
+    const sobrepostos = (sel) => evaluate(`(() => {
+      const ctx = document.createElement('canvas').getContext('2d')
+      const caixas = []
+      const w = document.createTreeWalker(document.querySelector(${JSON.stringify(sel)}), NodeFilter.SHOW_TEXT)
+      for (let n = w.nextNode(), i = 0; n; n = w.nextNode(), i += 1) {
+        const txt = n.textContent.trim()
+        if (!txt) continue
+        const cs = getComputedStyle(n.parentElement)
+        if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue
+        ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily
+        const m = ctx.measureText(cs.textTransform === 'uppercase' ? txt.toUpperCase() : txt)
+        const r = document.createRange(); r.selectNodeContents(n)
+        for (const c of r.getClientRects()) {
+          if (c.width <= 1 || c.height <= 1) continue
+          const base = c.top + m.fontBoundingBoxAscent
+          caixas.push({ i, t: txt.slice(0, 24), l: c.left, r: c.right, top: base - m.actualBoundingBoxAscent, bot: base + m.actualBoundingBoxDescent })
+        }
+      }
+      const out = []
+      for (let a = 0; a < caixas.length; a += 1) for (let b = a + 1; b < caixas.length; b += 1) {
+        const x = caixas[a], y = caixas[b]
+        if (x.i === y.i) continue
+        const ow = Math.min(x.r, y.r) - Math.max(x.l, y.l)
+        const oh = Math.min(x.bot, y.bot) - Math.max(x.top, y.top)
+        if (ow > 3 && oh > 2) out.push('"' + x.t + '" × "' + y.t + '"')
+      }
+      return out.slice(0, 4)
+    })()`)
 
     // ── 1. Carga e recursos ───────────────────────────────────────────
     console.log('\n1. Carga inicial (1920×1080)')
     await viewport(1920, 1080)
     await navigate(BASE)
     const beats = await evaluate('window.__keynote.presenter.nav.beats.map((b) => b.beatId)')
-    check(beats.length === 19, `catálogo com 19 batidas (${beats.length})`)
+    const esperadas = CATALOG.flatMap((s) => s.beats.map((b) => b.id))
+    check(beats.length === esperadas.length && beats.join() === esperadas.join(), `palco com as ${esperadas.length} batidas do catálogo, na ordem (${beats.length})`)
+    check(await evaluate('window.__keynote.catalog.length') === 12, 'V2: 12 cenas (uma por página do deck)')
     check(await evaluate('window.__keynote.presenter.state.beatId') === 'intro.origin', 'sem hash abre em intro.origin')
     check(await evaluate('document.documentElement.dataset.motion') === 'full', '?motion=on força movimento completo')
     const fonts = await evaluate(`Promise.all([document.fonts.load('700 30px "Baloo 2"'), document.fonts.load('400 20px "Atkinson Hyperlegible"')]).then(() => [document.fonts.check('700 30px "Baloo 2"'), document.fonts.check('400 20px "Atkinson Hyperlegible"')])`)
@@ -198,6 +235,21 @@ async function main() {
     }
     const imgs = await evaluate(`[...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src)`)
     check(imgs.length === 0, `todas as imagens carregadas (${imgs.join(', ') || 'nenhuma quebrada'})`)
+
+    // ── 2b. Cenas V2: legibilidade no palco ────────────────────────────
+    console.log('\n2b. Cenas reconstruídas na V2: nada fora do palco, nenhum texto sobre outro, nada abaixo de 22 px')
+    const cenasV2 = CATALOG.filter((s) => s.v2)
+    for (const cena of cenasV2) {
+      for (const b of cena.beats) {
+        await dispatch({ type: 'goto', beatId: b.id }); await settle(); await sleep(200)
+        const fora = await foraDoPalco('.scene-layer:last-of-type')
+        check(fora.length === 0, `${b.id}: nada fora do palco${fora.length ? ' · ' + fora.join(' | ') : ''}`)
+        const sob = await sobrepostos('.scene-layer:last-of-type')
+        check(sob.length === 0, `${b.id}: nenhum texto sobre outro${sob.length ? ' · ' + sob.join(' | ') : ''}`)
+        const miudos = await evaluate(`(() => { const out = []; const w = document.createTreeWalker(document.querySelector('.scene-layer:last-of-type'), NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim()) continue; const px = parseFloat(getComputedStyle(n.parentElement).fontSize); if (px < 22) out.push(n.textContent.trim().slice(0, 24) + ' ' + px + 'px') } return out.slice(0, 4) })()`)
+        check(miudos.length === 0, `${b.id}: nenhum texto abaixo de 22 px${miudos.length ? ' · ' + miudos.join(' | ') : ''}`)
+      }
+    }
 
     // ── 3. Avanço animado = mesmo estado do salto ──────────────────────
     console.log('\n3. Avanço animado do início ao fim (cada batida termina no estado de referência)')
@@ -228,7 +280,7 @@ async function main() {
 
     // ── 5. Cliques rápidos durante transições ──────────────────────────
     console.log('\n5. Comandos durante transições (interrupção)')
-    for (const [inicio, n] of [['product.ecosystem', 6], ['validation.listen', 3], ['finance.learning', 3], ['innovation.compare', 3]]) {
+    for (const [inicio, n] of [['intro.origin', 3], ['product.ecosystem', 6], ['validation.listen', 3], ['finance.learning', 3], ['innovation.compare', 3]]) {
       await dispatch({ type: 'goto', beatId: inicio })
       for (let k = 0; k < n; k += 1) { await dispatch({ type: 'next' }); await sleep(120) }
       await settle(); await waitIdle(); await sleep(80)
@@ -244,7 +296,7 @@ async function main() {
       await dispatch({ type: 'prev' }); await sleep(60)
       await confere(beats[i - 1], `voltar no meio da animação de ${id} → ${beats[i - 1]} íntegro`)
     }
-    for (const [a, b] of [['applicability.adapt', 'applicability.followup'], ['finance.revenue', 'finance.cash'], ['validation.listen', 'validation.learning2'], ['finance.costs', 'validation.learning1']]) {
+    for (const [a, b] of [['intro.origin', 'applicability.child'], ['applicability.adapt', 'applicability.followup'], ['finance.revenue', 'cashflow.year1'], ['validation.listen', 'validation.learning2'], ['costs.plan', 'validation.learning1']]) {
       await dispatch({ type: 'goto', beatId: a })
       await dispatch({ type: 'next' }); await sleep(400)
       await dispatch({ type: 'goto', beatId: b }); await sleep(60)
@@ -283,9 +335,13 @@ async function main() {
     await key('PageUp', 'PageUp', { vk: 33 }); await sleep(250)
     check(await beatAtual() === 'applicability.profile', 'PageUp volta')
     await key('7', 'Digit7', { vk: 55, text: '7' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
-    check(await beatAtual() === 'finance.learning', '7 + Enter salta para a cena 7 (finance)')
+    check(await beatAtual() === 'product.ecosystem', '7 + Enter salta para a cena 7 (product, página 7)')
     await key('3', 'Digit3', { vk: 51, text: '3' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
     check(await beatAtual() === 'validation.listen', '3 + Enter salta para a cena 3 (validation)')
+    await key('1', 'Digit1', { vk: 49, text: '1' }); await key('1', 'Digit1', { vk: 49, text: '1' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'cashflow.year1', '1 1 + Enter salta para a cena 11 (dois dígitos: cashflow)')
+    await key('2', 'Digit2', { vk: 50, text: '2' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'problem.context', '2 + Enter salta para a cena 2 (problem)')
     await key('Home', 'Home', { vk: 36 }); await sleep(250)
     check(await beatAtual() === 'intro.origin', 'Home vai ao início')
     await key('End', 'End', { vk: 35 }); await sleep(250)
@@ -297,14 +353,14 @@ async function main() {
 
     // ── 8. Reload com hash ─────────────────────────────────────────────
     console.log('\n8. Reload')
-    for (const id of ['applicability.mediate', 'finance.cash', 'validation.learning1']) {
+    for (const id of ['problem.context', 'applicability.mediate', 'cashflow.year1', 'validation.learning1']) {
       await navigate(`${BASE}#${id}`)
       await confere(id, `reload em #${id} reconstrói o mesmo estado`)
     }
 
     // ── 9. Escala / letterbox ──────────────────────────────────────────
     console.log('\n9. Escala do palco')
-    await dispatch({ type: 'goto', beatId: 'finance.cash' }); await sleep(200)
+    await dispatch({ type: 'goto', beatId: 'cashflow.year1' }); await sleep(200)
     for (const [w, h] of [[1920, 1080], [1366, 768], [1024, 768], [1280, 1024]]) {
       await viewport(w, h); await sleep(200)
       const r = await evaluate(`(() => { const b = document.getElementById('stage').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight } })()`)
@@ -317,6 +373,14 @@ async function main() {
     // ── 10. Modo estático (?motion=off / sistema com movimento reduzido) ──
     console.log('\n10. Modo estático')
     await viewport(1920, 1080)
+    await navigate(`${ORIGIN}?motion=off#intro.origin`)
+    await dispatch({ type: 'next' }); await sleep(30)
+    {
+      const busy = await evaluate('window.__keynote.presenter.busy')
+      const s = await sig()
+      check(!busy && s === ref['problem.context'], 'avanço estático instantâneo e idêntico → problem.context (troca de cena)')
+      if (s !== ref['problem.context']) console.log(diffSig(ref['problem.context'], s))
+    }
     for (const inicio of ['validation.listen', 'applicability.profile', 'finance.learning']) {
       await navigate(`${ORIGIN}?motion=off#${inicio}`)
       check(await evaluate('document.documentElement.dataset.motion') === 'reduced', `?motion=off marca modo reduzido (${inicio.split('.')[0]})`)
@@ -344,46 +408,15 @@ async function main() {
     check(ids === 1, 'camada da defesa montada uma vez no palco')
     const defState = () => evaluate('JSON.stringify(window.__keynote.defense.state)')
     const camada = () => evaluate(`(() => { const l = document.getElementById('defense-layer'); return { filhos: l.children.length, vis: getComputedStyle(l).visibility, tela: l.lastElementChild?.dataset.tela || null } })()`)
-    // Dentro do palco: nenhum texto ou bloco da tela sai dos 1920×1080.
-    const foraDoPalco = () => evaluate(`(() => { const s = document.getElementById('stage').getBoundingClientRect(); const k = s.width / 1920; const out = []; for (const el of document.querySelectorAll('#defense-layer .dp *')) { const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; const x0 = (r.left - s.left) / k, y0 = (r.top - s.top) / k, x1 = (r.right - s.left) / k, y1 = (r.bottom - s.top) / k; if (x0 < -1 || y0 < -1 || x1 > 1921 || y1 > 1081) out.push(el.tagName + '.' + el.className + ' ' + [x0, y0, x1, y1].map(Math.round).join(',')) } return out.slice(0, 4) })()`)
-    // Textos que se atropelam: compara a TINTA de cada nó de texto — caixa
-    // da linha (Range.getClientRects) recortada pelas métricas reais dos
-    // glifos (canvas measureText, mesma fonte computada). A caixa de conteúdo
-    // da Baloo é bem mais alta que as letras; a tinta não.
-    const sobrepostos = () => evaluate(`(() => {
-      const ctx = document.createElement('canvas').getContext('2d')
-      const caixas = []
-      const w = document.createTreeWalker(document.querySelector('#defense-layer .dp'), NodeFilter.SHOW_TEXT)
-      for (let n = w.nextNode(), i = 0; n; n = w.nextNode(), i += 1) {
-        const txt = n.textContent.trim()
-        if (!txt) continue
-        const cs = getComputedStyle(n.parentElement)
-        ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily
-        const m = ctx.measureText(cs.textTransform === 'uppercase' ? txt.toUpperCase() : txt)
-        const r = document.createRange(); r.selectNodeContents(n)
-        for (const c of r.getClientRects()) {
-          if (c.width <= 1 || c.height <= 1) continue
-          const base = c.top + m.fontBoundingBoxAscent
-          caixas.push({ i, t: txt.slice(0, 24), l: c.left, r: c.right, top: base - m.actualBoundingBoxAscent, bot: base + m.actualBoundingBoxDescent })
-        }
-      }
-      const out = []
-      for (let a = 0; a < caixas.length; a += 1) for (let b = a + 1; b < caixas.length; b += 1) {
-        const x = caixas[a], y = caixas[b]
-        if (x.i === y.i) continue
-        const ow = Math.min(x.r, y.r) - Math.max(x.l, y.l)
-        const oh = Math.min(x.bot, y.bot) - Math.max(x.top, y.top)
-        if (ow > 3 && oh > 2) out.push('"' + x.t + '" × "' + y.t + '"')
-      }
-      return out.slice(0, 4)
-    })()`)
+    // foraDoPalco/sobrepostos: definidos no início, agora com seletor.
+    const DP = '#defense-layer .dp'
     const tecla = async (k, code, vk, extra = {}) => { await key(k, code, { vk, text: k.length === 1 ? k : undefined, ...extra }); await sleep(60) }
     const waitDef = async () => { await evaluate('window.__keynote.defense.settle()'); await sleep(60) }
 
     await viewport(1920, 1080)
-    await navigate(`${BASE}#finance.cash`)
+    await navigate(`${BASE}#cashflow.year1`)
     await tecla('d', 'KeyD', 68)
-    check(!(await evaluate('window.__keynote.defense.active')) && await beatAtual() === 'finance.cash', 'D no meio do pitch não faz nada (só no encerramento)')
+    check(!(await evaluate('window.__keynote.defense.active')) && await beatAtual() === 'cashflow.year1', 'D no meio do pitch não faz nada (só no encerramento)')
     await key('End', 'End', { vk: 35 }); await sleep(300)
     const sigFim = await sig()
     check(sigFim === ref['closing.purpose'], 'encerramento íntegro antes da defesa')
@@ -398,10 +431,10 @@ async function main() {
     for (let i = 0; i < todas.length; i += 1) {
       if (i > 0) { await sleep(200); await tecla('ArrowRight', 'ArrowRight', 39); await waitDef() }
       const c = await camada()
-      const fora = await foraDoPalco()
+      const fora = await foraDoPalco(DP)
       check(c.tela === todas[i] && c.filhos === 1 && c.vis === 'visible', `→ ${todas[i]} no telão (uma tela só)`)
       check(fora.length === 0, `${todas[i]}: nada fora do palco${fora.length ? ' · ' + fora.join(' | ') : ''}`)
-      const sob = await sobrepostos()
+      const sob = await sobrepostos(DP)
       check(sob.length === 0, `${todas[i]}: nenhum texto sobre outro${sob.length ? ' · ' + sob.join(' | ') : ''}`)
       check(await beatAtual() === 'closing.purpose', `${todas[i]}: pitch parado no encerramento`)
       await shot(`defesa-${todas[i]}`)
@@ -435,8 +468,8 @@ async function main() {
     check(!(await evaluate('window.__keynote.defense.active')) && cs.filhos === 0 && await beatAtual() === 'closing.purpose', 'D sai da defesa e volta ao encerramento')
     check(await sig() === sigFim, 'após sair: encerramento idêntico')
     await key('ArrowLeft', 'ArrowLeft', { vk: 37 }); await sleep(300)
-    check(await beatAtual() === 'finance.cash', 'teclado do pitch volta a funcionar ao sair (← vai para finance.cash)')
-    await confere('finance.cash', 'finance.cash íntegro depois da defesa')
+    check(await beatAtual() === 'cashflow.year1', 'teclado do pitch volta a funcionar ao sair (← vai para cashflow.year1)')
+    await confere('cashflow.year1', 'cashflow.year1 íntegro depois da defesa')
     await navigate(`${BASE}#closing.purpose`)
     check(!(await evaluate('window.__keynote.defense.active')), 'reload depois de sair não reabre a defesa')
     await navigate(`${BASE}&defesa=off#closing.purpose`)
@@ -514,12 +547,12 @@ async function main() {
     check(await ate(`window.__controle.remoto.defense.active === false`) && !(await evaluate('window.__keynote.defense.active')), 'Sair pela central desliga a defesa')
     check(await beatAtual() === 'closing.purpose' && await sig() === sigFim, 'após sair pela central: pitch no encerramento, íntegro')
     // Fora do encerramento a central não consegue entrar.
-    await dispatch({ type: 'goto', beatId: 'finance.cash' }); await sleep(300)
-    check(await ate(`window.__controle.remoto.pitch.beatId === 'finance.cash'`), 'central acompanha a batida do pitch')
+    await dispatch({ type: 'goto', beatId: 'cashflow.year1' }); await sleep(300)
+    check(await ate(`window.__controle.remoto.pitch.beatId === 'cashflow.year1'`), 'central acompanha a batida do pitch')
     check(await cev(`document.querySelector('[data-acao="entrar"]').disabled`), 'Entrar desabilitado fora do encerramento')
     await cev(`window.__controle.enviar({ type: 'enter' }, 'teste')`); await sleep(500)
     check(!(await evaluate('window.__keynote.defense.active')), 'comando de entrar fora do encerramento é recusado pelo palco')
-    await confere('finance.cash', 'pitch intacto após a recusa')
+    await confere('cashflow.year1', 'pitch intacto após a recusa')
     await cshot('central-pitch')
     // Palco fechado: a central mostra a queda.
     await cdp.send('Page.navigate', { url: 'about:blank' }); await sleep(300)

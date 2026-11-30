@@ -71,7 +71,7 @@ function isTypingTarget(el) {
 // não age — a defesa trata as teclas e o pitch fica parado onde está.
 export function bindKeyboard({ dispatch, toggleBlackout, toggleFullscreen, onEscape, suspended = () => false, win = window, now = () => performance.now() }) {
   let lastNav = -Infinity
-  // Salto controlado: dígito(s) da cena (1–8) + Enter em até 2 s.
+  // Salto controlado: dígito(s) da cena (1–12 na V2) + Enter em até 2 s.
   let pendingDigits = ''
   let pendingTimer = null
 

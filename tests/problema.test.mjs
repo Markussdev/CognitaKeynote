@@ -1,10 +1,56 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { BR_5A9, PA_TOTAL, PA_MATRICULAS, EXCLUIDOS, crescimentoCalculado, multiplicador } from '../src/data/problema.js'
-import { pontosDestacados, MATRIZ, alturaColuna, COLUNAS } from '../src/scenes/problem/partes.js'
+import { PISA_2022, BARREIRAS, PROBLEMATICA, BR_5A9, PA_TOTAL, PA_MATRICULAS, EXCLUIDOS, crescimentoCalculado, multiplicador } from '../src/data/problema.js'
+import { pontosDestacados, MATRIZ, alturaColuna, COLUNAS } from '../src/scenes/audience/partes.js'
+import { BARRA, larguraPreenchida, ICONES_IDS } from '../src/scenes/problem/partes.js'
 
 const fontes = readFileSync(new URL('../docs/FONTES.md', import.meta.url), 'utf8')
+const semComentarios = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '')
+const lerPasta = (rel) => {
+  const dir = new URL(rel, import.meta.url)
+  return readdirSync(dir).filter((n) => /\.(js|css)$/.test(n)).map((n) => semComentarios(readFileSync(new URL(n, dir), 'utf8'))).join('\n')
+}
+
+// ── Cena problem (V2 · página 2): lacuna + barreiras ─────────────────
+
+test('Problemática: PISA 2022 = linha verificada do FONTES.md, com 15 anos e ano no rótulo', () => {
+  assert.equal(PISA_2022.percentual, 73)
+  assert.ok(fontes.includes('| pisa-2022 | 73% |'))
+  assert.equal(PISA_2022.ano, 2022)
+  assert.match(PISA_2022.recorte, /15 anos/)
+  assert.match(PISA_2022.fonte, /PISA 2022/)
+  assert.match(PISA_2022.fonte, /Inep/)
+  assert.match(PISA_2022.nivel, /nível 2/)
+})
+
+test('Problemática: sem PISA 2025, sem ranking e sem prevalência de discalculia no palco', () => {
+  const texto = lerPasta('../src/scenes/problem/') + JSON.stringify({ PISA_2022, BARREIRAS, PROBLEMATICA })
+  for (const proibido of [/2025/, /72\s*%/, /posi[çc][ãa]o/i, /\d+ª/, /ranking/i, /13\.?413/, /45\s*%/, /3[–-]6\s*%/]) {
+    assert.ok(!proibido.test(texto), String(proibido))
+  }
+  // "discalculia" só aparece na distinção TEA ≠ discalculia.
+  const mencoes = texto.match(/[^.:"]*discalculia[^."]*/gi) || []
+  assert.ok(mencoes.length >= 1)
+  for (const m of mencoes) assert.match(m, /condições distintas|uma não implica/, m)
+})
+
+test('Problemática: cinco barreiras do deck, como possibilidade e não como traço universal', () => {
+  assert.deepEqual(BARREIRAS.map((b) => b.id), ['abstracao', 'enunciados', 'funcoes', 'generalizacao', 'sensorial'])
+  assert.deepEqual(ICONES_IDS.sort(), BARREIRAS.map((b) => b.id).sort())
+  for (const b of BARREIRAS) assert.ok(!/\d/.test(b.titulo + b.desc), `${b.id}: sem números`)
+  assert.match(PROBLEMATICA.barreiras, /podem/)
+  assert.ok(PROBLEMATICA.ressalva.some((r) => /criança para criança/.test(r)))
+  const texto = JSON.stringify({ BARREIRAS, PROBLEMATICA })
+  for (const proibido of [/todo[as]? (as )?crian[çc]as? autistas/i, /incapa/i, /sempre/i]) assert.ok(!proibido.test(texto), String(proibido))
+})
+
+test('Problemática: a barra "de cada 100" é proporcional ao indicador', () => {
+  assert.equal(larguraPreenchida() / BARRA.largura, 0.73)
+  assert.equal(BARRA.divisoes, 10)
+})
+
+// ── Cena audience (V1 da Problemática, página 4) ─────────────────────
 
 test('indicadores no palco = tabela do FONTES.md (valores e fontes)', () => {
   assert.equal(BR_5A9.percentual, 2.6)
@@ -22,11 +68,13 @@ test('+231% é o número divulgado pela Seduc; o cálculo confirma (231,8%) e "m
   assert.ok(multiplicador() > 3)
 })
 
-test('indicadores não verificados ficam fora (13.413, ~45%, PISA, discalculia)', () => {
+test('indicadores não verificados ficam fora (13.413, ~45%, PISA, discalculia) da cena audience', () => {
   const ids = EXCLUIDOS.map((e) => e.id)
-  for (const id of ['tea-pa-age', 'tea-pa-share', 'pisa-2025', 'discalculia']) assert.ok(ids.includes(id), id)
-  const dir = new URL('../src/scenes/problem/', import.meta.url)
-  const fonte = readdirSync(dir).map((n) => readFileSync(new URL(n, dir), 'utf8')).join('\n') + readFileSync(new URL('../src/data/problema.js', import.meta.url), 'utf8').split('export const EXCLUIDOS')[0]
+  for (const id of ['tea-pa-age', 'tea-pa-share', 'pisa-2025', 'pisa-ranking', 'discalculia']) assert.ok(ids.includes(id), id)
+  assert.ok(!ids.includes('pisa-2022'), 'pisa-2022 saiu dos excluídos: está na Problemática')
+  const dados = semComentarios(readFileSync(new URL('../src/data/problema.js', import.meta.url), 'utf8'))
+  const blocoAudience = dados.split('export const BR_5A9')[1].split('export const EXCLUIDOS')[0]
+  const fonte = lerPasta('../src/scenes/audience/') + blocoAudience
   for (const proibido of ['13.413', '13413', '45%', 'PISA', 'discalculia']) assert.ok(!fonte.includes(proibido), proibido)
 })
 
