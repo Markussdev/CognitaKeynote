@@ -12,7 +12,7 @@ export const META_SEG = 280
 
 export const CATALOG = [
   {
-    id: 'intro', titulo: 'Abertura', seg: 10, rubrica: ['I2'], status: 'esboco',
+    id: 'intro', titulo: 'Abertura', seg: 10, rubrica: ['I2'], status: 'pronta',
     beats: [
       { id: 'intro.origin', rotulo: 'Origem', seg: 10,
         fala: 'Somos a C-FORCE, de Belém do Pará. Criamos o Cognita Hub porque cada criança merece encontrar um caminho próprio para aprender matemática.' },

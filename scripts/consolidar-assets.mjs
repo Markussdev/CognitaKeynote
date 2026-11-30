@@ -37,10 +37,13 @@ const LISTA = [
   ['public/assets/logo-icon-transparent.png', 'cognita-icone.webp', 256],
   // Emblema real do molde contar (card "Experiência" do assistente).
   ['public/assets/trilha/emblemas/contar.webp', 'emblema-contar.webp', null],
+  // Emblema da C-FORCE recortado (sem a margem transparente) em alta
+  // resolução, para a abertura. O original 1254×1254 continua em assets/.
+  ['public/assets/brand/cforce-emblema.png', 'cforce-emblema-recorte.webp', 640, { trim: true }],
 ]
 
 let total = 0
-for (const [src, dst, width] of LISTA) {
+for (const [src, dst, width, opts = {}] of LISTA) {
   const from = resolve(HUB, src)
   const to = resolve(OUT, dst)
   if (!existsSync(from)) {
@@ -51,7 +54,24 @@ for (const [src, dst, width] of LISTA) {
   if (width == null) {
     copyFileSync(from, to)
   } else {
-    await sharp(from)
+    let img = sharp(from)
+    if (opts.trim) {
+      // Recorte pela transparência (o trim do sharp compara cor, não alfa).
+      const { data, info } = await sharp(from).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+      let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1
+      for (let y = 0; y < info.height; y++) {
+        for (let x = 0; x < info.width; x++) {
+          if (data[(y * info.width + x) * 4 + 3] > 8) {
+            if (x < x0) x0 = x
+            if (x > x1) x1 = x
+            if (y < y0) y0 = y
+            if (y > y1) y1 = y
+          }
+        }
+      }
+      img = sharp(from).extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
+    }
+    await img
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 90, alphaQuality: 100, effort: 6 })
       .toFile(to)

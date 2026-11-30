@@ -22,6 +22,13 @@ Atualizado em 29/11/2026. Pasta única e plana: `cognita-keynote/assets/` (sem s
 | `cognita-logo-horizontal-trim.png` | Já estava na pasta; é idêntico (md5) a `cognita-hub/public/assets/brand/cognita-logo-horizontal-trim.png` | Original | Rail do workspace do tutor; logo da revelação do produto (`product.ecosystem`) e do posicionamento (`innovation.position`) | Marca do produto |
 | `rosetas-maracaja (1).svg` | Já estava na pasta; é idêntico a `cognita-hub/public/assets/brand/rosetas-maracaja.svg` | Original, sem renomear | Textura discreta do rail (só sobre o fundo ameixa, nunca atrás de texto essencial) | Marca do produto |
 
+## Em uso (cena intro)
+
+| Arquivo em `assets/` | Origem | Tratamento | Uso | Autorização |
+|---|---|---|---|---|
+| `cforce-emblema-recorte.webp` | `cognita-hub/public/assets/brand/cforce-emblema.png` | Recorte pela caixa da transparência (alfa > 8) e WebP de 640 px (576×791, ~41 KB), via `scripts/consolidar-assets.mjs` | Emblema da abertura (`intro.origin`), que vira a assinatura "C-FORCE · Belém, Pará" | Marca da equipe |
+| `cognita-logo-horizontal-trim.png` | ver acima | Original | Revelação da marca na abertura | Marca do produto |
+
 ## Em uso (cena validation) — autorização de imagem PENDENTE
 
 As fotos só entram com autorização confirmada pela equipe. Até lá, ficam registradas como `autorizacao: 'pendente'` em `src/data/validacao.js`. Se a autorização não vier, apresente com `?fotos=off`: cada moldura vira uma composição textual com as mesmas informações, e o teste de fumaça cobre esse modo.
@@ -35,7 +42,7 @@ As fotos só entram com autorização confirmada pela equipe. Até lá, ficam re
 
 | Arquivo | Provável cena | Pendência |
 |---|---|---|
-| `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | intro, closing | Existe uma versão recortada no Hub (`cforce-emblema-trim.png`, 211×288). Decidir qual usar. |
+| `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | closing | A abertura usa a cópia recortada `cforce-emblema-recorte.webp` (o `-trim` do Hub tem só 211×288, pouco para o palco). O original fica preservado. |
 | `equiep.jpg` (1280×597) | validation (?), intro ou closing | Parece ter sido feita **na mesma sala da reunião Ruaké** (mesma lousa e camisetas), com a equipe ouvindo. **Não usada** até a equipe confirmar que é de 16/09. Autorização. Nome com erro de digitação; propor uma cópia `equipe-ruake-escuta.jpg` quando for usada. |
 
 ## Candidatos no Hub, não copiados (escolher quando a cena for construída)
@@ -56,6 +63,7 @@ Ficam em `C:\Users\marku\Downloads`. Confirmar com o humano antes de trazer qual
 | `Regulamento Desafio Liga Jovem - 4ª Edição V1.pdf` | Confirmar o tempo oficial do pitch (a meta de 5:00 vem do planejamento). |
 | `Badges_HT_SESI_SENAI.pdf`, `SENAI - HT.pdf` | Possível fonte de logos SENAI/SESI. Só usar com autorização e sem sugerir parceria. |
 | `Fluxo de caixa — Cognita Hub (1).xlsx`, `Declaracao_de_Escopo_-_F1_AMZ_v2.2 (1).docx` | Fontes do FINANCEIRO.md / `finance.json` (cena finance e defesa). |
+| `matriz de riscos v1.xlsx` | Fonte de `src/data/riscos.js` (telas de Riscos do modo defesa). Lida, não copiada. |
 
 ## Faltando (registrar quando chegar)
 
@@ -63,4 +71,4 @@ Ficam em `C:\Users\marku\Downloads`. Confirmar com o humano antes de trazer qual
 - Fotos das apresentações do Mundo SENAI, se houver. Hoje a batida `validation.learning2` usa uma composição textual provisória no lugar delas.
 - Autorização de uso das fotos de adultos: Ruaké/UFPA, Espaço Natividade e equipe.
 - Dos quatro `validacao-*.png` citados no VALIDACAO.md §5, existem no disco apenas os equivalentes da foto coletiva (`ruaké.jpg`) e do Meet (`EspaçoNatividade.jpg`). Faltam a foto da apresentação presencial e a captura do site.
-- Matriz de riscos (`matriz de riscos v1.xlsx`), citada no FINANCEIRO.md, para o modo defesa.
+- ~~Matriz de riscos~~: lida de `Downloads/matriz de riscos v1.xlsx` e transcrita em `src/data/riscos.js` (modo defesa). A planilha não foi copiada.

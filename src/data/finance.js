@@ -85,3 +85,42 @@ export function compacto(n) {
   const s = int.format(Math.round(Math.abs(n)))
   return `${n < 0 ? '−' : '+'}${s}`
 }
+
+// ── Modo defesa ─────────────────────────────────────────────────────────
+// Margem de uma cobrança mensal depois do gateway e do imposto. Com o
+// imposto do cenário (6%) reproduz equilibrioFamilias/equilibrioEscolas; com
+// 15,5% reproduz os pontos de equilíbrio da sensibilidade do JSON (testado).
+export function margemPorCobranca(precoMensal, impostoPercent = A.taxPercentScenario) {
+  return precoMensal * (1 - A.gatewayPercent / 100 - impostoPercent / 100) - A.gatewayFixedPerCharge
+}
+export function equilibrio(precoMensal, impostoPercent = A.taxPercentScenario) {
+  return Math.ceil(FIN.costs.monthlyTotal / margemPorCobranca(precoMensal, impostoPercent))
+}
+
+// Os dois cenários tributários como o JSON os registra (separados). O de
+// 15,5% é sensibilidade ILUSTRATIVA: o JSON só traz o resumo, então não se
+// fabrica uma série mensal para ele.
+const S = FIN.sensitivityIllustrative
+export const CENARIOS = [
+  {
+    imposto: A.taxPercentScenario,
+    saldoFinal: FIN.annual.accumulatedBalanceAfterReserve,
+    reserva: FIN.annual.reserve,
+    mesSaldoPositivo: FIN.breakEven.cumulativePositiveMonth,
+    familias: FIN.breakEven.familiesOnly,
+    escolas: FIN.breakEven.schoolsOnly,
+  },
+  {
+    imposto: S.flatTaxPercent,
+    saldoFinal: S.accumulatedBalanceAfterReserve,
+    reserva: S.reserve,
+    mesSaldoPositivo: S.cumulativePositiveMonth,
+    familias: S.familiesOnlyBreakEven,
+    escolas: S.schoolsOnlyBreakEven,
+  },
+]
+
+// Célula de tabela em R$ sem o prefixo (o cabeçalho diz a unidade): "−670,89".
+export function valor(n) {
+  return `${n < 0 ? '−' : ''}${brl.format(Math.abs(n))}`
+}

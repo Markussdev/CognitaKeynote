@@ -5,14 +5,17 @@
 | P0 | 29/11/2026 | Motor, assets essenciais, cena **Aplicabilidade** completa, execução offline (aprovada visualmente). |
 | P1a | 29/11/2026 | Cenas **Validação** (45 s) e **Viabilidade financeira** (60 s) completas (aprovadas como V1). Ciclo do produto virou componente compartilhado. Dados e peças das duas cenas prontos para reuso no modo defesa. |
 | P2 | 29/11/2026 | Cenas **Problema** (30 s), **Inovação** (25 s, agora em duas batidas) e **Produto** (15 s) completas. Passagem contínua Produto → Aplicabilidade. |
+| Abertura | 29/11/2026 | **`intro.origin`** (10 s) implementada para validação visual isolada. |
+| P3a | 29/11/2026 | **Modo defesa**: infraestrutura, central privada (`controle.html`) e três painéis (Financeiro, Riscos, Concorrentes; 13 telas). Pesquisa, Produto e Segurança reservados. |
 
-Faltam só **intro** (10 s) e **closing** (10 s), ainda placeholders navegáveis. Total do pitch inalterado: **280 s**; agora **19 batidas** (innovation dividida em compare + position, aprovado pela equipe no P2).
+Falta só **closing** (10 s), ainda placeholder navegável. Total do pitch inalterado: **280 s**; agora **19 batidas** (innovation dividida em compare + position, aprovado pela equipe no P2).
 
 ## Arquitetura
 
 ```
 index.html              palco #stage (1920×1080) + #layers + #blackout
-src/main.js             ponto de entrada: viewport, presenter, teclado, data-motion
+controle.html           central privada do modo defesa (2ª página do build)
+src/main.js             ponto de entrada: viewport, presenter, teclado, data-motion, modo defesa
 src/engine/
   viewport.js           escala min(w/1920, h/1080), letterbox, centerInStage()
   navigation.js         modelo PURO de navegação + bindKeyboard()
@@ -24,6 +27,7 @@ src/data/               DADOS PUROS (sem DOM) — reutilizáveis no modo defesa
   problema.js           indicadores verificados da Problemática + lista dos excluídos e motivo
   concorrentes.js       alternativas (ênfase + méritos) e posicionamento
   ciclo.js              passos do ciclo do produto (fonte única)
+  riscos.js             matriz de riscos (planilha): níveis, plano de ação, sínteses
 src/components/         peças visuais compartilhadas entre cenas
   ciclo.js/.css         ciclo CONHECER → … → APRENDER ↺ (faixa na Aplicabilidade, palco na Validação)
   marcador.js           marcador de cena (topo esquerdo) + selo de honestidade (topo direito)
@@ -39,6 +43,7 @@ src/scenes/
   validation/           index.js (estados + transições), partes.js (construtores sem timeline), CSS
   finance/              index.js, partes.js, CSS, finance.json (gerado da planilha, não editar)
 src/demo/               peças do produto (Aplicabilidade), separadas da produção
+src/defense/            modo defesa: estado próprio, central, telas (ver "Modo defesa")
 src/styles/             tokens.css (extraídos do Hub), typography.css, stage.css, components.css
 src/assets.js           manifesto único de assets (import.meta.glob de assets/)
 scripts/                consolidar-assets.mjs, smoke.mjs, iniciar-keynote.ps1
@@ -74,13 +79,14 @@ tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hu
 | R | refaz a animação da batida atual |
 | F | tela cheia |
 | B ou . | tela preta (liga/desliga) · Esc desliga |
-| D | reservada para o modo defesa (P3, não implementado) |
+| D | modo defesa: entra **só no encerramento**; dentro dele, sai e volta ao encerramento. Teclas da defesa em "Modo defesa" |
 
 ### Parâmetros de URL
 
 - `?motion=on` / `?motion=off`: anima sempre / estático. O padrão segue o sistema. **O notebook do pitch está com "Efeitos de animação" do Windows desligados**, então sem parâmetro a keynote roda estática. O `iniciar-keynote.cmd` usa `?motion=on`.
 - `?fotos=off`: troca as fotos da Validação pela composição textual equivalente (contingência se a autorização de imagem não vier).
 - `?debug`: HUD com a batida e o modo de movimento.
+- `?defesa=off`: desliga o modo defesa (D não faz nada; a central mostra "desligada").
 
 ## Decisões visuais (P1a)
 
@@ -200,11 +206,105 @@ Liberdades assumidas na Aplicabilidade:
 4. A mediação salta no tempo para mostrar o card do registro.
 5. Mostramos só o passo 2 do assistente e do registro.
 
-## Modo defesa: o que já está pronto para reuso
+## Abertura (10 s) — `intro.origin`
 
-- **Dados:** `src/data/finance.js` (série, marcos, equilíbrio, formatação; o JSON também traz `sensitivityIllustrative`, `risks` R01/R08 e `warnings`, ainda não exibidos) e `src/data/validacao.js` (evidências, datas, recortes, status de autorização).
-- **Peças:** `criarComparativo`, `criarModelo`, `criarCustos`, `criarCaixa` (finance) e `criarEscuta`, `criarEvolucao`, `criarOrientacao` (validation). Todas montam o estado final a partir dos dados, sem timeline. São candidatas diretas às páginas de defesa, por exemplo o gráfico de caixa com a sensibilidade a 15,5% como anotação.
-- Ainda não implementado: a central de defesa e a tecla D.
+Implementada à parte, para validação visual isolada (aguarda aprovação). Sequência de ~4,8 s e depois composição estática até o próximo comando, sem autoavanço:
+
+1. O emblema da C-FORCE surge no centro, com luz dourada, e "C-FORCE / Belém, Pará".
+2. O emblema desce e encolhe até virar a assinatura discreta "C-FORCE · Belém, Pará".
+3. O rio se desenha da esquerda para a direita. Usa a técnica do rio-trilha do Hub: polígono de largura variável em volta de uma curva Catmull-Rom. A referência amazônica fica na forma, não em texto nem em textura.
+4. A logo oficial do Cognita Hub se abre do centro para as bordas.
+5. "A matemática ao alcance de cada mente." entra palavra a palavra, só "mente" em dourado (igual à home do Hub).
+
+Sem marcador, cards, selos ou textura de maracajá. Arquivos: `src/scenes/intro/{index.js,intro.css,rio.js}`. Asset novo: `cforce-emblema-recorte.webp` (recorte pela transparência, 576×791). A fumaça grava a sequência em quadros (`seq-intro-*`).
+
+## Modo defesa (P3a)
+
+**Ideia:** o avaliador escolhe o assunto, o integrante responde e a tela mostra a evidência. Fica fora do pitch: não está no catálogo das 19 batidas, não tem tempo de roteiro e não altera o estado do pitch.
+
+### Como usar
+
+1. Leve o pitch ao encerramento (`End`).
+2. **Com a central (duas janelas):**
+   - Abra `controle.html` no notebook, no mesmo endereço do palco (ex.: `http://127.0.0.1:4180/controle.html`), ou use `iniciar-keynote.cmd -Controle`.
+   - O palco vai para o projetor em tela estendida (Win+P).
+   - Na central: **Entrar na defesa** → escolher painel e tela (ou buscar pela pergunta) → conferir a prévia → **Exibir no telão**.
+   - **Recolher** volta ao encerramento. **Sair da defesa** volta ao pitch.
+3. **Sem a central (emergência, uma janela):** no telão, `D` entra; `1` Financeiro, `2` Riscos, `4` Concorrentes; `→`/`←` passam as telas; `Esc` volta ao encerramento; `D` sai. Exibe na hora, sem prévia.
+
+Entrar na defesa **não muda nada no telão**. Em repouso, a camada da defesa fica vazia e a banca continua vendo o encerramento. O telão só muda quando o operador confirma uma tela.
+
+### Arquitetura
+
+```
+controle.html            central privada (2ª entrada do build)
+src/defense/
+  catalogo.js            painéis, telas, perguntas prováveis, orientação, fonte (puro)
+  modelo.js              estado {active, live}, separado do pitch (puro)
+  protocolo.js           mensagens do BroadcastChannel, idempotência, ordem (puro)
+  teclas.js              teclas de emergência (puro)
+  palco.js / defense.css camada #defense-layer, teclado, canal, sessionStorage
+  controle.js/.css       central: busca, lista, prévias, Entrar/Exibir/Recolher/Sair
+  paineis/               construtores estáticos das telas + paineis.css
+src/data/riscos.js       matriz de riscos (planilha), puro
+```
+
+- **Estado separado.** O palco é a fonte autoritativa da defesa (`{active, live}`). O presenter continua a fonte única do pitch, e a defesa só o aciona ao sair, para garantir o encerramento.
+- **Regras** (`modelo.js`):
+  - entrar só na última batida e com a defesa habilitada;
+  - sair sempre;
+  - exibir só telas de painéis prontos;
+  - repetir um comando não muda nada.
+- **Teclado.** `bindKeyboard` ganhou a opção `suspended()`. Com a defesa ativa, o teclado do pitch não age (nem dígitos de salto, nem Home/End). A defesa trata as próprias teclas, inclusive B, F e Esc.
+- **Canal** (`cognita-keynote-defesa`):
+  - A central manda `hello` a cada 1,5 s; o palco responde com `state` (batida do pitch + estado da defesa).
+  - Cada comando leva um `cmdId` único. Sem resposta em 1,2 s, a central reenvia o **mesmo** `cmdId` (até 2 vezes) e o palco aplica uma vez só.
+  - `rev` crescente descarta estado fora de ordem. O reload do palco troca o remetente, e a central o aceita de novo.
+  - Ao fechar o palco, ele manda `bye` e a central mostra "sem conexão" na hora (sem `bye`, em 4 s).
+  - A central só pede `enter`, `exit`, `rest` e `show`; não navega o pitch.
+- **Reload.** O palco guarda `{active, live}` no sessionStorage da aba e volta à mesma tela, se o pitch estiver no encerramento. A central recupera tudo pelo handshake.
+- **Transição.** Crossfade de 0,28 s entre telas; com movimento reduzido, troca instantânea. Interromper no meio termina com uma tela só.
+- **Offline.** Tudo local. O BroadcastChannel só funciona em http na mesma origem, não em `file://`. Sem canal, a navegação de emergência continua.
+- `?defesa=off` desliga o modo (se a organização não permitir material extra).
+
+### Telas
+
+| Código | ID | Conteúdo | Fonte dos números |
+|---|---|---|---|
+| 1.1 | `fin.fluxo` | Tabela M1–M12 + Ano: escolas, famílias, receita, gateway, imposto, fixos, reserva, resultado, saldo; marcos M3/M4 e déficit de M2 | finance.json |
+| 1.2 | `fin.saldo` | Gráfico de saldo do pitch no estado final (reuso de `criarCaixa`) | finance.json |
+| 1.3 | `fin.custos` | Fixos itemizados (Supabase, Vercel, Resend, domínio, provisão) com barras proporcionais; variáveis; tutoria fora do caixa | finance.json |
+| 1.4 | `fin.equilibrio` | 39 famílias ou 4 escolas com a conta (custo fixo ÷ margem); marcos M2/M3/M4 | finance.json, `margemPorCobranca` |
+| 1.5 | `fin.cenarios` | 6% × 15,5%: saldo final, reserva, mês de saldo positivo, equilíbrio | finance.json (`sensitivityIllustrative`) |
+| 2.1 | `risk.matriz` | Os dez riscos por risco inerente (impacto × probabilidade, trilho de 1 a 100) | matriz de riscos v1.xlsx |
+| 2.2 | `risk.dependencias` | R01 e R08: descrição integral, se acontecer, para reduzir, como acompanhar | idem, aba Plano de Ação |
+| 2.3 | `risk.operacao` | R04, R06 e R07 (impacto muito alto): medidas | idem |
+| 2.4 | `risk.demais` | R02, R03, R05, R09 e R10: uma medida cada | idem |
+| 4.1 | `comp.alternativas` | Jade, Matific, Otsimo, Khan Kids e tutoria: tipo e capacidades documentadas | CONCORRENTES.md §2 |
+| 4.2 | `comp.matriz` | Matriz de evidências D/P/V/NC com legenda | CONCORRENTES.md §3 |
+| 4.3 | `comp.posicionamento` | Composição final de `innovation.position` (reuso) | CONCORRENTES.md §4 |
+| 4.4 | `comp.fontes` | As 16 fontes do §7, como texto (sem navegação) | CONCORRENTES.md §7 |
+
+**Reservados:** 3 Pesquisa, 5 Produto e 6 Segurança aparecem na central como reservados, com o que está previsto. Nada deles vai ao telão.
+
+### Decisões
+
+1. **Matriz de riscos lida da planilha original.**
+   - `matriz de riscos v1.xlsx` (em Downloads, citada no FINANCEIRO.md) foi lida localmente; o arquivo não foi copiado.
+   - Impacto, probabilidade, nível e plano de ação estão transcritos em `src/data/riscos.js`. Os nomes dos autores do modelo da planilha não entram.
+   - `rotulo`, `medidas`, `seAcontecer` e `acompanhar` são sínteses curtas para o palco; o texto integral fica nos dados.
+   - A aba "Orientações" chama as notas de preliminares, e isso está no rodapé das telas.
+2. **Sensibilidade de 15,5% sem série mensal.** O JSON só traz o resumo, e a tela mostra só o resumo. O teste recalcula o fluxo a 15,5% com as premissas e chega aos números do JSON (saldo, reserva, M5, 44 famílias e 5 escolas).
+3. **Matriz de concorrentes sem ranking.**
+   - Sem contagem de códigos.
+   - "P" tracejado (proposta); "NC" pontilhado, com a ressalva "não equivale a inexistente".
+   - A coluna Cognita tem só um fundo leve para ser encontrada, sem destaque de vencedora.
+   - O rótulo da última linha foi encurtado para "Ciclo integrado, do perfil ao acompanhamento"; o texto do §3 fica no comentário dos dados.
+4. **Linguagem do palco.** Mesmo marcador das cenas (painel + telas, a atual em branco), título curto e rodapé de fonte em toda tela. Nenhum botão, cursor ou indicador de operação no telão.
+5. **Central escura e privada.**
+   - Perguntas prováveis e orientação curta, tiradas dos documentos, aparecem só na janela do operador.
+   - Busca sem acento por pergunta ou assunto.
+   - Selecionar só muda a prévia local; a prévia usa a mesma peça do palco, em escala.
 
 ## Divergências e conflitos encontrados
 
@@ -226,9 +326,31 @@ Liberdades assumidas na Aplicabilidade:
 | 14 | FONTES §6 (fala) | "Justamente a faixa com maior proporção de diagnósticos no Censo" não está na tabela de indicadores | Retirado da fala do catálogo até ser conferido no IBGE |
 | 15 | Seduc-PA × cálculo | A Seduc divulga +231%; o cálculo exato dá 231,8% | Mostrado o número divulgado, com fonte. O teste confere que o cálculo bate e que o número "mais que triplicou" |
 | 16 | STORYBOARD (`problem.scope`: "dados.json com fonte e ano") | O formato sugerido era JSON | Ficou em `src/data/problema.js` (módulo puro, com fonte, URL e status), no mesmo padrão de `validacao.js` |
+| 17 | ASSETS.md ("matriz de riscos faltando") × disco | A planilha existe em Downloads, fora do workspace | Lida localmente e transcrita em `src/data/riscos.js` com a fonte; a planilha não foi copiada para a keynote |
+| 18 | FINANCEIRO.md (R03 "serviços gratuitos", R09 "adequação de atividades") × planilha | O FINANCEIRO resume os rótulos; a planilha tem a descrição completa | Telas usam a descrição da planilha quando há espaço e sínteses curtas (`rotulo`) na matriz. Níveis idênticos, conferidos em teste |
+| 19 | CLAUDE.md §9 ("retorno à tela final") × closing ainda placeholder | O repouso da defesa mostra o encerramento atual | Hoje aparece o placeholder "Cena em construção". Quando o closing for implementado, o repouso passa a mostrá-lo sem mudar nada na defesa |
 
 ## Testes executados
 
+- **P3a (modo defesa):**
+  - `npm test` passou para **72 testes**. Os novos:
+    - `tests/defesa.test.mjs`: catálogo fora das 19 batidas; painéis 1–6; reservados sem telas; regras de entrar, sair, exibir e passar; restauração do estado salvo; protocolo (validação, idempotência, ordem); teclas; teclado do pitch suspenso durante a defesa; documentação.
+    - `tests/defesa-dados.test.mjs`: o fluxo fecha linha a linha e soma o anual; os custos somam; margens e equilíbrios a 6% e 15,5%; recálculo da sensibilidade a 15,5% igual ao JSON; matriz de riscos × FINANCEIRO.md × finance.json; matriz de evidências célula a célula × CONCORRENTES.md §3; as 16 fontes do §7; nenhum nome de pessoa nos riscos.
+  - `npm run smoke` passou para **232 checagens**. As do pitch continuam iguais: com o modo defesa montado, nenhuma batida muda. Novas:
+    - **Uma janela:**
+      - D no meio do pitch não faz nada; no encerramento, entra sem mudar o telão;
+      - as 13 telas passam por →, cada uma sozinha na camada, sem nada fora do palco e **sem texto sobre texto** (medido pela tinta real dos glifos; a checagem foi validada injetando colisões);
+      - o pitch fica parado no encerramento o tempo todo;
+      - painel reservado não exibe; dois → durante o fade terminam limpos; tecla segurada não troca de tela;
+      - B e Esc; reload restaura a tela; D sai e o encerramento fica idêntico; o teclado do pitch volta;
+      - `?defesa=off`; movimento reduzido.
+    - **Duas janelas (BroadcastChannel):**
+      - handshake; seleção e busca não mudam o telão; Entrar, Exibir, Recolher e Sair pela central;
+      - comando repetido com o mesmo `cmdId` é ignorado, e mensagens malformadas ou de outra versão também;
+      - reload do palco e da central recuperam o estado;
+      - fora do encerramento, Entrar fica desabilitado e o palco recusa;
+      - a central mostra "sem conexão" quando o palco fecha.
+  - A fumaça agora sobe o `vite preview` com `--bypass-lock`: um servidor de desenvolvimento aberto no mesmo projeto travava o Vite 8.
 - **P2:**
   - `npm test` passou para **46 testes**. Os novos verificam:
     - indicadores do Problema iguais à tabela do FONTES.md;
@@ -276,8 +398,9 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
 
 ## Limitações conhecidas
 
-- intro e closing são placeholders.
-- Modo apresentador, PDF de contingência e central de defesa: pendentes.
+- closing é placeholder (a abertura aguarda aprovação visual).
+- Modo apresentador e PDF de contingência: pendentes.
+- Modo defesa: Pesquisa, Produto e Segurança reservados. A tela estendida real (Win+P) com projetor não foi testada; a sincronização foi testada em duas abas do mesmo navegador.
 - Problema: sem mapa do Pará. Não há contorno vetorial verificado no disco e desenhar um à mão arriscaria imprecisão. A ilustração didática de "barreiras" do ROTEIRO não foi feita (ver divergência 13).
 - Produto: o tablet cobre parte do card "Dificuldades e preferências" do painel do tutor. É escolha de composição; o card aparece inteiro logo em seguida, na Aplicabilidade.
 - Refinamento artístico de Modelo de negócio, Validação e das cenas do P2 fica para a segunda rodada de direção de arte, cena a cena.
@@ -302,3 +425,8 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
    - Os três méritos de cada alternativa e os três eixos estão como a equipe quer falar?
    - "Tutoria particular" ou só "Tutoria"?
 10. **Produto:** os rótulos "planeja e medeia / aprende / acompanha", a sobreposição do tablet sobre o painel e o tempo da passagem para a Aplicabilidade (~0,4 s depois do clique).
+11. **Modo defesa:**
+    - D só no encerramento e ligado por padrão (`?defesa=off` desliga): de acordo? A organização permite material extra na arguição?
+    - As sínteses dos riscos (`rotulo`, `medidas`) representam bem a aba Plano de Ação?
+    - As perguntas prováveis e a orientação de cada tela estão como a equipe quer responder?
+    - Testar a central no notebook com o projetor em tela estendida.

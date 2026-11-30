@@ -10,6 +10,7 @@ import { CATALOG } from './scenes/catalog.js'
 import { REGISTRY } from './scenes/registry.js'
 import { missingAssets } from './assets.js'
 import { motionPrefs } from './engine/timeline.js'
+import { mountDefense } from './defense/palco.js'
 
 const stage = document.getElementById('stage')
 const layers = document.getElementById('layers')
@@ -28,6 +29,10 @@ if (motionPrefs.reduced && !motionPrefs.forced) {
 
 mountViewport(stage)
 
+// Modo defesa (src/defense/): estado próprio, montado depois do pitch.
+// ?defesa=off desliga (se a organização não permitir material extra).
+let defense = null
+
 let hud = null
 if (debug) {
   hud = document.createElement('div')
@@ -44,6 +49,7 @@ const presenter = createPresenter({
   onChange(state) {
     document.title = `${state.beatId} · Cognita Keynote`
     if (hud) hud.textContent = `${state.index + 1}/${state.total} · ${state.beatId} · movimento ${document.documentElement.dataset.motion}`
+    defense?.pitchChanged()
   },
 })
 
@@ -57,15 +63,25 @@ bindKeyboard({
   toggleBlackout: () => blackout.classList.toggle('on'),
   toggleFullscreen,
   onEscape: () => blackout.classList.remove('on'),
+  suspended: () => !!defense?.active,
 })
 
 // Reload com hash volta para a mesma batida; links de ensaio também.
 window.addEventListener('hashchange', () => {
+  if (defense?.active) return // a defesa não mexe no pitch (e vice-versa)
   const id = decodeURIComponent(location.hash.slice(1))
   if (id && id !== presenter.state?.beatId) presenter.dispatch({ type: 'goto', beatId: id })
 })
 
 presenter.start()
 
+defense = mountDefense({
+  stage,
+  presenter,
+  blackout: { el: blackout, toggle: () => blackout.classList.toggle('on'), clear: () => blackout.classList.remove('on') },
+  toggleFullscreen,
+  enabled: params.get('defesa') !== 'off',
+})
+
 // Ganchos para testes de fumaça/automação (sem efeito na apresentação).
-window.__keynote = { presenter, catalog: CATALOG }
+window.__keynote = { presenter, catalog: CATALOG, defense }

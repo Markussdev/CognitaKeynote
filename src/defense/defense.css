@@ -1,0 +1,11 @@
+/* Camada da defesa no palco: acima das cenas (#layers), abaixo da tela
+   preta (z 100) e do HUD de depuração (z 90). Vazia = invisível: o
+   encerramento do pitch aparece por baixo. */
+#defense-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  pointer-events: none;
+}
+#defense-layer.on { visibility: visible; }

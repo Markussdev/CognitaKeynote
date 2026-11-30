@@ -5,6 +5,7 @@ export const REQUIRED = [
   'cognita-logo-horizontal-trim.png',
   'cognita-icone.webp',
   'rosetas-maracaja (1).svg',
+  'cforce-emblema-recorte.webp',
   'mascote-gato-matematico.webp',
   'mascote-gato-plaquinha.webp',
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `atividade-dino-${n}.webp`),

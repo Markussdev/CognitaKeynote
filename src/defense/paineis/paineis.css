@@ -1,0 +1,186 @@
+/* Telas do modo defesa. Mesma linguagem do palco (noite, ouro, lavanda,
+   Baloo nos números, Atkinson no texto); composições densas o bastante
+   para a arguição, mas sem cards em grade e sem controles. Os estilos não
+   dependem de #stage: a prévia da central usa as mesmas peças. */
+
+.dp {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: #fff;
+  background-color: var(--c-night);
+  background-image:
+    radial-gradient(900px 620px at -6% 108%, rgba(var(--rgb-glow-cool), .95) 0%, rgba(var(--rgb-glow-cool), 0) 70%),
+    radial-gradient(760px 520px at 104% -10%, rgba(var(--rgb-glow-cool), .75) 0%, rgba(var(--rgb-glow-cool), 0) 70%),
+    radial-gradient(520px 360px at 103% 112%, rgba(var(--rgb-glow-warm), .32) 0%, rgba(var(--rgb-glow-warm), 0) 72%);
+  --dp-lav: #d9c3ea;
+  --dp-neg: #f19ab2;
+  --dp-pos: #9fe0bf;
+  --dp-linha: rgba(234, 220, 244, .12);
+}
+.dp, .dp *, .dp *::before, .dp *::after { box-sizing: border-box; }
+.dp img { display: block; }
+.dp-titulo { top: 140px; } /* mesma altura do título das cenas (fx-k, in-k) */
+.dp-fonte { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 986px; margin: 0; font-size: 20px; line-height: 1.4; color: var(--c-on-dark-soft); }
+.dp-fonte b { color: var(--c-on-dark); }
+.dp-sub { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.dp-fx, .dp-in { position: absolute; inset: 0; }
+
+/* ── Financeiro · tabela do fluxo ───────────────────────────────── */
+.dp-tab { position: absolute; left: var(--safe-x); top: 214px; width: 1728px; border-collapse: collapse; table-layout: fixed; }
+.dp-tab th { padding: 0 14px 12px; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: right; vertical-align: bottom; color: var(--c-on-dark-soft); }
+.dp-tab td { height: 50px; padding: 0 14px; border-top: 1px solid var(--dp-linha); font-size: 28px; text-align: right; white-space: nowrap; color: var(--c-on-dark); }
+.dp-tab th:first-child, .dp-tab td:first-child { padding-left: 0; text-align: left; }
+.dp-tab td.mes { font-weight: 700; color: #fff; }
+.dp-tab td.neg { color: var(--dp-neg); }
+.dp-tab td.saldo { font-weight: 700; color: #fff; }
+.dp-tab td.saldo.neg { color: var(--dp-neg); }
+.dp-tab td.saldo.min { background: rgba(241, 154, 178, .12); }
+.dp-tab .marco { display: inline-block; margin-right: -12px; padding: 0 10px; border: 2px solid var(--c-ouro); border-radius: 999px; color: #fff; }
+.dp-tab tr.ano td { height: 64px; border-top: 3px solid rgba(255, 255, 255, .7); font-weight: 700; color: #fff; }
+.dp-tab tr.ano td.saldo { font-family: var(--font-display); font-size: 36px; color: var(--c-ouro-claro); }
+
+/* ── Financeiro · custos ────────────────────────────────────────── */
+.dp-cst-fixos { position: absolute; left: var(--safe-x); top: 236px; width: 900px; }
+.dp-cst-fixos .dp-sub { margin-bottom: 14px; }
+.dp-linha { display: grid; grid-template-columns: 340px 1fr 190px; align-items: center; height: 74px; border-top: 1px solid var(--dp-linha); }
+.dp-linha .nome { font-size: 32px; color: #fff; }
+.dp-linha .nome small { display: block; font-size: 21px; color: var(--c-on-dark-soft); }
+.dp-linha i { display: block; height: 26px; border-radius: 8px; background: var(--c-ouro); }
+.dp-linha b { text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 42px; color: #fff; }
+.dp-linha.sub .nome { font-weight: 700; color: var(--c-ouro-claro); }
+.dp-linha.sub i { background: var(--c-ouro-claro); }
+.dp-linha.lav i { background: #c4a3dc; }
+.dp-linha.total { grid-template-columns: 340px 1fr; height: 110px; border-top: 3px solid rgba(255, 255, 255, .7); }
+.dp-linha.total .nome { font-weight: 700; }
+.dp-linha.total b { font-size: 72px; }
+.dp-linha.total b small { margin-left: 14px; font-family: var(--font-body); font-size: 28px; font-weight: 400; color: var(--c-on-dark); }
+.dp-cst-var { position: absolute; left: 1120px; top: 236px; width: 704px; }
+.dp-cst-var .dp-sub { margin: 0 0 18px; }
+.dp-cst-var .dp-sub ~ .dp-sub { margin-top: 44px; }
+.dp-big { margin-bottom: 26px; }
+.dp-big b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 60px; line-height: 1.05; color: #fff; }
+.dp-big span { display: block; margin-top: 2px; font-size: 27px; color: var(--c-on-dark); }
+.dp-big.lav b { color: var(--dp-lav); }
+
+/* ── Financeiro · equilíbrio ────────────────────────────────────── */
+.dp-eq { position: absolute; left: var(--safe-x); top: 236px; width: 1728px; display: grid; grid-template-columns: 1fr 160px 1fr; align-items: start; }
+.dp-eq-n { margin: 0; font-size: 36px; color: var(--c-on-dark); }
+.dp-eq-n b { margin-right: 18px; font-family: var(--font-display); font-weight: 700; font-size: 150px; line-height: .95; color: #fff; }
+.dp-dots { display: grid; grid-template-columns: repeat(13, 26px); gap: 10px; margin: 22px 0 26px; }
+.dp-dots span { width: 26px; height: 26px; border-radius: 50%; background: var(--dp-lav); }
+/* Blocos com a mesma altura da grade de 39 pontos: as contas ficam na mesma linha. */
+.dp-blocks { display: flex; align-items: center; gap: 16px; height: 98px; margin: 22px 0 26px; }
+.dp-blocks span { width: 76px; height: 76px; border-radius: 18px; background: var(--c-ouro); }
+.dp-eq-conta { margin: 0; font-size: 30px; color: #fff; }
+.dp-eq-preco { margin: 8px 0 0; font-size: 24px; color: var(--c-on-dark-soft); }
+.dp-eq-ou { margin: 64px 0 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 56px; color: var(--c-ouro-claro); }
+.dp-eq-sub { position: absolute; left: var(--safe-x); top: 720px; }
+.dp-marcos { position: absolute; left: var(--safe-x); top: 762px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.dp-marcos > div { padding-top: 18px; border-top: 2px solid var(--dp-linha); }
+.dp-marcos .m { display: block; font-size: 22px; font-weight: 700; letter-spacing: .1em; color: var(--c-on-dark-soft); }
+.dp-marcos b { display: block; margin-top: 4px; font-family: var(--font-display); font-weight: 700; font-size: 58px; line-height: 1.05; }
+.dp-marcos b.neg { color: var(--dp-neg); }
+.dp-marcos b.pos { color: var(--dp-pos); }
+.dp-marcos b + span { display: block; margin-top: 6px; font-size: 26px; color: var(--c-on-dark); }
+
+/* ── Financeiro · cenários ──────────────────────────────────────── */
+.dp-cen { position: absolute; left: var(--safe-x); top: 224px; width: 1728px; display: grid; grid-template-columns: 520px 1fr 1fr; column-gap: 64px; }
+.dp-cen-h { padding-bottom: 22px; }
+.dp-cen-h b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 1; }
+.dp-cen-h span { display: block; margin-top: 6px; font-size: 24px; color: var(--c-on-dark); }
+.dp-cen-h.ouro b { color: var(--c-ouro-claro); }
+.dp-cen-h.lav b { color: var(--dp-lav); }
+.dp-cen-l, .dp-cen-v { margin: 0; padding: 22px 0; border-top: 1px solid var(--dp-linha); }
+.dp-cen-l { font-size: 30px; line-height: 1.25; color: #fff; }
+.dp-cen-v b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1; color: #fff; }
+.dp-cen-v b.m { font-size: 46px; }
+.dp-cen-v b small { margin-left: 14px; font-family: var(--font-body); font-size: 28px; font-weight: 400; color: var(--c-on-dark); }
+.dp-cen-v i { display: block; height: 30px; margin-top: 16px; border-radius: 10px; }
+.dp-cen-v i.ouro { background: var(--c-ouro); }
+.dp-cen-v i.lav { background: #c4a3dc; }
+.dp-cen-v span { display: block; margin-top: 12px; font-size: 25px; color: var(--c-on-dark); }
+
+/* ── Riscos · matriz ────────────────────────────────────────────── */
+.dp-rm { position: absolute; left: var(--safe-x); top: 214px; width: 1728px; }
+.dp-rm-head, .dp-rm-row { display: grid; grid-template-columns: 96px 640px 190px 1fr 120px; align-items: center; column-gap: 24px; }
+.dp-rm-head { padding-bottom: 10px; font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.dp-rm-row { height: 68px; border-top: 1px solid var(--dp-linha); }
+.dp-rm-row .cod { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--dp-lav); }
+.dp-rm-row .nome { font-size: 32px; color: #fff; white-space: nowrap; }
+.dp-rm-row .ixp { font-size: 28px; color: var(--c-on-dark); }
+.dp-rm-row .trilho { height: 24px; border-radius: 8px; background: rgba(234, 220, 244, .1); }
+.dp-rm-row .trilho i { display: block; height: 100%; border-radius: 8px; background: #c4a3dc; }
+.dp-rm-row .nivel { text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 44px; color: #fff; }
+.dp-rm-row.topo .cod { color: var(--c-ouro-claro); }
+.dp-rm-row.topo .trilho i { background: var(--c-ouro); }
+.dp-rm-row.topo .nivel { color: var(--c-ouro-claro); }
+
+/* ── Riscos · fichas (dependências, impacto máximo) ─────────────── */
+.dp-dep, .dp-op { position: absolute; left: var(--safe-x); top: 214px; width: 1728px; display: grid; }
+.dp-dep { grid-template-columns: 1fr 1fr; column-gap: 96px; }
+.dp-op { grid-template-columns: repeat(3, 1fr); column-gap: 64px; }
+.dp-dep section, .dp-op section { padding-top: 6px; }
+.dp-dep-n { display: flex; align-items: center; gap: 22px; margin: 0; }
+.dp-dep-n b { font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: .95; color: var(--c-ouro-claro); }
+.dp-dep-n span { font-size: 25px; line-height: 1.3; color: var(--c-on-dark); }
+.dp-dep-n i { display: block; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 21px; color: var(--c-on-dark-soft); }
+.dp-op .dp-dep-n b { font-size: 88px; color: #fff; }
+.dp-dep h2, .dp-op h2 { margin: 18px 0 30px; font-family: var(--font-display); font-weight: 700; line-height: 1.15; color: #fff; text-wrap: balance; }
+.dp-dep h2 { font-size: 40px; min-height: 138px; }
+.dp-op h2 { font-size: 46px; min-height: 106px; }
+.dp-dep .dp-sub, .dp-op .dp-sub { margin-top: 26px; }
+.dp-dep h2 + .dp-sub, .dp-op h2 + .dp-sub { margin-top: 0; }
+.dp-txt { margin: 10px 0 0; font-size: 29px; line-height: 1.3; color: #fff; }
+.dp-txt.soft { color: var(--c-on-dark); font-size: 26px; }
+.dp-dep .dp-txt:not(.soft) { min-height: 76px; } /* "Para reduzir" alinhado entre as colunas */
+.dp-dep ul, .dp-op ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.dp-dep li, .dp-op li { position: relative; padding: 7px 0 7px 30px; font-size: 29px; line-height: 1.28; color: #fff; }
+.dp-dep li::before, .dp-op li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--c-ouro); }
+.dp-op li { font-size: 30px; padding-top: 10px; padding-bottom: 10px; }
+.dp-op li::before { top: 23px; }
+
+/* ── Riscos · demais ────────────────────────────────────────────── */
+.dp-dm { position: absolute; left: var(--safe-x); top: 226px; width: 1728px; }
+.dp-dm-row { display: grid; grid-template-columns: 210px 560px 1fr; align-items: center; column-gap: 32px; height: 140px; border-top: 1px solid var(--dp-linha); }
+.dp-dm-n { display: flex; align-items: baseline; gap: 16px; margin: 0; }
+.dp-dm-n b { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; color: #fff; }
+.dp-dm-n span { font-size: 26px; font-weight: 700; color: var(--dp-lav); }
+.dp-dm-row h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 1.1; color: #fff; }
+.dp-dm-row p:last-child { margin: 0; font-size: 30px; line-height: 1.3; color: var(--c-on-dark); }
+
+/* ── Concorrentes · alternativas ────────────────────────────────── */
+.dp-alt { position: absolute; left: var(--safe-x); top: 226px; width: 1728px; }
+.dp-alt-row { display: grid; grid-template-columns: 520px 1fr; align-items: center; column-gap: 40px; min-height: 128px; padding: 12px 0; border-top: 1px solid var(--dp-linha); }
+.dp-alt-nome h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 54px; line-height: 1.05; color: #fff; }
+.dp-alt-nome span { display: block; margin-top: 4px; font-size: 21px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.dp-alt ul { margin: 0; padding: 0; list-style: none; }
+.dp-alt li { position: relative; padding: 3px 0 3px 28px; font-size: 28px; line-height: 1.3; color: var(--c-on-dark); }
+.dp-alt li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 11px; height: 11px; border-radius: 50%; background: var(--dp-lav); }
+
+/* ── Concorrentes · matriz de evidências ────────────────────────── */
+.dp-mx { position: absolute; left: var(--safe-x); top: 200px; width: 1728px; border-collapse: collapse; table-layout: fixed; }
+.dp-mx thead th { padding: 0 8px 12px; font-family: var(--font-display); font-weight: 700; font-size: 25px; line-height: 1.1; text-align: center; vertical-align: bottom; color: #fff; }
+.dp-mx thead th.nos { color: var(--c-ouro-claro); }
+.dp-mx tbody th { padding: 0 20px 0 0; font-size: 24px; font-weight: 700; line-height: 1.22; text-align: left; color: #fff; }
+.dp-mx td { height: 72px; padding: 2px 6px; border-top: 1px solid var(--dp-linha); text-align: center; vertical-align: middle; }
+.dp-mx tbody th { border-top: 1px solid var(--dp-linha); }
+.dp-mx td small { display: block; margin-top: 3px; font-size: 17px; line-height: 1.1; color: var(--c-on-dark-soft); }
+.dp-mx td:last-child { background: rgba(255, 182, 44, .06); }
+.dp-cod { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 34px; padding: 0 10px; border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1; }
+.dp-cod--d { background: rgba(217, 195, 234, .22); color: #fff; }
+.dp-cod--p { border: 2px dashed var(--c-ouro); color: var(--c-ouro-claro); }
+.dp-cod--v { border: 2px solid rgba(234, 220, 244, .55); color: var(--c-on-dark); }
+.dp-cod--nc { color: rgba(234, 220, 244, .5); border: 2px dotted rgba(234, 220, 244, .3); }
+.dp-leg { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 874px; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 22px; color: var(--c-on-dark); }
+.dp-leg > span { display: inline-flex; align-items: center; gap: 12px; }
+.dp-leg .dp-cod { min-width: 50px; height: 32px; font-size: 21px; }
+
+/* ── Concorrentes · fontes ──────────────────────────────────────── */
+.dp-fontes { position: absolute; left: var(--safe-x); top: 222px; width: 1728px; height: 740px; column-count: 3; column-gap: 72px; column-fill: auto; }
+.dp-fontes section { break-inside: avoid; margin-bottom: 30px; }
+.dp-fontes h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--c-ouro-claro); }
+.dp-fontes p { margin: 0 0 14px; }
+.dp-fontes p b { display: block; font-size: 25px; color: #fff; }
+.dp-fontes p span { display: block; font-size: 21px; line-height: 1.3; color: var(--c-on-dark-soft); }

@@ -6,7 +6,9 @@
 // Verifica: carregamento sem erros de console; nenhuma requisição fora de
 // 127.0.0.1; assets e fontes carregados; ida/volta/saltos/replay/cliques
 // rápidos/reload caem no MESMO estado que o salto direto (determinismo);
-// escala do palco em 1920×1080, 1366×768 e 1024×768. Salva screenshots.
+// escala do palco em 1920×1080, 1366×768 e 1024×768; modo defesa numa
+// janela (teclas de emergência) e em duas (central ↔ palco, BroadcastChannel).
+// Salva screenshots.
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -110,7 +112,7 @@ async function main() {
   if (!existsSync(join(ROOT, 'dist/index.html'))) throw new Error('rode `npm run build` antes')
   mkdirSync(OUT, { recursive: true })
 
-  const vite = spawn(process.execPath, [join(ROOT, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
+  const vite = spawn(process.execPath, [join(ROOT, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort', '--bypass-lock'], { cwd: ROOT, stdio: 'ignore' })
   const profile = join(tmpdir(), `ck-smoke-profile-${Date.now()}`)
   const edge = spawn(browser, [
     '--headless=new', `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profile}`,
@@ -253,7 +255,17 @@ async function main() {
     console.log('\n6. Replay (R) de cada batida das cenas prontas')
     for (const id of beats.filter((b) => pronta(b))) {
       await dispatch({ type: 'goto', beatId: id })
-      await dispatch({ type: 'replay' }); await waitIdle(); await sleep(80)
+      await dispatch({ type: 'replay' })
+      // A abertura é a única entrada de cena que nenhum avanço exercita (é a
+      // primeira batida): registra a sequência em quadros, para avaliação.
+      if (id === 'intro.origin') {
+        const t0 = Date.now()
+        for (const s of [0.5, 1.3, 2.3, 2.9, 3.4, 4.0, 4.6]) {
+          await sleep(Math.max(0, t0 + s * 1000 - Date.now()))
+          await shot(`seq-intro-${String(s).replace('.', '_')}s`)
+        }
+      }
+      await waitIdle(); await sleep(80)
       await confere(id, `replay ${id}`)
     }
 
@@ -326,6 +338,196 @@ async function main() {
       check(r.imgs === 0 && r.textos === 2, `${id}: nenhuma foto, composição textual no lugar (${r.textos})`)
       await shot(`fotos-off-${id}`)
     }
+    // ── 12. Modo defesa numa janela (teclas de emergência) ─────────────
+    console.log('\n12. Modo defesa: uma janela')
+    const ids = await evaluate(`document.querySelectorAll('#defense-layer').length`)
+    check(ids === 1, 'camada da defesa montada uma vez no palco')
+    const defState = () => evaluate('JSON.stringify(window.__keynote.defense.state)')
+    const camada = () => evaluate(`(() => { const l = document.getElementById('defense-layer'); return { filhos: l.children.length, vis: getComputedStyle(l).visibility, tela: l.lastElementChild?.dataset.tela || null } })()`)
+    // Dentro do palco: nenhum texto ou bloco da tela sai dos 1920×1080.
+    const foraDoPalco = () => evaluate(`(() => { const s = document.getElementById('stage').getBoundingClientRect(); const k = s.width / 1920; const out = []; for (const el of document.querySelectorAll('#defense-layer .dp *')) { const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; const x0 = (r.left - s.left) / k, y0 = (r.top - s.top) / k, x1 = (r.right - s.left) / k, y1 = (r.bottom - s.top) / k; if (x0 < -1 || y0 < -1 || x1 > 1921 || y1 > 1081) out.push(el.tagName + '.' + el.className + ' ' + [x0, y0, x1, y1].map(Math.round).join(',')) } return out.slice(0, 4) })()`)
+    // Textos que se atropelam: compara a TINTA de cada nó de texto — caixa
+    // da linha (Range.getClientRects) recortada pelas métricas reais dos
+    // glifos (canvas measureText, mesma fonte computada). A caixa de conteúdo
+    // da Baloo é bem mais alta que as letras; a tinta não.
+    const sobrepostos = () => evaluate(`(() => {
+      const ctx = document.createElement('canvas').getContext('2d')
+      const caixas = []
+      const w = document.createTreeWalker(document.querySelector('#defense-layer .dp'), NodeFilter.SHOW_TEXT)
+      for (let n = w.nextNode(), i = 0; n; n = w.nextNode(), i += 1) {
+        const txt = n.textContent.trim()
+        if (!txt) continue
+        const cs = getComputedStyle(n.parentElement)
+        ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily
+        const m = ctx.measureText(cs.textTransform === 'uppercase' ? txt.toUpperCase() : txt)
+        const r = document.createRange(); r.selectNodeContents(n)
+        for (const c of r.getClientRects()) {
+          if (c.width <= 1 || c.height <= 1) continue
+          const base = c.top + m.fontBoundingBoxAscent
+          caixas.push({ i, t: txt.slice(0, 24), l: c.left, r: c.right, top: base - m.actualBoundingBoxAscent, bot: base + m.actualBoundingBoxDescent })
+        }
+      }
+      const out = []
+      for (let a = 0; a < caixas.length; a += 1) for (let b = a + 1; b < caixas.length; b += 1) {
+        const x = caixas[a], y = caixas[b]
+        if (x.i === y.i) continue
+        const ow = Math.min(x.r, y.r) - Math.max(x.l, y.l)
+        const oh = Math.min(x.bot, y.bot) - Math.max(x.top, y.top)
+        if (ow > 3 && oh > 2) out.push('"' + x.t + '" × "' + y.t + '"')
+      }
+      return out.slice(0, 4)
+    })()`)
+    const tecla = async (k, code, vk, extra = {}) => { await key(k, code, { vk, text: k.length === 1 ? k : undefined, ...extra }); await sleep(60) }
+    const waitDef = async () => { await evaluate('window.__keynote.defense.settle()'); await sleep(60) }
+
+    await viewport(1920, 1080)
+    await navigate(`${BASE}#finance.cash`)
+    await tecla('d', 'KeyD', 68)
+    check(!(await evaluate('window.__keynote.defense.active')) && await beatAtual() === 'finance.cash', 'D no meio do pitch não faz nada (só no encerramento)')
+    await key('End', 'End', { vk: 35 }); await sleep(300)
+    const sigFim = await sig()
+    check(sigFim === ref['closing.purpose'], 'encerramento íntegro antes da defesa')
+    await tecla('d', 'KeyD', 68)
+    const c0 = await camada()
+    check(await evaluate('window.__keynote.defense.active') && c0.filhos === 0 && c0.vis === 'hidden', 'D no encerramento entra na defesa em repouso (camada vazia)')
+    check(await sig() === sigFim, 'entrar na defesa não muda nada no telão (encerramento continua)')
+    await shot('defesa-repouso')
+    await tecla('1', 'Digit1', 49); await waitDef()
+    check((await camada()).tela === 'fin.fluxo', '1 abre o painel Financeiro (1.1 fluxo de caixa)')
+    const todas = ['fin.fluxo', 'fin.saldo', 'fin.custos', 'fin.equilibrio', 'fin.cenarios', 'risk.matriz', 'risk.dependencias', 'risk.operacao', 'risk.demais', 'comp.alternativas', 'comp.matriz', 'comp.posicionamento', 'comp.fontes']
+    for (let i = 0; i < todas.length; i += 1) {
+      if (i > 0) { await sleep(200); await tecla('ArrowRight', 'ArrowRight', 39); await waitDef() }
+      const c = await camada()
+      const fora = await foraDoPalco()
+      check(c.tela === todas[i] && c.filhos === 1 && c.vis === 'visible', `→ ${todas[i]} no telão (uma tela só)`)
+      check(fora.length === 0, `${todas[i]}: nada fora do palco${fora.length ? ' · ' + fora.join(' | ') : ''}`)
+      const sob = await sobrepostos()
+      check(sob.length === 0, `${todas[i]}: nenhum texto sobre outro${sob.length ? ' · ' + sob.join(' | ') : ''}`)
+      check(await beatAtual() === 'closing.purpose', `${todas[i]}: pitch parado no encerramento`)
+      await shot(`defesa-${todas[i]}`)
+    }
+    await sleep(200); await tecla('ArrowRight', 'ArrowRight', 39); await waitDef()
+    check((await camada()).tela === 'comp.fontes', '→ na última tela fica nela (sem dar a volta)')
+    await tecla('3', 'Digit3', 51); await waitDef()
+    check((await camada()).tela === 'comp.fontes', '3 (Pesquisa, reservado) não exibe nada')
+    await tecla('2', 'Digit2', 50); await waitDef()
+    check((await camada()).tela === 'risk.matriz', '2 abre o painel Riscos')
+    // Troca no meio do fade (0,28 s): termina limpa, com uma tela só. Toques
+    // a menos de 180 ms são o passador repetindo e são ignorados de propósito.
+    await sleep(200); await tecla('ArrowRight', 'ArrowRight', 39); await sleep(140); await tecla('ArrowRight', 'ArrowRight', 39); await sleep(40)
+    await waitDef(); await sleep(400)
+    const cr = await camada()
+    check(cr.tela === 'risk.operacao' && cr.filhos === 1, `dois → rápidos durante o fade terminam limpos (${cr.tela}, ${cr.filhos} tela)`)
+    await sleep(200); await tecla('ArrowLeft', 'ArrowLeft', 37, { autoRepeat: true }); await waitDef()
+    check((await camada()).tela === 'risk.operacao', 'tecla segurada (autoRepeat) não troca de tela')
+    await tecla('b', 'KeyB', 66); await sleep(200)
+    check(await evaluate('document.getElementById("blackout").classList.contains("on")'), 'B liga a tela preta também na defesa')
+    await tecla('Escape', 'Escape', 27); await waitDef(); await sleep(350)
+    const ce = await camada()
+    check(!(await evaluate('document.getElementById("blackout").classList.contains("on")')) && ce.filhos === 0 && ce.vis === 'hidden', 'Esc tira a tela preta e volta ao repouso (encerramento)')
+    check(await sig() === sigFim, 'repouso = encerramento idêntico ao do pitch')
+    // Reload no meio da arguição: volta à mesma tela.
+    await tecla('4', 'Digit4', 52); await waitDef()
+    await navigate(`${BASE}#closing.purpose`)
+    check(await defState() === '{"active":true,"live":"comp.alternativas"}' && (await camada()).tela === 'comp.alternativas', 'reload do palco restaura a defesa na mesma tela')
+    await tecla('d', 'KeyD', 68); await waitDef(); await sleep(350)
+    const cs = await camada()
+    check(!(await evaluate('window.__keynote.defense.active')) && cs.filhos === 0 && await beatAtual() === 'closing.purpose', 'D sai da defesa e volta ao encerramento')
+    check(await sig() === sigFim, 'após sair: encerramento idêntico')
+    await key('ArrowLeft', 'ArrowLeft', { vk: 37 }); await sleep(300)
+    check(await beatAtual() === 'finance.cash', 'teclado do pitch volta a funcionar ao sair (← vai para finance.cash)')
+    await confere('finance.cash', 'finance.cash íntegro depois da defesa')
+    await navigate(`${BASE}#closing.purpose`)
+    check(!(await evaluate('window.__keynote.defense.active')), 'reload depois de sair não reabre a defesa')
+    await navigate(`${BASE}&defesa=off#closing.purpose`)
+    await tecla('d', 'KeyD', 68)
+    check(!(await evaluate('window.__keynote.defense.active')), '?defesa=off: D não entra')
+    await navigate(`${ORIGIN}?motion=off#closing.purpose`)
+    await tecla('d', 'KeyD', 68); await tecla('1', 'Digit1', 49)
+    check(!(await evaluate('window.__keynote.defense.busy')) && (await camada()).tela === 'fin.fluxo', 'movimento reduzido: troca de tela instantânea')
+    await tecla('d', 'KeyD', 68)
+
+    // ── 13. Duas janelas: central privada ↔ palco ─────────────────────
+    console.log('\n13. Modo defesa: central privada (segunda janela)')
+    await navigate(`${BASE}#closing.purpose`)
+    const alvo2 = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/new?about:blank`, { method: 'PUT' })).json()
+    const ctl = cdpClient(alvo2.webSocketDebuggerUrl)
+    await ctl.ready
+    ctl.on('Runtime.exceptionThrown', (p) => consoleErrors.push('[central] ' + (p.exceptionDetails?.exception?.description || p.exceptionDetails?.text)))
+    ctl.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push('[central] ' + p.args.map((a) => a.value ?? a.description).join(' ')) })
+    ctl.on('Network.requestWillBeSent', (p) => { if (!/^(http:\/\/127\.0\.0\.1:|data:|blob:|about:)/.test(p.request.url)) external.push(p.request.url) })
+    await ctl.send('Runtime.enable'); await ctl.send('Network.enable'); await ctl.send('Page.enable')
+    const cev = async (expr) => {
+      const r = await ctl.send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text)
+      return r.result.value
+    }
+    const cshot = async (name) => { if (!SHOTS) return; const { data } = await ctl.send('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(OUT, `${name}.png`), Buffer.from(data, 'base64')) }
+    const ate = async (expr, ms = 6000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await cev(expr).catch(() => false)) return true; await sleep(100) } return false }
+    const abrirCentral = async () => {
+      await ctl.send('Page.navigate', { url: `${ORIGIN}controle.html` })
+      await ate('!!window.__controle && document.fonts.status === "loaded"')
+    }
+    await ctl.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
+    await abrirCentral()
+    check(await ate('window.__controle.conectado'), 'central conecta ao palco (handshake hello → state)')
+    check(await cev('window.__controle.remoto.pitch.beatId') === 'closing.purpose', 'central vê o pitch no encerramento')
+    await cev(`window.__controle.selecionar('fin.cenarios')`); await sleep(300)
+    check(await defState() === '{"active":false,"live":null}', 'selecionar na central não muda o telão (defesa inativa)')
+    await cev(`document.querySelector('[data-acao="entrar"]').click()`)
+    check(await ate('window.__controle.remoto.defense.active') && await evaluate('window.__keynote.defense.active'), 'botão Entrar liga a defesa no palco')
+    check(await sig() === sigFim && (await camada()).filhos === 0, 'entrar pela central: telão continua no encerramento')
+    await cev(`window.__controle.selecionar('comp.matriz')`); await sleep(400)
+    check((await camada()).filhos === 0, 'selecionar com a defesa ativa: telão não muda até confirmar')
+    check(await cev(`document.querySelector('.ctl-tela.sel')?.dataset.tela`) === 'comp.matriz', 'a lista da central acompanha o painel da tela selecionada')
+    await cev(`(() => { const i = document.querySelector('[data-ref="busca"]'); i.value = 'imposto'; i.dispatchEvent(new Event('input')) })()`); await sleep(150)
+    const achados = await cev(`[...document.querySelectorAll('.ctl-lista [data-tela]')].map((n) => n.dataset.tela)`)
+    check(achados.includes('fin.cenarios') && (await camada()).filhos === 0, `busca "imposto" encontra fin.cenarios sem tocar o telão (${achados.join(', ')})`)
+    await cev(`(() => { const i = document.querySelector('[data-ref="busca"]'); i.value = ''; i.dispatchEvent(new Event('input')) })()`)
+    await cev(`window.__controle.selecionar('comp.matriz')`); await sleep(150)
+    await cshot('central-selecao')
+    await cev(`document.querySelector('[data-ref="exibir"]').click()`)
+    check(await ate(`window.__controle.remoto.defense.live === 'comp.matriz'`), 'Exibir no telão: central recebe o novo estado')
+    await waitDef()
+    check((await camada()).tela === 'comp.matriz', 'Exibir no telão: palco mostra comp.matriz')
+    await cshot('central-exibindo')
+    // Idempotência: o mesmo cmdId reenviado não reaplica.
+    await cev(`(() => { const c = new BroadcastChannel('cognita-keynote-defesa'); const m = (id, tela) => ({ v: 1, kind: 'cmd', from: 'controle', sender: 'teste', cmdId: id, cmd: { type: 'show', tela } }); c.postMessage(m('dup-1', 'fin.fluxo')); setTimeout(() => c.postMessage(m('dup-2', 'risk.matriz')), 150); setTimeout(() => { c.postMessage(m('dup-1', 'fin.fluxo')); c.close() }, 300) })()`)
+    await sleep(900); await waitDef()
+    check((await camada()).tela === 'risk.matriz', 'comando repetido (mesmo cmdId) é ignorado: telão fica em risk.matriz')
+    // Mensagem de outra versão ou malformada é ignorada.
+    await cev(`(() => { const c = new BroadcastChannel('cognita-keynote-defesa'); c.postMessage({ v: 99, kind: 'cmd', from: 'controle', sender: 'x', cmdId: 'z', cmd: { type: 'exit' } }); c.postMessage({ kind: 'cmd', cmd: { type: 'exit' } }); c.close() })()`)
+    await sleep(400)
+    check(await evaluate('window.__keynote.defense.active'), 'mensagens malformadas ou de outra versão não mexem no palco')
+    // Reload do palco: a central reconecta e vê a mesma tela.
+    await navigate(`${BASE}#closing.purpose`)
+    check((await camada()).tela === 'risk.matriz', 'reload do palco mantém risk.matriz')
+    check(await ate(`window.__controle.conectado && window.__controle.remoto.defense.live === 'risk.matriz'`), 'central reconecta após reload do palco')
+    // Reload da central: handshake devolve o estado atual.
+    await abrirCentral()
+    check(await ate(`window.__controle.conectado && window.__controle.remoto.defense.live === 'risk.matriz'`), 'reload da central recupera o estado do palco')
+    await cev(`document.querySelector('[data-ref="recolher"]').click()`)
+    check(await ate(`window.__controle.remoto.defense.live === null`), 'Recolher volta ao repouso')
+    await waitDef(); await sleep(350)
+    check(await sig() === sigFim && (await camada()).filhos === 0, 'Recolher: telão no encerramento')
+    await cev(`document.querySelector('[data-acao="sair"]').click()`)
+    check(await ate(`window.__controle.remoto.defense.active === false`) && !(await evaluate('window.__keynote.defense.active')), 'Sair pela central desliga a defesa')
+    check(await beatAtual() === 'closing.purpose' && await sig() === sigFim, 'após sair pela central: pitch no encerramento, íntegro')
+    // Fora do encerramento a central não consegue entrar.
+    await dispatch({ type: 'goto', beatId: 'finance.cash' }); await sleep(300)
+    check(await ate(`window.__controle.remoto.pitch.beatId === 'finance.cash'`), 'central acompanha a batida do pitch')
+    check(await cev(`document.querySelector('[data-acao="entrar"]').disabled`), 'Entrar desabilitado fora do encerramento')
+    await cev(`window.__controle.enviar({ type: 'enter' }, 'teste')`); await sleep(500)
+    check(!(await evaluate('window.__keynote.defense.active')), 'comando de entrar fora do encerramento é recusado pelo palco')
+    await confere('finance.cash', 'pitch intacto após a recusa')
+    await cshot('central-pitch')
+    // Palco fechado: a central mostra a queda.
+    await cdp.send('Page.navigate', { url: 'about:blank' }); await sleep(300)
+    check(await ate('!window.__controle.conectado', 6000), 'central mostra "sem conexão" quando o palco fecha')
+    await cshot('central-sem-conexao')
+    ctl.close()
+    await fetch(`http://127.0.0.1:${CDP_PORT}/json/close/${alvo2.id}`).catch(() => {})
+
     // ── 11. Console e rede ─────────────────────────────────────────────
     console.log('\n11. Console e rede')
     check(consoleErrors.length === 0, `sem erros de console (${consoleErrors.length})`)

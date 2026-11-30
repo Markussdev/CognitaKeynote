@@ -11,5 +11,10 @@ export default defineConfig({
     target: 'es2022',
     assetsInlineLimit: 0, // assets sempre como arquivo (fácil de auditar no dist)
     chunkSizeWarningLimit: 800,
+    // Duas páginas: o palco (index.html) e a central privada de defesa
+    // (controle.html), mesma origem para o BroadcastChannel.
+    rolldownOptions: {
+      input: { palco: 'index.html', controle: 'controle.html' },
+    },
   },
 })
