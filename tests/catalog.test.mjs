@@ -36,13 +36,20 @@ test('V2: doze cenas, uma por página do deck original, na mesma ordem', () => {
   assert.deepEqual(CATALOG.map((s) => s.seg), [15, 20, 25, 20, 15, 20, 15, 55, 25, 20, 25, 10])
 })
 
-test('V2: cenas reconstruídas têm uma composição só; o resto declara a origem', () => {
+test('V2 concluída: 12 cenas definitivas, nenhuma em esboço, 15 comandos no total', () => {
   for (const s of CATALOG) {
-    assert.equal(typeof s.v2, 'boolean', `${s.id}: v2 declarado`)
-    assert.ok(['pronta', 'esboco'].includes(s.status), `${s.id}: status`)
-    if (s.v2) assert.equal(s.beats.length, 1, `${s.id}: composição única`)
+    assert.equal(s.v2, true, `${s.id}: implementação definitiva`)
+    assert.equal(s.status, 'pronta', `${s.id}: sem placeholder`)
+    // Uma composição por cena; só a Aplicabilidade tem estados (quatro).
+    assert.equal(s.beats.length, s.id === 'applicability' ? 4 : 1, `${s.id}: batidas`)
   }
-  assert.ok(CATALOG.find((s) => s.id === 'problem').v2)
+  assert.equal(CATALOG.flatMap((s) => s.beats).length, 15)
+})
+
+test('Aplicabilidade: os quatro estados do ciclo da página 8, nessa ordem', () => {
+  const ap = CATALOG.find((s) => s.id === 'applicability')
+  assert.deepEqual(ap.beats.map((b) => b.rotulo), ['Conhecer', 'Adaptar', 'Mediar', 'Aprender'])
+  assert.equal(ap.seg, 55)
 })
 
 test('encerramento preservado: closing.purpose é a última batida (o modo defesa entra só nela)', () => {

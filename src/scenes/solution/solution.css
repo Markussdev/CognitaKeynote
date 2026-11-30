@@ -1,0 +1,39 @@
+/* Cena solution (V2) — frase da solução à esquerda, ecossistema à direita,
+   ODS na base esquerda. Sem cards e sem setas para a logo. */
+.so { position: absolute; inset: 0; }
+.so-comp { position: absolute; inset: 0; }
+.so-logo { position: absolute; left: var(--safe-x); top: 170px; width: 520px; height: auto; aspect-ratio: 720 / 233; }
+.so-frase { position: absolute; left: var(--safe-x); top: 372px; width: 960px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1.08; color: #fff; }
+.so-frase em { font-style: normal; color: var(--c-ouro-claro); }
+.so-sub { position: absolute; left: var(--safe-x); top: 652px; width: 960px; margin: 0; font-size: 36px; line-height: 1.3; color: var(--c-on-dark); }
+
+.so-ods { position: absolute; left: var(--safe-x); top: 818px; display: flex; align-items: center; gap: 20px; }
+.so-ods img { width: 150px; height: 150px; border-radius: 10px; object-fit: cover; }
+.so-ods p { width: 520px; margin: 0 0 0 14px; font-size: 26px; line-height: 1.3; color: var(--c-on-dark-soft); }
+
+/* Ecossistema */
+.so-rede { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.so-l { stroke: rgba(234, 220, 244, .34); stroke-width: 4; stroke-linecap: round; }
+.so-l--hub { stroke: rgba(234, 220, 244, .16); stroke-width: 3; }
+.so-l--mediacao { stroke: var(--c-ouro); stroke-width: 6; }
+.so-hub {
+  position: absolute; width: 124px; height: 124px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--c-night);
+  border: 3px solid rgba(255, 182, 44, .7);
+  box-shadow: 0 0 0 10px rgba(255, 182, 44, .1);
+}
+.so-hub img { width: 84px; height: 84px; }
+.so-no { position: absolute; width: 148px; display: flex; flex-direction: column; align-items: center; }
+.so-circ {
+  width: 148px; height: 148px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #3a1238;
+  border: 3px solid rgba(234, 220, 244, .3);
+}
+.so-circ svg { width: 80px; height: 80px; fill: none; stroke: var(--c-lavanda); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.so-no--crianca .so-circ { border-color: var(--c-ouro); background: #4a1a32; }
+.so-no--crianca .so-circ svg { stroke: var(--c-ouro-claro); }
+.so-no--crianca b { position: absolute; bottom: 100%; margin: 0 0 16px; }
+.so-no b { margin-top: 14px; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; color: #fff; white-space: nowrap; }
+.so-med { position: absolute; width: 230px; margin: 0; text-align: right; font-size: 26px; font-weight: 700; color: var(--c-ouro-claro); }

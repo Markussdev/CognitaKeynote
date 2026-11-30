@@ -29,10 +29,20 @@ test('Problemática: sem PISA 2025, sem ranking e sem prevalência de discalculi
   for (const proibido of [/2025/, /72\s*%/, /posi[çc][ãa]o/i, /\d+ª/, /ranking/i, /13\.?413/, /45\s*%/, /3[–-]6\s*%/]) {
     assert.ok(!proibido.test(texto), String(proibido))
   }
-  // "discalculia" só aparece na distinção TEA ≠ discalculia.
+  // V2: "discalculia" saiu da tela; se voltar, só na distinção TEA ≠
+  // discalculia. A distinção fica registrada no roteiro.
   const mencoes = texto.match(/[^.:"]*discalculia[^."]*/gi) || []
-  assert.ok(mencoes.length >= 1)
   for (const m of mencoes) assert.match(m, /condições distintas|uma não implica/, m)
+  const roteiro = readFileSync(new URL('../docs/ROTEIRO.md', import.meta.url), 'utf8')
+  assert.match(roteiro, /TEA e discalculia são condições distintas/)
+})
+
+test('Problemática: texto curto na tela (V2 · seção 1 do pedido)', () => {
+  assert.equal(PROBLEMATICA.mensagem.antes + PROBLEMATICA.mensagem.destaque + PROBLEMATICA.mensagem.depois, 'O ensino precisa partir de cada criança.')
+  assert.ok(!('barreirasSub' in PROBLEMATICA), 'sem subtítulo repetindo a mensagem')
+  const palavras = [PROBLEMATICA.lacuna, PISA_2022.recorte, PROBLEMATICA.barreiras, ...BARREIRAS.map((b) => b.titulo), ...PROBLEMATICA.ressalva, PROBLEMATICA.mensagem.antes + PROBLEMATICA.mensagem.destaque]
+    .join(' ').split(/\s+/).filter(Boolean).length
+  assert.ok(palavras <= 45, `${palavras} palavras de conteúdo principal`)
 })
 
 test('Problemática: cinco barreiras do deck, como possibilidade e não como traço universal', () => {

@@ -1,78 +1,54 @@
-/* Cena validation — evidência fotográfica como protagonista; diagrama e
-   palavras-chave grandes; nada de cards em grade. */
+/* Cena validation (V2) — documental, em três faixas, sem cards.
+   Faixa 1 (160–500): quem ouvimos (foto autorizada OU instituições).
+   Faixa 2 (556–820): aprendizado → mudança, dois pares alinhados.
+   Faixa 3 (900): régua de evidências. */
+.rs { position: absolute; inset: 0; }
+.rs-comp { position: absolute; inset: 0; }
+.rs-h { position: absolute; left: var(--safe-x); margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.rs-h--mudou { left: 1040px; }
+.rs-regua { position: absolute; left: var(--safe-x); right: var(--safe-x); height: 2px; background: rgba(234, 220, 244, .14); transform-origin: 0 50%; }
 
-.vx { position: absolute; inset: 0; }
-.vx-escuta, .vx-evolucao, .vx-orient { position: absolute; inset: 0; }
-.vx-k { top: 140px; }
-
-/* Foto e legenda */
-.vx-foto-wrap { position: absolute; }
-.vx-foto { position: relative; overflow: hidden; border-radius: 28px; background: #1c0a21; box-shadow: var(--shadow-win); }
-.vx-foto img { display: block; }
-.vx-foto--texto {
-  display: flex; flex-direction: column; justify-content: center; gap: 10px;
-  padding: 0 64px;
-  border: 2px dashed rgba(234, 220, 244, .3);
-  background: rgba(255, 255, 255, .04);
-  box-shadow: none;
+/* ── 1. Quem ouvimos ───────────────────────────────────────────── */
+.rs-quem { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 222px; display: flex; gap: 96px; }
+.rs-pessoa { display: flex; align-items: center; gap: 30px; }
+.rs-logo {
+  flex: 0 0 auto;
+  height: 132px; min-width: 132px; padding: 14px 18px;
+  display: grid; place-items: center;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .94);
 }
-.vx-foto--texto b { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; color: #fff; }
-.vx-foto--texto span { font-size: 32px; color: var(--c-on-dark); }
-.vx-legenda { position: absolute; }
-.vx-legenda--oculta { display: none; } /* sem foto, o painel textual já traz a legenda */
-.vx-legenda b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: #fff; }
-.vx-legenda span { display: block; margin-top: 4px; font-size: 27px; color: var(--c-on-dark); }
+.rs-logo img { height: 104px; width: auto; max-width: 260px; object-fit: contain; }
+.rs-pessoa-t { display: flex; flex-direction: column; gap: 4px; }
+.rs-pessoa-t b { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.05; color: #fff; white-space: nowrap; }
+.rs-pessoa-t span { font-size: 30px; color: var(--c-on-dark); }
+.rs-pessoa-t em { font-style: normal; font-size: 30px; font-weight: 700; color: var(--c-ouro-claro); }
 
-/* ── 1. Escuta ─────────────────────────────────────────────────── */
-.vx-duracao { position: absolute; left: 1296px; top: 250px; }
-.vx-duracao-n { margin: 0; font-size: 40px; line-height: 1.1; color: var(--c-on-dark); }
-.vx-duracao-n b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 184px; line-height: .95; color: var(--c-ouro-claro); }
-.vx-duracao-prev { margin: 28px 0 0; font-size: 32px; color: var(--c-on-dark-soft); }
-.vx-duracao-prev b { color: #fff; }
-.vx-linha { position: absolute; inset: 0; pointer-events: none; }
-.vx-trilho { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 911px; height: 4px; border-radius: 4px; background: rgba(234, 220, 244, .14); }
-.vx-seg { position: absolute; top: 896px; height: 34px; border-radius: 12px; transform-origin: 0 50%; }
-.vx-seg--prev { background: var(--c-ouro); }
-.vx-seg--real { background: rgba(255, 182, 44, .22); border: 2px solid rgba(255, 210, 122, .7); }
-.vx-seg-lbl { position: absolute; top: 846px; margin: 0; font-size: 26px; font-weight: 700; color: #fff; white-space: nowrap; }
-.vx-seg-lbl--prev { color: var(--c-ouro-claro); }
-.vx-ticks span { position: absolute; top: 946px; transform: translateX(-50%); font-size: 22px; color: var(--c-on-dark-soft); }
-.vx-ticks span:first-child { transform: none; }
-.vx-ticks span:last-child { transform: translateX(-100%); }
-.vx-ticks span.prev { color: var(--c-ouro-claro); font-weight: 700; }
+/* Com foto autorizada: foto à esquerda, instituições empilhadas à direita. */
+.rs-foto { position: absolute; left: var(--safe-x); top: 214px; overflow: hidden; border-radius: 24px; box-shadow: var(--shadow-win); }
+.rs-foto img { width: 100%; height: 100%; object-fit: cover; }
+.rs-comp--foto .rs-quem { left: 700px; top: 208px; flex-direction: column; gap: 18px; }
+.rs-comp--foto .rs-pessoa { gap: 24px; }
+.rs-comp--foto .rs-logo { height: 100px; min-width: 100px; padding: 10px 14px; border-radius: 18px; }
+.rs-comp--foto .rs-logo img { height: 78px; max-width: 200px; }
+.rs-comp--foto .rs-pessoa-t { gap: 2px; }
+.rs-comp--foto .rs-pessoa-t b { font-size: 38px; }
+.rs-comp--foto .rs-pessoa-t span, .rs-comp--foto .rs-pessoa-t em { font-size: 26px; }
 
-/* ── 2. Evolução ───────────────────────────────────────────────── */
-.vx-antes { position: absolute; left: var(--safe-x); top: 246px; }
-.vx-rot { margin: 0 0 20px; font-size: 28px; color: var(--c-on-dark); }
-.vx-rot b { margin-right: 4px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 22px; color: var(--c-on-dark-soft); }
-.vx-rot--ouro b { color: var(--c-ouro-claro); }
-.vx-cadeia { display: flex; align-items: center; gap: 22px; }
-.vx-elo { padding: 16px 30px; border-radius: 18px; border: 2px solid rgba(234, 220, 244, .3); font-size: 32px; font-weight: 700; color: var(--c-on-dark); }
-.vx-seta { font-size: 34px; color: rgba(234, 220, 244, .45); }
-.vx-depois { position: absolute; left: var(--safe-x); top: 480px; }
-.vx-ciclo { --ciclo-fs: 54px; --ciclo-gap: 22px; --ciclo-dot: 16px; --ciclo-sep: 32px; margin-top: 8px; }
-.vx-aprendi { position: absolute; left: var(--safe-x); top: 740px; display: flex; align-items: center; gap: 18px; }
-.vx-aprendi-lbl { margin-right: 10px; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
-.vx-fonte { position: absolute; left: var(--safe-x); top: 980px; margin: 0; font-size: 21px; color: rgba(234, 220, 244, .5); }
+/* ── 2. Aprendizado → mudança ──────────────────────────────────── */
+.rs-pares { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 566px; display: flex; flex-direction: column; gap: 46px; }
+.rs-par { position: relative; height: 70px; }
+.rs-aprendi { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 50px; line-height: 1.2; color: #fff; white-space: nowrap; }
+.rs-seta { position: absolute; left: 818px; top: 16px; width: 120px; height: 40px; }
+.rs-seta svg { width: 120px; height: 40px; overflow: visible; }
+.rs-seta path { fill: none; stroke: var(--c-ouro); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.rs-mudou { position: absolute; left: 944px; top: 4px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.2; color: var(--c-ouro-claro); white-space: nowrap; }
 
-/* ── 3. Orientação ─────────────────────────────────────────────── */
-.vx-recs { position: absolute; left: 1262px; top: 158px; }
-.vx-recs-lbl { margin: 0 0 18px; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
-.vx-rec { display: flex; align-items: center; gap: 22px; margin: 0; padding: 14px 0; font-family: var(--font-display); font-weight: 700; font-size: 62px; line-height: 1.05; color: #fff; white-space: nowrap; }
-.vx-rec::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 9px rgba(255, 182, 44, .18); }
-.vx-senai {
-  position: absolute; left: var(--safe-x); top: 760px; width: 1080px;
-  padding: 24px 32px;
-  border-radius: 24px;
-  border: 2px dashed rgba(234, 220, 244, .3);
-}
-.vx-senai-t { margin: 0; display: flex; align-items: baseline; gap: 18px; }
-.vx-senai-t b { font-family: var(--font-display); font-weight: 700; font-size: 40px; color: #fff; }
-.vx-senai-t span { font-size: 26px; color: var(--c-on-dark-soft); }
-.vx-senai-d { margin: 4px 0 12px; font-size: 28px; color: var(--c-on-dark); }
-.vx-ressalva { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 21px; font-weight: 700; color: var(--c-ouro-claro); }
-.vx-status { position: absolute; left: 1262px; top: 766px; width: 562px; display: flex; flex-direction: column; gap: 22px; }
-.vx-status p { margin: 0; font-size: 27px; line-height: 1.3; color: var(--c-on-dark); }
-.vx-status span { display: block; margin-bottom: 4px; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
-.vx-status .prox { color: #fff; }
-.vx-status .prox span { color: var(--c-ouro-claro); }
+/* ── 3. Régua de evidências ───────────────────────────────────── */
+.rs-evid { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 860px; padding-top: 44px; border-top: 2px solid rgba(234, 220, 244, .14); display: flex; gap: 52px; align-items: baseline; }
+.rs-ev { display: inline-flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; color: #fff; white-space: nowrap; }
+.rs-ev::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 5px rgba(255, 182, 44, .2); }
+.rs-ev--proximo { color: var(--c-on-dark-soft); }
+.rs-ev--proximo::before { background: transparent; border: 3px dashed var(--c-on-dark-soft); box-shadow: none; }
+.rs-ev i { font-style: normal; font-weight: 400; color: var(--c-on-dark-soft); }
+.rs-ev i::before { content: "· "; }

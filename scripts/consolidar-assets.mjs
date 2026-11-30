@@ -22,7 +22,8 @@ const OUT = resolve(ROOT, 'assets')
 const require = createRequire(resolve(HUB, 'package.json'))
 const sharp = require('sharp')
 
-// [origem relativa ao Hub, destino em assets/, largura máx. (null = copiar sem alterar)]
+// [origem relativa ao Hub (ou `keynote:` + caminho na keynote), destino em
+//  assets/, largura máx. (null = copiar sem alterar), opções]
 const LISTA = [
   // Molde contar (casca infantil real): os 8 dinossauros do tema.
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => [
@@ -40,14 +41,21 @@ const LISTA = [
   // Emblema da C-FORCE recortado (sem a margem transparente) em alta
   // resolução, para a abertura. O original 1254×1254 continua em assets/.
   ['public/assets/brand/cforce-emblema.png', 'cforce-emblema-recorte.webp', 640, { trim: true }],
+  // V2: mascote acenando, para o encerramento.
+  ['public/assets/mascot-hero-wave.png', 'mascote-aceno.webp', 720, { trim: true }],
+  // V2: logos que a equipe colocou em assets/ (originais preservados).
+  // SENAI oficial (caixa azul, letras brancas) sem a margem transparente.
+  ['keynote:assets/senai1.png', 'senai-logo-recorte.webp', 520, { trim: true }],
+  // Espaço Natividade: o original tem 2428 px e 920 KB.
+  ['keynote:assets/Espaco_Natividade.png', 'espaco-natividade-logo.webp', 640, { trim: true }],
 ]
 
 let total = 0
 for (const [src, dst, width, opts = {}] of LISTA) {
-  const from = resolve(HUB, src)
+  const from = src.startsWith('keynote:') ? resolve(ROOT, src.slice(8)) : resolve(HUB, src)
   const to = resolve(OUT, dst)
   if (!existsSync(from)) {
-    console.error(`FALTA no Hub: ${src}`)
+    console.error(`FALTA na origem: ${src}`)
     process.exitCode = 1
     continue
   }

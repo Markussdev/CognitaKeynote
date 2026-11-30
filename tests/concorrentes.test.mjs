@@ -6,12 +6,12 @@ import { CATALOG } from '../src/scenes/catalog.js'
 
 const doc = readFileSync(new URL('../docs/CONCORRENTES.md', import.meta.url), 'utf8')
 
-// V2: a cena de concorrentes (página 6) tem 20 s. Até a reconstrução, ainda
-// roda as duas batidas da V1 (compare + position), proporcionalmente.
-test('innovation (página 6): compare (9 s) + position (11 s) = 20 s no orçamento da V2', () => {
+// V2: a cena de concorrentes (página 6) funde alternativas e recorte numa
+// composição só, em 20 s.
+test('innovation (página 6): uma composição (position), 20 s', () => {
   const cena = CATALOG.find((s) => s.id === 'innovation')
   assert.equal(cena.pagina, 6)
-  assert.deepEqual(cena.beats.map((b) => [b.id, b.seg]), [['innovation.compare', 9], ['innovation.position', 11]])
+  assert.deepEqual(cena.beats.map((b) => [b.id, b.seg]), [['innovation.position', 20]])
   assert.equal(cena.seg, 20)
 })
 

@@ -60,9 +60,9 @@ export function poligono(pontos = PONTOS, { perto, longe } = LARGURA, extra = 0)
   return `M${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L')} Z`
 }
 
-export function rioSVG() {
-  const leito = poligono(PONTOS, LARGURA)
-  const margem = poligono(PONTOS, LARGURA, (MARGEM.perto + MARGEM.longe) / 2)
+export function rioSVG(pontos = PONTOS) {
+  const leito = poligono(pontos, LARGURA)
+  const margem = poligono(pontos, LARGURA, (MARGEM.perto + MARGEM.longe) / 2)
   return `
   <svg class="ab-rio" viewBox="0 0 1920 1080" aria-hidden="true">
     <defs>

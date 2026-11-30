@@ -8,8 +8,9 @@
 | Abertura | 29/11/2026 | **`intro.origin`** (10 s) implementada para validação visual isolada. |
 | P3a | 29/11/2026 | **Modo defesa**: infraestrutura, central privada (`controle.html`) e três painéis (Financeiro, Riscos, Concorrentes; 13 telas). Pesquisa, Produto e Segurança reservados. |
 | **V2 · A** | 30/11/2026 | **Reestruturação V2** pelas 12 páginas do deck original (`docs/V2.md`): catálogo com 12 cenas e 265 s, ponte V1 → V2, Problemática da V1 movida para a cena `audience`, **nova Problemática** (`problem.context`, página 2). Checkpoint da V1: tag `v1-final` + `backups/keynote-v1-f1b2104-dist.zip`. |
+| **V2 · B** | 30/11/2026 | **V2 completa**: as 12 cenas definitivas (15 comandos), sem placeholder; texto reduzido; configuração central da equipe e das fotos (`src/config/equipe.js`); moldura institucional; contorno do Pará (IBGE); checagem de legibilidade no smoke para todas as cenas; capturas em `backups/keynote-v2-capturas.pdf` e `backups/keynote-v2-visao-geral.png`. |
 
-**V2 em andamento.** O plano, o mapeamento das 12 páginas, a estratégia de navegação e os padrões visuais estão em `docs/V2.md`. Hoje: 12 cenas, 265 s (margem de 35 s), **21 batidas na transição** (alvo da V2: 15). Reconstruída na V2: Problemática. Ainda V1: abertura, pesquisa, dados, concorrentes, estruturação, aplicabilidade e as três de viabilidade. Placeholder: solução e conclusão. As seções abaixo descrevem a V1 e continuam válidas para as cenas que ainda a usam.
+**V2 completa.** Plano, mapa das 12 cenas, regras de ritmo e de direção visual, configuração e pendências: `docs/V2.md`. Falas e tempos: `ROTEIRO.md` v0.3. As seções "Decisões visuais (P1a/P2)", "Cena Validação", "Cena Problema da V1" e a tabela da demo abaixo descrevem a V1 e ficam como histórico; o que vale para a V2 está em `docs/V2.md`.
 
 ## Arquitetura
 
@@ -29,19 +30,25 @@ src/data/               DADOS PUROS (sem DOM) — reutilizáveis no modo defesa
   concorrentes.js       alternativas (ênfase + méritos) e posicionamento
   ciclo.js              passos do ciclo do produto (fonte única)
   riscos.js             matriz de riscos (planilha): níveis, plano de ação, sínteses
-src/components/         peças visuais compartilhadas entre cenas
+src/config/equipe.js    o que a equipe edita: integrantes, técnico, autorização das fotos
+src/components/         peças visuais compartilhadas entre cenas (marcador, ciclo, moldura)
   ciclo.js/.css         ciclo CONHECER → … → APRENDER ↺ (faixa na Aplicabilidade, palco na Validação)
   marcador.js           marcador de cena (topo esquerdo) + selo de honestidade (topo direito)
 src/scenes/
-  catalog.js            V2: 12 cenas (pagina, v2), IDs = ROTEIRO.md, fala/deixa/tempo (dados puros)
-  registry.js           id → módulo de cena (placeholder até ser implementada; ponte V1 → V2)
+  catalog.js            V2: 12 cenas, 15 batidas (pagina, v2), IDs = ROTEIRO.md, fala/tempo (dados puros)
+  registry.js           id → módulo de cena (12 módulos; placeholder só para cena nova)
   placeholder.js        cena provisória (só título/batida)
-  problem/              V2: Problemática (lacuna PISA 2022 + barreiras), index.js, partes.js, CSS
-  audience/             a Problemática da V1 (matriz 1.000 pontos, colunas de matrículas), hoje na página 4
+  intro/ · closing/      abertura (tela de espera) e encerramento; moldura institucional compartilhada
+  problem/              Problemática (PISA 2022 + barreiras)
+  validation/           Pesquisa (quem ouvimos → aprendemos → mudou + evidências)
+  audience/             Dados e identidade (2,6% · Pará · +231% + identidade)
+  solution/             Solução e ODS (ecossistema)
+  innovation/           Concorrentes (alternativas + recorte; criarPosicionamento segue na defesa)
   innovation/           index.js, partes.js (alternativas, posicionamento), CSS
   product/              index.js (as três telas da demo em composição), CSS
   shared/handoff.js     posição do painel do tutor compartilhada por product e applicability
-  shared/ponte-v1.js    roda um módulo da V1 sob IDs novos da V2 (costs, cashflow) até a reconstrução
+  shared/cena-unica.js  contrato de cena de uma batida (pre/final/entrada) para as cenas da V2
+  finance/              index.js (modelo de negócio), custos.js, caixa.js; partes.js = construtores (também da defesa)
   applicability/        index.js (estados + transições), caso.js (dados fictícios + devolutiva), CSS
   validation/           index.js (estados + transições), partes.js (construtores sem timeline), CSS
   finance/              index.js, partes.js, CSS, finance.json (gerado da planilha, não editar)
@@ -338,6 +345,23 @@ src/data/riscos.js       matriz de riscos (planilha), puro
 | 19 | CLAUDE.md §9 ("retorno à tela final") × closing ainda placeholder | O repouso da defesa mostra o encerramento atual | Hoje aparece o placeholder "Cena em construção". Quando o closing for implementado, o repouso passa a mostrá-lo sem mudar nada na defesa |
 
 ## Testes executados
+
+- **V2 · B (30/11/2026):**
+  - `npm test` passou nos **89 testes**. Novos ou revistos:
+    - catálogo com 12 cenas definitivas e 15 batidas, Aplicabilidade em Conhecer, Adaptar, Mediar e Aprender;
+    - Problemática com no máximo 45 palavras de conteúdo principal e mensagem curta; discalculia fora da tela e a distinção no roteiro;
+    - foto só com autorização da configuração (`?fotos=off` e `?fotos=on`);
+    - pesquisa separando orientação, demonstração e teste com crianças, com a duração derivada dos horários;
+    - equipe sem nomes inventados;
+    - mapa do Pará embutido, com Belém dentro do contorno;
+    - assets da V2 no manifesto;
+    - sem ponte nem placeholder no registro.
+  - `npm run smoke` passou nas **291 checagens**:
+    - a seção 2b vale para **todas** as cenas: nada fora do palco (exceto a sangria marcada `data-sangra` e o que fica dentro das interfaces reais), nenhum texto sobre outro e nada abaixo de 22 px fora das interfaces do produto. Ela levou os rótulos financeiros de 18–21 px para 22 px;
+    - avanço estático por todas as 15 batidas;
+    - fotos no padrão, com `?fotos=on` e com `?fotos=off`;
+    - **todas as batidas em 1280×720**, com captura;
+    - interrupções, saltos, replay, teclado (incluindo dois dígitos), reload e o modo defesa completo, em uma e em duas janelas.
 
 - **V2 · A (30/11/2026):**
   - `npm test` passou nos **80 testes**. Mudaram (sem perder a intenção):

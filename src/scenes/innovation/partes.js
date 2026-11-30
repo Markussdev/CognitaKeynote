@@ -42,3 +42,31 @@ export function criarPosicionamento() {
   const r = refs(root)
   return { root, ...r, eixos: [...r.eixos.children], faixaItens: [...r.faixa.children] }
 }
+
+// ── V2 · página 6: alternativas + o recorte do Cognita, numa composição ──
+// As alternativas mantêm ênfase e méritos documentados (CONCORRENTES.md §5);
+// o Cognita fica à parte, com os quatro elementos do recorte. Sem tabela,
+// sem SIM/NÃO, sem ranking. (criarPosicionamento acima segue na defesa.)
+export function criarConcorrentes() {
+  const recorte = [...POSICIONAMENTO.eixos, POSICIONAMENTO.acesso.replace(/^Foco na /, '').replace(/^e/, 'E')]
+  const root = div('cc')
+  root.innerHTML = `
+    <p class="cc-h" data-ref="hAlt">Soluções que já existem</p>
+    <div class="cc-alts" data-ref="alts">
+      ${ALTERNATIVAS.map((a) => `
+      <section class="cc-alt">
+        <h2>${esc(a.nome)}</h2>
+        <p class="cc-enfase">${esc(a.enfase)}</p>
+        <ul>${a.meritos.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      </section>`).join('')}
+    </div>
+    <div class="cc-fio" data-ref="fio"></div>
+    <section class="cc-nosso" data-ref="nosso">
+      <p class="cc-h cc-h--nosso" data-ref="hNosso">Nosso recorte</p>
+      <img class="cc-logo" data-ref="logo" src="${asset('cognita-logo-horizontal-trim.png')}" alt="Cognita Hub">
+      <ul class="cc-recorte" data-ref="recorte">${recorte.map((x) => `<li><span>${esc(x).replace(' no centro', '')}</span></li>`).join('')}</ul>
+    </section>
+    <p class="cc-fonte" data-ref="fonte">${esc(FONTES_RODAPE)}</p>`
+  const r = refs(root)
+  return { root, ...r, colunas: [...r.alts.children], itensRecorte: [...r.recorte.children] }
+}

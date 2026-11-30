@@ -1,16 +1,20 @@
-// Composições da cena audience (V1 da Problemática). Dados: src/data/problema.js (só indicadores
-// verificados, FONTES.md). Sem timeline — reutilizáveis no modo defesa.
+// Composição da cena audience (V2, página 4 do deck): três indicadores
+// lado a lado, cada um com um gráfico de função diferente, e a identidade
+// amazônica numa faixa discreta na base. Construtor SEM timeline: devolve o
+// estado final, a partir de src/data/problema.js e src/data/para-mapa.js.
+// Puro (sem o manifesto do Vite): a URL do mascote vem de quem chama.
+//   2,6%   → matriz proporcional (26 de 1.000 pontos acesos);
+//   91 mil → destaque tipográfico + contorno do Pará (IBGE), Belém marcada;
+//   +231%  → colunas na mesma escala (1.611 → 5.345).
 import { BR_5A9, PA_TOTAL, PA_MATRICULAS, fmt, pct } from '../../data/problema.js'
+import { PARA } from '../../data/para-mapa.js'
 import { mulberry32 } from '../../demo/rng.js'
-
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-const div = (cls, html = '') => { const n = document.createElement('div'); n.className = cls; n.innerHTML = html; return n }
-const refs = (root) => { const r = {}; root.querySelectorAll('[data-ref]').forEach((n) => { r[n.dataset.ref] = n }); return r }
+import { poligono } from '../intro/rio.js'
+import { esc, refsDe, el } from '../shared/cena-unica.js'
 
 // Matriz de 1.000 pontos: 2,6% → 26 em destaque, em posições sorteadas com
-// semente fixa (a mesma tela sempre; espalhados como numa população, não
-// enfileirados como numa barra de progresso).
-export const MATRIZ = { cols: 40, rows: 25, dot: 14, gap: 8 }
+// semente fixa (a mesma tela sempre; espalhados como numa população).
+export const MATRIZ = { cols: 40, rows: 25, dot: 7, gap: 4 }
 export function pontosDestacados(total = MATRIZ.cols * MATRIZ.rows, percentual = BR_5A9.percentual, semente = 509) {
   const n = Math.round((total * percentual) / 100)
   const rnd = mulberry32(semente)
@@ -19,52 +23,76 @@ export function pontosDestacados(total = MATRIZ.cols * MATRIZ.rows, percentual =
   return escolhidos
 }
 
-export function criarRecorte() {
-  const total = MATRIZ.cols * MATRIZ.rows
-  const destaque = pontosDestacados(total)
-  const pontos = Array.from({ length: total }, (_, i) => `<span${destaque.has(i) ? ' class="on"' : ''}></span>`).join('')
-  const root = div('pb-recorte')
-  root.innerHTML = `
-    <div class="pb-big" data-ref="big">
-      <p class="pb-num">${pct(BR_5A9.percentual)}</p>
-      <p class="pb-desc">${esc(BR_5A9.recorte)}</p>
-      <p class="pb-fonte">${esc(BR_5A9.fonte)}</p>
-    </div>
-    <div class="pb-matriz" data-ref="matriz" style="grid-template-columns:repeat(${MATRIZ.cols}, ${MATRIZ.dot}px);gap:${MATRIZ.gap}px">${pontos}</div>
-    <p class="pb-matriz-lbl" data-ref="matrizLbl"><b>${destaque.size}</b> em cada ${fmt(total)} crianças de 5 a 9 anos</p>
-    <div class="pb-pa" data-ref="pa">
-      <span class="pb-pa-k">Pará</span>
-      <p class="pb-pa-num">${esc(PA_TOTAL.rotulo)}</p>
-      <p class="pb-pa-desc">${esc(PA_TOTAL.recorte)}<span>${esc(PA_TOTAL.fonte)}</span></p>
-    </div>`
-  const r = refs(root)
-  return { root, ...r, pontosOn: [...r.matriz.querySelectorAll('.on')], pontos: [...r.matriz.children] }
-}
-
-// Colunas na mesma escala (altura proporcional ao número de matrículas).
-export const COLUNAS = { base: 870, alturaMax: 560, largura: 250, x: [150, 520] }
+// Colunas de matrículas na mesma escala (altura proporcional ao valor).
+export const COLUNAS = { alturaMax: 214, largura: 150, gap: 84 }
 export function alturaColuna(valor) {
   const max = Math.max(...PA_MATRICULAS.serie.map((s) => s.valor))
   return Math.round((valor / max) * COLUNAS.alturaMax)
 }
 
-export function criarMatriculas() {
-  const root = div('pb-matr')
+// Mapa: altura fixa no palco; largura pela proporção do contorno.
+export const MAPA = { h: 272 }
+
+// Rio da faixa de identidade (mesma técnica da abertura, mais discreto).
+const RIO = [[60, 872], [380, 858], [700, 866], [1020, 850], [1340, 858], [1660, 842], [1880, 848]]
+
+export function criarPublico({ mascote = '' } = {}) {
+  const total = MATRIZ.cols * MATRIZ.rows
+  const destaque = pontosDestacados(total)
+  const pontos = Array.from({ length: total }, (_, i) => `<span${destaque.has(i) ? ' class="on"' : ''}></span>`).join('')
+  const kMapa = MAPA.h / PARA.h
+  const [antes, depois] = PA_MATRICULAS.serie
+  const coluna = (s, i) => {
+    const h = alturaColuna(s.valor)
+    return `
+      <div class="au-col" data-ref="col${i}" style="height:${h}px"><span class="au-col-v">${fmt(s.valor)}</span></div>
+      <span class="au-col-a" data-ref="ano${i}">${s.ano}</span>`
+  }
+  const root = el('au-comp')
   root.innerHTML = `
-    <p class="kicker-cena pb-k" data-ref="kicker">${esc(PA_MATRICULAS.recorte)} · ${esc(PA_MATRICULAS.rede)}</p>
-    ${PA_MATRICULAS.serie.map((s, i) => {
-      const h = alturaColuna(s.valor)
-      const x = COLUNAS.x[i]
-      return `
-      <div class="pb-col pb-col--${i ? 'depois' : 'antes'}" data-ref="col${i}" style="left:${x}px;top:${COLUNAS.base - h}px;width:${COLUNAS.largura}px;height:${h}px"></div>
-      <p class="pb-col-v" data-ref="val${i}" style="left:${x}px;top:${COLUNAS.base - h - 92}px;width:${COLUNAS.largura}px">${fmt(s.valor)}</p>
-      <p class="pb-col-a" data-ref="ano${i}" style="left:${x}px;top:${COLUNAS.base + 18}px;width:${COLUNAS.largura}px">${s.ano}</p>`
-    }).join('')}
-    <div class="pb-base" style="top:${COLUNAS.base}px"></div>
-    <div class="pb-cresc" data-ref="cresc">
-      <p class="pb-cresc-n">+${PA_MATRICULAS.crescimentoDivulgado}%</p>
-      <p class="pb-cresc-d">de ${PA_MATRICULAS.serie[0].ano} a ${PA_MATRICULAS.serie[1].ano}</p>
-    </div>
-    <p class="pb-fonte pb-fonte--rodape" data-ref="fonte">${esc(PA_MATRICULAS.fonte)} · ${esc(PA_MATRICULAS.nota)}</p>`
-  return { root, ...refs(root) }
+    <div class="au-regua" data-ref="regua1" style="left:658px"></div>
+    <div class="au-regua" data-ref="regua2" style="left:1262px"></div>
+
+    <section class="au-ind au-ind--a" data-ref="indA">
+      <p class="au-k" data-ref="kA">Brasil · 5 a 9 anos</p>
+      <p class="au-num" data-ref="numA">${pct(BR_5A9.percentual)}</p>
+      <p class="au-desc" data-ref="descA">das crianças têm diagnóstico declarado de TEA</p>
+      <div class="au-matriz" data-ref="matriz" style="grid-template-columns:repeat(${MATRIZ.cols}, ${MATRIZ.dot}px);gap:${MATRIZ.gap}px">${pontos}</div>
+      <p class="au-cap" data-ref="capA"><b>${destaque.size}</b> em cada ${fmt(total)}</p>
+      <p class="au-fonte" data-ref="fonteA">${esc(BR_5A9.fonte)}</p>
+    </section>
+
+    <section class="au-ind au-ind--b" data-ref="indB">
+      <p class="au-k" data-ref="kB">Pará · todas as idades</p>
+      <p class="au-num" data-ref="numB"><span data-ref="numBv">91</span> mil</p>
+      <p class="au-desc" data-ref="descB">pessoas com diagnóstico de TEA</p>
+      <div class="au-mapa-wrap" style="width:${Math.round(PARA.w * kMapa)}px;height:${MAPA.h}px">
+        <svg class="au-mapa" data-ref="mapa" viewBox="0 0 ${PARA.w} ${PARA.h}" aria-label="Contorno do Pará">
+          <path data-ref="mapaPath" d="${PARA.d}"/>
+          <circle data-ref="belem" cx="${PARA.belem.x}" cy="${PARA.belem.y}" r="${(9 / kMapa).toFixed(1)}"/>
+        </svg>
+        <p class="au-belem" data-ref="belemLbl" style="left:${Math.round(PARA.belem.x * kMapa) - 96}px;top:${Math.round(PARA.belem.y * kMapa) - 17}px">Belém</p>
+      </div>
+      <p class="au-fonte" data-ref="fonteB">${esc(PA_TOTAL.fonte)}</p>
+    </section>
+
+    <section class="au-ind au-ind--c" data-ref="indC">
+      <p class="au-k" data-ref="kC">${esc(PA_MATRICULAS.rede)}</p>
+      <p class="au-num" data-ref="numC">+<span data-ref="numCv">${PA_MATRICULAS.crescimentoDivulgado}</span>%</p>
+      <p class="au-desc" data-ref="descC">matrículas de estudantes com TEA, de ${antes.ano} a ${depois.ano}</p>
+      <div class="au-cols" data-ref="cols" style="gap:${COLUNAS.gap}px;--au-col-w:${COLUNAS.largura}px">
+        <div class="au-coluna">${coluna(antes, 0)}</div>
+        <div class="au-coluna">${coluna(depois, 1)}</div>
+      </div>
+      <p class="au-fonte" data-ref="fonteC">${esc(PA_MATRICULAS.fonte)}</p>
+    </section>
+
+    <svg class="au-rio" data-ref="rio" viewBox="0 0 1920 1080" aria-hidden="true"><path d="${poligono(RIO, { perto: 10, longe: 2 })}"/></svg>
+    <div class="au-id" data-ref="id">
+      <img class="au-mascote" data-ref="mascote" src="${mascote}" alt="">
+      <p class="au-id-t" data-ref="idTxt"><b>Mascote gato-maracajá</b> e letras inspiradas nos rios amazônicos</p>
+      <span class="tag-ouro au-publica" data-ref="publica">Foco na escola pública</span>
+    </div>`
+  const r = refsDe(root)
+  return { root, ...r, pontosOn: [...r.matriz.querySelectorAll('.on')] }
 }

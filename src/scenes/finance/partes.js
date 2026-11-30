@@ -219,3 +219,49 @@ export function criarCaixa() {
     callouts: [[r.callMin, r.leadMin], [r.callPos, r.leadPos], [r.callFinal, r.leadFinal]],
   }
 }
+
+// ── V2 · página 9: aprendizado + quem paga, numa composição ─────────────
+// Em cima, POR QUE a mediação precisa de financiamento próprio (mesma
+// escala: 1 hora de tutor × receita líquida da licença por criança/mês).
+// Embaixo, dois trilhos sem fios cruzados: quem paga a plataforma e quem
+// sustenta a mediação. Patrocínio = proposta, não contratado; B2G =
+// perspectiva de expansão; preços em validação.
+export function criarSustentacao() {
+  const liquido = receitaLiquidaPorCriancaStarter()
+  const MAX_W = 760
+  const k = MAX_W / Math.max(liquido, CUSTO_HORA_TUTOR)
+  const pagador = (nome, detalhe, cls = '') => `<div class="fm-pag ${cls}"><b>${esc(nome)}</b><span>${esc(detalhe)}</span></div>`
+  const root = div('fm')
+  root.innerHTML = `
+    <p class="fm-h" data-ref="hAprendemos" style="top:160px">O que aprendemos</p>
+    <div class="fm-barras" data-ref="barras">
+      <div class="fm-linha"><p class="fm-lbl">1 hora de tutor</p><div class="fm-row"><div class="fm-bar fm-bar--lavanda" style="width:${Math.round(CUSTO_HORA_TUTOR * k)}px"></div><p class="fm-val">${reais(CUSTO_HORA_TUTOR)}</p></div></div>
+      <div class="fm-linha"><p class="fm-lbl">Licença por criança, por mês</p><div class="fm-row"><div class="fm-bar fm-bar--ouro" style="width:${Math.round(liquido * k)}px"></div><p class="fm-val">${reais(liquido)}</p></div></div>
+    </div>
+    <p class="fm-concl" data-ref="concl">Por isso, separamos a <em class="ouro">plataforma</em> da <em class="lav">mediação</em>.</p>
+
+    <div class="fm-regua" data-ref="regua"></div>
+    <p class="fm-h" data-ref="hPagam" style="top:546px">Quem paga</p>
+    <div class="fm-trilho fm-trilho--ouro" data-ref="trilhoPlat" style="top:606px">
+      <p class="fm-t"><b>Plataforma</b><span>software</span></p>
+      ${pagador('Escolas e clínicas · B2B', `${preco(A.schoolStarterMonthlyPrice)} a ${preco(A.schoolGrowthMonthlyPrice)}/mês`)}
+      ${pagador('Famílias · B2C', `${preco(A.familyMonthlyPrice)}/mês`)}
+      ${pagador('Poder público · B2G', 'perspectiva de expansão', 'fm-pag--futuro')}
+    </div>
+    <div class="fm-trilho fm-trilho--lavanda" data-ref="trilhoMed" style="top:782px">
+      <p class="fm-t"><b>Mediação</b><span>humana</span></p>
+      ${pagador('Educadores da escola', 'mediação própria')}
+      ${pagador('Patrocínio de turmas', 'proposta · não contratado', 'fm-pag--futuro')}
+    </div>
+    <p class="fm-fonte" data-ref="fonte">Preços em validação · Starter até ${CAPACIDADE_PLANOS.starter} crianças, Growth até ${CAPACIDADE_PLANOS.growth} · receita líquida após gateway e imposto de ${porcento(A.taxPercentScenario)}</p>`
+  const r = refs(root)
+  return {
+    root,
+    ...r,
+    linhas: [...r.barras.children],
+    barrasEl: [...r.barras.querySelectorAll('.fm-bar')],
+    pagPlat: [...r.trilhoPlat.querySelectorAll('.fm-pag')],
+    pagMed: [...r.trilhoMed.querySelectorAll('.fm-pag')],
+    rotTrilhos: [r.trilhoPlat.querySelector('.fm-t'), r.trilhoMed.querySelector('.fm-t')],
+  }
+}

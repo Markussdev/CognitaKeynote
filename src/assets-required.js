@@ -9,8 +9,18 @@ export const REQUIRED = [
   'mascote-gato-matematico.webp',
   'mascote-gato-plaquinha.webp',
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `atividade-dino-${n}.webp`),
-  // Validação (autorização de imagem PENDENTE; sem o arquivo, ou com
-  // ?fotos=off, a cena usa a composição textual equivalente).
+  // Pesquisa: fotos só com autorização (src/config/equipe.js); sem ela, a
+  // cena usa as instituições, identificadas como interlocutores.
   'ruaké.jpg',
   'EspaçoNatividade.jpg',
+  'ufpa.png',
+  'espaco-natividade-logo.webp',
+  // V2: moldura institucional (abertura e encerramento) e solução.
+  'Pará.jpg',
+  'Brasil.jpg',
+  'Selo-DLJ-1.png',
+  'senai-logo-recorte.webp',
+  'mascote-aceno.webp',
+  'ODS4.png',
+  'ODS10.jpg',
 ]

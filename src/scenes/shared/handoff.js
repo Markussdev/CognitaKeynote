@@ -4,5 +4,6 @@
 // crossfade entre as cenas, as duas janelas coincidem — a banca vê o painel
 // do tutor "se abrir" em vez de uma troca de slide.
 // Janela base da Aplicabilidade: left 96, top 184, 1728×840 (ver applicability/index.js).
-export const TUTOR_HERO = { left: 96, top: 214, scale: 0.6 }
+// V2: o painel fica à esquerda, na fileira das três experiências.
+export const TUTOR_HERO = { left: 96, top: 270, scale: 0.52 }
 export const JANELA_TUTOR = { left: 96, top: 184, w: 1728, h: 840 }

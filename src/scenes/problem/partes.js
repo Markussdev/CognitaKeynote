@@ -4,7 +4,7 @@
 //
 // Uma composição dividida, sem os dois cards do Canva:
 //   esquerda  — lacuna: um indicador (PISA 2022) + uma barra de 100;
-//   direita   — cinco barreiras que PODEM surgir, com ícones vetoriais;
+//   direita   — cinco barreiras que PODEM surgir: ícone + palavra-chave;
 //   base      — a mensagem que liga o problema à solução.
 import { PISA_2022, BARREIRAS, PROBLEMATICA } from '../../data/problema.js'
 
@@ -63,18 +63,16 @@ export function criarProblematica() {
         <div class="pq-barra-fill" data-ref="fill" style="width:${larguraPreenchida()}px"></div>
         <div class="pq-barra-div">${divisoes}</div>
       </div>
-      <p class="pq-barra-lbl" data-ref="barraLbl"><b>${PISA_2022.percentual}</b> em cada 100 estudantes</p>
       <p class="pq-fonte" data-ref="fonte">${esc(PISA_2022.fonte)} · ${esc(PISA_2022.nivel)}</p>
     </section>
     <div class="pq-div" data-ref="divisor"></div>
     <section class="pq-barreiras" data-ref="barreiras">
       <h2 class="pq-h" data-ref="hBarreiras">${esc(PROBLEMATICA.barreiras)}</h2>
-      <p class="pq-sub" data-ref="sub">${esc(PROBLEMATICA.barreirasSub)}</p>
       <ul class="pq-lista" data-ref="lista">
         ${BARREIRAS.map((b) => `
         <li class="pq-item" data-barreira="${b.id}">
           <span class="pq-ico"><svg viewBox="0 0 64 64" aria-hidden="true">${ICONES[b.id]}</svg></span>
-          <span class="pq-txt"><b>${esc(b.titulo)}</b><span>${esc(b.desc)}</span></span>
+          <b class="pq-txt">${esc(b.titulo)}</b>
         </li>`).join('')}
       </ul>
       <p class="pq-ressalva" data-ref="ressalva">${PROBLEMATICA.ressalva.map((r) => `<span>${esc(r)}</span>`).join('')}</p>

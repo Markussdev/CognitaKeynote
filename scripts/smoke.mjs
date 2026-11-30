@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CATALOG } from '../src/scenes/catalog.js'
+import { FOTOS_AUTORIZADAS } from '../src/config/equipe.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -166,8 +167,11 @@ async function main() {
       throw new Error('animação não terminou')
     }
     const sig = () => evaluate(SIGNATURE)
-    // Dentro do palco: nenhum texto ou bloco de `sel` sai dos 1920×1080.
-    const foraDoPalco = (sel) => evaluate(`(() => { const s = document.getElementById('stage').getBoundingClientRect(); const k = s.width / 1920; const out = []; for (const el of document.querySelectorAll(${JSON.stringify(sel + ' *')})) { const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; const x0 = (r.left - s.left) / k, y0 = (r.top - s.top) / k, x1 = (r.right - s.left) / k, y1 = (r.bottom - s.top) / k; if (x0 < -1 || y0 < -1 || x1 > 1921 || y1 > 1081) out.push(el.tagName + '.' + el.className + ' ' + [x0, y0, x1, y1].map(Math.round).join(',')) } return out.slice(0, 4) })()`)
+    // Dentro do palco: nenhum texto ou bloco VISÍVEL de `sel` sai dos
+    // 1920×1080. Fora da conta: o que está dentro de uma interface real do
+    // produto ([data-interface], recortada pela própria tela do aparelho) e
+    // a sangria intencional ([data-sangra], ex.: o rio da abertura).
+    const foraDoPalco = (sel) => evaluate(`(() => { const s = document.getElementById('stage').getBoundingClientRect(); const k = s.width / 1920; const out = []; for (const el of document.querySelectorAll(${JSON.stringify(sel + ' *')})) { if (el.closest('[data-interface],[data-sangra]')) continue; if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; const x0 = (r.left - s.left) / k, y0 = (r.top - s.top) / k, x1 = (r.right - s.left) / k, y1 = (r.bottom - s.top) / k; if (x0 < -1 || y0 < -1 || x1 > 1921 || y1 > 1081) out.push(el.tagName + '.' + el.className + ' ' + [x0, y0, x1, y1].map(Math.round).join(',')) } return out.slice(0, 4) })()`)
     // Textos que se atropelam: compara a TINTA de cada nó de texto — caixa
     // da linha (Range.getClientRects) recortada pelas métricas reais dos
     // glifos (canvas measureText, mesma fonte computada). A caixa de conteúdo
@@ -179,6 +183,7 @@ async function main() {
       for (let n = w.nextNode(), i = 0; n; n = w.nextNode(), i += 1) {
         const txt = n.textContent.trim()
         if (!txt) continue
+        if (n.parentElement.closest('[data-interface]')) continue // UI real do produto
         const cs = getComputedStyle(n.parentElement)
         if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue
         ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily
@@ -237,7 +242,7 @@ async function main() {
     check(imgs.length === 0, `todas as imagens carregadas (${imgs.join(', ') || 'nenhuma quebrada'})`)
 
     // ── 2b. Cenas V2: legibilidade no palco ────────────────────────────
-    console.log('\n2b. Cenas reconstruídas na V2: nada fora do palco, nenhum texto sobre outro, nada abaixo de 22 px')
+    console.log('\n2b. Cenas da V2: nada fora do palco, nenhum texto sobre outro, nada abaixo de 22 px (fora das interfaces reais do produto)')
     const cenasV2 = CATALOG.filter((s) => s.v2)
     for (const cena of cenasV2) {
       for (const b of cena.beats) {
@@ -246,7 +251,7 @@ async function main() {
         check(fora.length === 0, `${b.id}: nada fora do palco${fora.length ? ' · ' + fora.join(' | ') : ''}`)
         const sob = await sobrepostos('.scene-layer:last-of-type')
         check(sob.length === 0, `${b.id}: nenhum texto sobre outro${sob.length ? ' · ' + sob.join(' | ') : ''}`)
-        const miudos = await evaluate(`(() => { const out = []; const w = document.createTreeWalker(document.querySelector('.scene-layer:last-of-type'), NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim()) continue; const px = parseFloat(getComputedStyle(n.parentElement).fontSize); if (px < 22) out.push(n.textContent.trim().slice(0, 24) + ' ' + px + 'px') } return out.slice(0, 4) })()`)
+        const miudos = await evaluate(`(() => { const out = []; const w = document.createTreeWalker(document.querySelector('.scene-layer:last-of-type'), NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim() || n.parentElement.closest('[data-interface]')) continue; const px = parseFloat(getComputedStyle(n.parentElement).fontSize); if (px < 22) out.push(n.textContent.trim().slice(0, 24) + ' ' + px + 'px') } return out.slice(0, 4) })()`)
         check(miudos.length === 0, `${b.id}: nenhum texto abaixo de 22 px${miudos.length ? ' · ' + miudos.join(' | ') : ''}`)
       }
     }
@@ -280,7 +285,7 @@ async function main() {
 
     // ── 5. Cliques rápidos durante transições ──────────────────────────
     console.log('\n5. Comandos durante transições (interrupção)')
-    for (const [inicio, n] of [['intro.origin', 3], ['product.ecosystem', 6], ['validation.listen', 3], ['finance.learning', 3], ['innovation.compare', 3]]) {
+    for (const [inicio, n] of [['intro.origin', 3], ['product.ecosystem', 4], ['applicability.know', 3], ['finance.model', 2], ['validation.listen', 3]]) {
       await dispatch({ type: 'goto', beatId: inicio })
       for (let k = 0; k < n; k += 1) { await dispatch({ type: 'next' }); await sleep(120) }
       await settle(); await waitIdle(); await sleep(80)
@@ -296,7 +301,7 @@ async function main() {
       await dispatch({ type: 'prev' }); await sleep(60)
       await confere(beats[i - 1], `voltar no meio da animação de ${id} → ${beats[i - 1]} íntegro`)
     }
-    for (const [a, b] of [['intro.origin', 'applicability.child'], ['applicability.adapt', 'applicability.followup'], ['finance.revenue', 'cashflow.year1'], ['validation.listen', 'validation.learning2'], ['costs.plan', 'validation.learning1']]) {
+    for (const [a, b] of [['intro.origin', 'applicability.mediate'], ['applicability.adapt', 'applicability.learn'], ['applicability.mediate', 'applicability.know'], ['finance.model', 'cashflow.year1'], ['validation.listen', 'solution.overview'], ['costs.plan', 'problem.context']]) {
       await dispatch({ type: 'goto', beatId: a })
       await dispatch({ type: 'next' }); await sleep(400)
       await dispatch({ type: 'goto', beatId: b }); await sleep(60)
@@ -323,7 +328,7 @@ async function main() {
 
     // ── 7. Repetição de tecla segurada e teclado real ──────────────────
     console.log('\n7. Teclado (eventos reais)')
-    await dispatch({ type: 'goto', beatId: 'applicability.profile' }); await sleep(250)
+    await dispatch({ type: 'goto', beatId: 'applicability.know' }); await sleep(250)
     const key = async (k, code, extra = {}) => {
       await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: extra.vk, ...extra })
       await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: extra.vk })
@@ -333,7 +338,7 @@ async function main() {
     await key('ArrowRight', 'ArrowRight', { vk: 39, autoRepeat: true }); await sleep(250)
     check(await beatAtual() === 'applicability.adapt', 'tecla segurada (autoRepeat) não avança')
     await key('PageUp', 'PageUp', { vk: 33 }); await sleep(250)
-    check(await beatAtual() === 'applicability.profile', 'PageUp volta')
+    check(await beatAtual() === 'applicability.know', 'PageUp volta')
     await key('7', 'Digit7', { vk: 55, text: '7' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
     check(await beatAtual() === 'product.ecosystem', '7 + Enter salta para a cena 7 (product, página 7)')
     await key('3', 'Digit3', { vk: 51, text: '3' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
@@ -353,7 +358,7 @@ async function main() {
 
     // ── 8. Reload com hash ─────────────────────────────────────────────
     console.log('\n8. Reload')
-    for (const id of ['problem.context', 'applicability.mediate', 'cashflow.year1', 'validation.learning1']) {
+    for (const id of ['problem.context', 'applicability.mediate', 'applicability.learn', 'cashflow.year1', 'audience.data']) {
       await navigate(`${BASE}#${id}`)
       await confere(id, `reload em #${id} reconstrói o mesmo estado`)
     }
@@ -361,7 +366,7 @@ async function main() {
     // ── 9. Escala / letterbox ──────────────────────────────────────────
     console.log('\n9. Escala do palco')
     await dispatch({ type: 'goto', beatId: 'cashflow.year1' }); await sleep(200)
-    for (const [w, h] of [[1920, 1080], [1366, 768], [1024, 768], [1280, 1024]]) {
+    for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [1280, 1024]]) {
       await viewport(w, h); await sleep(200)
       const r = await evaluate(`(() => { const b = document.getElementById('stage').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight } })()`)
       const k = Math.min(w / 1920, h / 1080)
@@ -374,34 +379,41 @@ async function main() {
     console.log('\n10. Modo estático')
     await viewport(1920, 1080)
     await navigate(`${ORIGIN}?motion=off#intro.origin`)
-    await dispatch({ type: 'next' }); await sleep(30)
-    {
+    check(await evaluate('document.documentElement.dataset.motion') === 'reduced', '?motion=off marca modo reduzido')
+    for (const id of beats.slice(1)) {
+      await dispatch({ type: 'next' }); await sleep(30)
       const busy = await evaluate('window.__keynote.presenter.busy')
       const s = await sig()
-      check(!busy && s === ref['problem.context'], 'avanço estático instantâneo e idêntico → problem.context (troca de cena)')
-      if (s !== ref['problem.context']) console.log(diffSig(ref['problem.context'], s))
-    }
-    for (const inicio of ['validation.listen', 'applicability.profile', 'finance.learning']) {
-      await navigate(`${ORIGIN}?motion=off#${inicio}`)
-      check(await evaluate('document.documentElement.dataset.motion') === 'reduced', `?motion=off marca modo reduzido (${inicio.split('.')[0]})`)
-      const cena = inicio.split('.')[0]
-      for (const id of beats.filter((b) => b.startsWith(`${cena}.`)).slice(1)) {
-        await dispatch({ type: 'next' }); await sleep(30)
-        const busy = await evaluate('window.__keynote.presenter.busy')
-        const s = await sig()
-        check(!busy && s === ref[id], `avanço estático instantâneo e idêntico → ${id}`)
-        if (s !== ref[id]) console.log(diffSig(ref[id], s))
-      }
+      check(!busy && s === ref[id], `avanço estático instantâneo e idêntico → ${id}`)
+      if (s !== ref[id]) console.log(diffSig(ref[id], s))
     }
 
-    // ── 10b. Validação sem fotos (?fotos=off) ──────────────────────────
-    console.log('\n10b. Validação sem fotos (contingência de autorização)')
-    for (const id of ['validation.listen', 'validation.learning2']) {
-      await navigate(`${BASE}&fotos=off#${id}`)
-      const r = await evaluate(`(() => { const l = document.querySelector('.scene-layer'); return { imgs: l.querySelectorAll('.vx-foto img').length, textos: l.querySelectorAll('.vx-foto--texto').length } })()`)
-      check(r.imgs === 0 && r.textos === 2, `${id}: nenhuma foto, composição textual no lugar (${r.textos})`)
-      await shot(`fotos-off-${id}`)
+    // ── 10b. Fotos da pesquisa (autorização em src/config/equipe.js) ──
+    console.log('\n10b. Fotos da pesquisa: só autorizadas; ?fotos=on é prévia; ?fotos=off desliga')
+    const fotosNaCena = () => evaluate(`document.querySelectorAll('.scene-layer .rs-foto img').length`)
+    const esperadoPadrao = FOTOS_AUTORIZADAS['ruaké.jpg'] === true ? 1 : 0
+    for (const [q, esperado, rotulo] of [['', esperadoPadrao, 'padrão (configuração)'], ['&fotos=on', 1, '?fotos=on (prévia de ensaio)'], ['&fotos=off', 0, '?fotos=off']]) {
+      await navigate(`${BASE}${q}#validation.listen`)
+      const n = await fotosNaCena()
+      check(n === esperado, `${rotulo}: ${n} foto(s) na pesquisa (esperado ${esperado})`)
+      const sob = await sobrepostos('.scene-layer:last-of-type')
+      const fora = await foraDoPalco('.scene-layer:last-of-type')
+      check(sob.length === 0 && fora.length === 0, `${rotulo}: composição íntegra${sob.length || fora.length ? ' · ' + [...sob, ...fora].join(' | ') : ''}`)
+      await shot(`fotos-${q ? q.slice(7) : 'padrao'}-validation.listen`)
     }
+
+    // ── 10c. Projeção de resolução menor (1280×720) ─────────────────────
+    console.log('\n10c. Todas as batidas em 1280×720')
+    await viewport(1280, 720)
+    await navigate(BASE)
+    for (const id of beats) {
+      await dispatch({ type: 'goto', beatId: id }); await settle(); await sleep(150)
+      const r = await evaluate(`(() => { const b = document.getElementById('stage').getBoundingClientRect(); return { w: b.width, h: b.height, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight } })()`)
+      check(Math.abs(r.w - 1280) < 1 && Math.abs(r.h - 720) < 1 && r.sw <= 1280 && r.sh <= 720, `1280×720 · ${id}: palco inteiro, sem scroll`)
+      await shot(`720p-${id}`)
+    }
+    await viewport(1920, 1080)
+
     // ── 12. Modo defesa numa janela (teclas de emergência) ─────────────
     console.log('\n12. Modo defesa: uma janela')
     const ids = await evaluate(`document.querySelectorAll('#defense-layer').length`)

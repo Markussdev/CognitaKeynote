@@ -14,7 +14,7 @@ export const PISA_2022 = {
   percentual: 73,
   ano: 2022,
   idade: 15,
-  recorte: 'dos estudantes brasileiros de 15 anos ficaram abaixo do nível básico em matemática',
+  recorte: 'dos estudantes de 15 anos no Brasil ficaram abaixo do nível básico em matemática',
   nivel: 'nível básico = nível 2 de proficiência',
   fonte: 'PISA 2022 · Inep/OCDE',
   url: 'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/acoes-internacionais/divulgados-os-resultados-do-pisa-2022',
@@ -33,13 +33,15 @@ export const BARREIRAS = [
   { id: 'sensorial', titulo: 'Estímulos sensoriais', desc: 'excesso de som, cor e movimento' },
 ]
 
+// V2 (30/11): menos texto na tela. As barreiras aparecem como ícone +
+// palavra-chave (a `desc` fica para o roteiro e a defesa). A distinção
+// TEA ≠ discalculia saiu da tela junto com a palavra "discalculia" e
+// ficou no roteiro (ROTEIRO.md, problem.context).
 export const PROBLEMATICA = {
   lacuna: 'Lacuna na aprendizagem matemática',
   barreiras: 'Barreiras que podem surgir',
-  barreirasSub: 'quando o ensino não considera cada criança',
-  // Distinção pedida pela equipe e pelo FONTES.md §7 (TEA ≠ discalculia).
-  ressalva: ['Variam de criança para criança.', 'TEA e discalculia são condições distintas: uma não implica a outra.'],
-  mensagem: { antes: 'Por isso, a experiência pedagógica precisa partir de ', destaque: 'cada criança', depois: '.' },
+  ressalva: ['Variam de criança para criança.'],
+  mensagem: { antes: 'O ensino precisa partir de ', destaque: 'cada criança', depois: '.' },
 }
 
 // ── Cena audience · página 4 do deck original ─────────────────────────

@@ -1,88 +1,78 @@
-// Cena audience — V1 da Problemática, reaproveitada na V2 como cena 04
-// (Entendimento do público-alvo · dados e identidade) até a reconstrução:
-// recorte nacional 5–9 + Pará, e matrículas na rede estadual paraense.
-// Mesmo contrato/disciplina das outras cenas.
+// Cena audience (V2 · 20 s) — página 4: dados do público-alvo e identidade
+// amazônica numa composição só (audience.data). Os três indicadores
+// terminam juntos na tela; a entrada (~2,3 s) acompanha a fala, da esquerda
+// para a direita, e a identidade chega por último, discreta.
 import './audience.css'
-import { gsap, MOTION, newTimeline } from '../../engine/timeline.js'
+import { gsap, MOTION } from '../../engine/timeline.js'
+import { asset } from '../../assets.js'
 import { criarMarcador } from '../../components/marcador.js'
-import { criarRecorte, criarMatriculas } from './partes.js'
+import { PA_MATRICULAS } from '../../data/problema.js'
+import { cenaUnica, entra } from '../shared/cena-unica.js'
+import { criarPublico } from './partes.js'
 
-const PASSOS = ['Recorte', 'Rede estadual']
-const ORDEM = ['pre', 'scope', 'enrollment']
-const GRUPO = { pre: null, scope: 'rec', enrollment: 'mat' }
-
-function create({ root }) {
+export default cenaUnica('audience', 'audience.data', () => {
   const wrap = document.createElement('div')
-  wrap.className = 'pb stage-night'
-  const marcador = criarMarcador({ titulo: 'Público-alvo · dados', passos: PASSOS })
-  const rec = criarRecorte()
-  const mat = criarMatriculas()
-  const grupos = { rec, mat }
-  wrap.append(rec.root, mat.root, marcador.el)
-  root.appendChild(wrap)
+  wrap.className = 'au stage-night'
+  const marcador = criarMarcador({ titulo: 'Público-alvo' })
+  const c = criarPublico({ mascote: asset('mascote-gato-matematico.webp') })
+  wrap.append(c.root, marcador.el)
 
-  const movidos = () => [
-    rec.big, ...rec.big.children, rec.matrizLbl, rec.pa, ...rec.pontosOn,
-    mat.kicker, mat.col0, mat.col1, mat.val0, mat.val1, mat.ano0, mat.ano1, mat.cresc, ...mat.cresc.children, mat.fonte,
-  ]
-  const raizes = () => [marcador.el, rec.root, mat.root, rec.matriz]
-
-  function apply(key) {
-    gsap.killTweensOf([...raizes(), ...movidos()])
-    marcador.marcar(ORDEM.indexOf(key) - 1)
-    gsap.set(marcador.el, { autoAlpha: key === 'pre' ? 0 : 1 })
-    Object.entries(grupos).forEach(([nome, g]) => gsap.set(g.root, { autoAlpha: GRUPO[key] === nome ? 1 : 0 }))
-    gsap.set(rec.matriz, { autoAlpha: 1 })
-    gsap.set(movidos(), { autoAlpha: 1, x: 0, y: 0, scale: 1, scaleY: 1 })
-  }
-
-  const entra = (tl, els, pos, vars = {}) => tl.fromTo(els, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: MOTION.base, ...vars }, pos)
-
-  const BUILD = {
-    scope(tl) {
-      tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: MOTION.base }, 0)
-      tl.set(rec.root, { autoAlpha: 1 }, 0)
-      const [num, desc, fonte] = rec.big.children
-      entra(tl, num, 0.15, { duration: MOTION.slow })
-      entra(tl, desc, 0.55)
-      entra(tl, fonte, 0.8)
-      // 1.000 crianças → 26 se acendem.
-      tl.fromTo(rec.matriz, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.9)
-      tl.fromTo(rec.pontosOn, { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: 0.3, stagger: 0.045, ease: 'back.out(2)' }, 1.4)
-      entra(tl, rec.matrizLbl, 2.6)
-      // E no Pará.
-      entra(tl, rec.pa, 3.3)
-    },
-    enrollment(tl) {
-      tl.to(rec.root, { autoAlpha: 0, duration: 0.35, ease: 'none' }, 0)
-      tl.set(mat.root, { autoAlpha: 1 }, 0)
-      entra(tl, mat.kicker, 0.3)
-      tl.fromTo(mat.col0, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: 'power2.out' }, 0.7)
-      entra(tl, [mat.ano0, mat.val0], 0.9)
-      tl.fromTo(mat.col1, { scaleY: 0 }, { scaleY: 1, duration: 1.0, ease: 'power2.out' }, 1.6)
-      entra(tl, [mat.ano1, mat.val1], 2.2)
-      entra(tl, mat.cresc.children, 2.7, { stagger: 0.25, duration: MOTION.slow })
-      entra(tl, mat.fonte, 3.2)
-    },
+  const FINAL = { b: 91, c: PA_MATRICULAS.crescimentoDivulgado }
+  const n = { ...FINAL }
+  let comprimento = 0
+  // Sempre os valores finais (uma interrupção no meio da contagem não deixa
+  // número parcial na tela).
+  const final = () => {
+    gsap.killTweensOf(n)
+    Object.assign(n, FINAL)
+    c.numBv.textContent = String(FINAL.b)
+    c.numCv.textContent = String(FINAL.c)
+    gsap.set(c.mapaPath, { strokeDasharray: 'none', strokeDashoffset: 0, fillOpacity: 1 })
   }
 
   return {
-    enter(beatId, { from, animate }) {
-      const key = beatId.split('.')[1]
-      if (!GRUPO[key]) throw new Error(`[audience] batida desconhecida: ${beatId}`)
-      if (!animate) { apply(key); return null }
-      apply(from ? from.split('.')[1] : 'pre')
-      const tl = newTimeline(beatId)
-      tl.call(() => marcador.marcar(ORDEM.indexOf(key) - 1), null, 0)
-      BUILD[key](tl)
-      tl.call(() => apply(key))
-      return tl
-    },
-    destroy() {
-      gsap.killTweensOf([...raizes(), ...movidos()])
-      wrap.remove()
+    el: wrap,
+    animados: () => [
+      marcador.el, c.regua1, c.regua2,
+      c.kA, c.numA, c.descA, c.matriz, ...c.pontosOn, c.capA, c.fonteA,
+      c.kB, c.numB, c.descB, c.mapa, c.belem, c.belemLbl, c.fonteB,
+      c.kC, c.numC, c.descC, c.col0, c.col1, c.ano0, c.ano1, c.fonteC,
+      c.rio, c.mascote, c.idTxt, c.publica,
+    ],
+    final,
+    entrada(tl) {
+      comprimento = comprimento || c.mapaPath.getTotalLength()
+      tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0)
+      tl.fromTo([c.regua1, c.regua2], { autoAlpha: 1, scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: MOTION.easeInOut, stagger: 0.12 }, 0.15)
+
+      // A · Brasil: 26 de 1.000 se acendem.
+      entra(tl, [c.kA, c.numA], 0.05, { stagger: 0.06 })
+      entra(tl, c.descA, 0.25)
+      tl.fromTo(c.matriz, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.3)
+      tl.fromTo(c.pontosOn, { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: 0.25, stagger: 0.022, ease: 'back.out(2)' }, 0.5)
+      entra(tl, [c.capA, c.fonteA], 1.1, { stagger: 0.06 })
+
+      // B · Pará: o contorno se desenha; Belém acende.
+      entra(tl, [c.kB, c.numB], 0.35, { stagger: 0.06 })
+      tl.fromTo(n, { b: 0 }, { b: 91, duration: 0.7, ease: 'power2.out', onUpdate: () => { c.numBv.textContent = String(Math.round(n.b)) } }, 0.4)
+      entra(tl, c.descB, 0.55)
+      tl.set(c.mapa, { autoAlpha: 1 }, 0.6)
+      tl.fromTo(c.mapaPath, { strokeDasharray: comprimento, strokeDashoffset: comprimento, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.6)
+      tl.to(c.mapaPath, { fillOpacity: 1, duration: 0.4 }, 1.3)
+      tl.fromTo(c.belem, { autoAlpha: 0, scale: 0.2, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 1.4)
+      entra(tl, [c.belemLbl, c.fonteB], 1.5, { stagger: 0.06 })
+
+      // C · rede estadual: as colunas crescem na mesma escala.
+      entra(tl, [c.kC, c.numC], 0.65, { stagger: 0.06 })
+      tl.fromTo(n, { c: 0 }, { c: PA_MATRICULAS.crescimentoDivulgado, duration: 0.8, ease: 'power2.out', immediateRender: false, onUpdate: () => { c.numCv.textContent = String(Math.round(n.c)) } }, 0.7)
+      entra(tl, c.descC, 0.85)
+      tl.fromTo(c.col0, { autoAlpha: 1, scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: 'power2.out' }, 0.95)
+      tl.fromTo(c.col1, { autoAlpha: 1, scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'power2.out' }, 1.15)
+      entra(tl, [c.ano0, c.ano1, c.fonteC], 1.3, { stagger: 0.05 })
+
+      // Identidade: o rio, o mascote e o foco — por último, sem competir.
+      tl.fromTo(c.rio, { autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)' }, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, 1.5)
+      entra(tl, [c.mascote, c.idTxt, c.publica], 1.75, { stagger: 0.1 })
     },
   }
-}
-
-export default { id: 'audience', create }
+})

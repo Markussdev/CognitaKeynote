@@ -45,22 +45,26 @@ As fotos só entram com autorização confirmada pela equipe. Até lá, ficam re
 | `cforce-emblema.png` (idêntico a `public/assets/brand/cforce-emblema.png`, 1254 px) | closing | A abertura usa a cópia recortada `cforce-emblema-recorte.webp` (o `-trim` do Hub tem só 211×288, pouco para o palco). O original fica preservado. |
 | `equiep.jpg` (1280×597) | validation (página 3) | Parece ter sido feita **na mesma sala da reunião Ruaké** (mesma lousa e camisetas), com a equipe ouvindo. **O deck original da equipe usa esta foto na página da pesquisa** (V2, 30/11), o que reforça a origem. Ainda falta autorização. Nome com erro de digitação; propor uma cópia `equipe-ruake-escuta.jpg` quando for usada. |
 
-### Adicionados pela equipe para a V2 (30/11/2026)
+### V2 — em uso (30/11/2026)
 
-Nenhum está em uso ainda. Conferidos no disco: dimensões, transparência e tamanho.
-
-| Arquivo | Dimensões | Cena prevista (página do deck) | Observação |
+| Arquivo | Origem | Tratamento | Uso |
 |---|---|---|---|
-| `Brasil.jpg` | 735×418, sem alfa | intro (1), closing (12) | Bandeira; usar pequena, com borda fina, como no deck |
-| `Pará.jpg` | 736×490, sem alfa | intro (1), closing (12) | Bandeira; nome com acento (o manifesto aceita) |
-| `SENAI.png` | 597×335, alfa | intro (1), closing (12) | **Azul sobre transparente: some no fundo ameixa.** No deck, aparece sobre placa branca. Usar placa clara ou pedir uma versão monocromática oficial; não recolorir |
-| `Selo-DLJ-1.png` | 348×153, alfa | intro (1), closing (12) | Desafio Liga Jovem, gradiente rosa/laranja; legível no escuro |
-| `ODS4.png` | 426×426, sem alfa | solution (5) | Ícone oficial ODS 4. Apresentar como alinhamento, não certificação |
-| `ODS10.jpg` | 492×492, sem alfa | solution (5) | Ícone oficial ODS 10 ("Reduzir as desigualdades"). Idem |
-| `ufpa.png` | 300×281, alfa | validation (3) | Brasão da UFPA. **Cuidado:** logo institucional pode sugerir parceria formal; preferir texto, salvo confirmação da equipe |
-| `Espaco_Natividade.png` | 2428×1024, alfa, 920 KB | validation (3) | Logo do Espaço Natividade. Mesmo cuidado. Abaixo do limite de 2 MB do teste; reduzir se entrar no build |
+| `Pará.jpg`, `Brasil.jpg` | equipe | originais, 52 px de altura com borda fina | moldura da abertura e do encerramento |
+| `Selo-DLJ-1.png` | equipe | original | moldura (Desafio Liga Jovem) |
+| `senai-logo-recorte.webp` | `assets/senai1.png` (versão oficial: caixa azul, letras brancas) | recorte da margem transparente, 520 px (`consolidar-assets.mjs`); **não recolorido** | moldura (SENAI) |
+| `ODS4.png`, `ODS10.jpg` | equipe | originais | cena 5 (Solução): alinhamento, não certificação |
+| `ufpa.png` | equipe | original, sobre placa clara | cena 3 (Pesquisa), em "Quem ouvimos": interlocutor, sem sugerir parceria |
+| `espaco-natividade-logo.webp` | `assets/Espaco_Natividade.png` (2428 px, 920 KB) | recorte + 640 px (50 KB) | cena 3, mesmo critério |
+| `mascote-aceno.webp` | `cognita-hub/public/assets/mascot-hero-wave.png` | recorte + 720 px | cena 12 (encerramento) |
+| `mascote-gato-matematico.webp` | (já existia) | — | também na faixa de identidade da cena 4 |
 
-**Foto ainda fora da pasta:** a foto do meio da página 3 do deck (apresentação diante da TV) é a "apresentação presencial" que o VALIDACAO.md citava e faltava no disco. Ela está embutida em `Downloads/cforce - presentation.pdf` e pode ser extraída se a equipe autorizar o uso.
+Originais preservados: `SENAI.png` (azul sobre transparente, some no fundo escuro; não usado), `senai1.png`, `Espaco_Natividade.png`.
+
+**Fotos:** a Pesquisa só mostra foto marcada `true` em `src/config/equipe.js` (`FOTOS_AUTORIZADAS`). Hoje nenhuma está marcada, então a cena usa a composição sem foto. `?fotos=on` mostra todas, só para prévia de ensaio; `?fotos=off` desliga todas.
+
+**Contorno do Pará:** não é arquivo de imagem. Vem da API de malhas do IBGE, baixado uma vez, simplificado e embutido como SVG em `src/data/para-mapa.js` (cena 4).
+
+**Foto ainda fora da pasta:** a foto do meio da página 3 do deck (apresentação diante da TV) é a "apresentação presencial" que o VALIDACAO.md citava. No PDF ela está embutida numa montagem da página, com ~300 px e o brilho do Canva, e não serve para o palco. Pedir o original se a equipe quiser usá-la.
 
 ## Candidatos no Hub, não copiados (escolher quando a cena for construída)
 

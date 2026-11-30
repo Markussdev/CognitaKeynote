@@ -21,8 +21,8 @@ function create({ root }) {
   root.appendChild(wrap)
 
   const textos = () => [
-    c.hLacuna, c.numBloco, c.desc, c.barraLbl, c.fonte,
-    c.hBarreiras, c.sub, ...c.itens, c.ressalva, c.msg,
+    c.hLacuna, c.numBloco, c.desc, c.fonte,
+    c.hBarreiras, ...c.itens, c.ressalva, c.msg,
   ]
   const formas = () => [c.barra, c.fill, c.divisor, c.rule]
   const todos = () => [marcador.el, ...textos(), ...formas()]
@@ -51,12 +51,12 @@ function create({ root }) {
     tl.fromTo(c.barra, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.2)
     tl.fromTo(c.fill, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 0.15)
     entra(tl, c.desc, 0.45)
-    entra(tl, [c.barraLbl, c.fonte], 0.85, { stagger: 0.08 })
+    entra(tl, c.fonte, 0.85)
     // Direita: as barreiras chegam uma a uma, sem esperar a fala.
     tl.fromTo(c.divisor, { autoAlpha: 1, scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: MOTION.easeInOut }, 0.3)
-    entra(tl, [c.hBarreiras, c.sub], 0.55, { stagger: 0.08 })
-    tl.fromTo(c.itens, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1 }, 0.8)
-    entra(tl, c.ressalva, 1.45)
+    entra(tl, c.hBarreiras, 0.55)
+    tl.fromTo(c.itens, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1 }, 0.75)
+    entra(tl, c.ressalva, 1.4)
     // Base: a mensagem que leva à solução.
     tl.fromTo(c.rule, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: MOTION.easeInOut }, 1.6)
     entra(tl, c.msg, 1.75, { duration: 0.5 })

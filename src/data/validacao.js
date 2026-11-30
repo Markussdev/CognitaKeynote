@@ -4,8 +4,11 @@
 // Regras (VALIDACAO.md §7): nenhuma citação literal atribuída a entrevistado;
 // nenhuma contagem de participantes; orientação de especialistas ≠ teste
 // com crianças; Mundo SENAI = demonstração pública, não evidência de
-// aprendizagem. Autorização de imagem: PENDENTE para todas as fotos (não
-// presumida) — `?fotos=off` troca as fotos pela composição textual.
+// aprendizagem. Autorização de imagem: vem SÓ de src/config/equipe.js
+// (FOTOS_AUTORIZADAS); nada aqui a presume. `?fotos=off` desliga as fotos.
+import { FOTOS_AUTORIZADAS } from '../config/equipe.js'
+
+const autorizacao = (arquivo) => (FOTOS_AUTORIZADAS[arquivo] === true ? 'autorizada' : 'pendente')
 
 export const RUAKE = {
   instituicao: 'Ruaké · UFPA',
@@ -18,7 +21,7 @@ export const RUAKE = {
   foto: {
     arquivo: 'ruaké.jpg',
     descricao: 'Foto coletiva da reunião',
-    autorizacao: 'pendente',
+    autorizacao: autorizacao('ruaké.jpg'),
   },
 }
 
@@ -61,7 +64,7 @@ export const NATIVIDADE = {
     // dois participantes; exclui o código da sala, a hora, o aviso
     // "meet.google.com está a partilhar" e a barra de controles.
     recorte: { x: 16, y: 92, w: 1572, h: 642, largura: 1600, altura: 899 },
-    autorizacao: 'pendente',
+    autorizacao: autorizacao('EspaçoNatividade.jpg'),
   },
 }
 
@@ -81,3 +84,25 @@ export const STATUS = {
 
 // Lista de fotos para o inventário/teste (autorização pendente em todas).
 export const FOTOS = [RUAKE.foto, NATIVIDADE.foto]
+
+// ── V2 · cena validation (página 3): quem ouvimos → aprendemos → mudou ──
+// A conversa com especialistas é ORIENTAÇÃO; o Mundo SENAI é DEMONSTRAÇÃO
+// PÚBLICA; teste com crianças é o próximo passo (VALIDACAO.md §1, §7).
+// "O que mudou" fica no nível da concepção (VALIDACAO.md §2): o perfil e os
+// controles do adulto existem no produto (ver a Aplicabilidade), sem afirmar
+// que a reunião criou cada funcionalidade.
+export const PESQUISA = {
+  ouvimos: [
+    { quem: RUAKE.instituicao, papel: 'professores e pesquisadores', detalhe: `${formatDuracao(duracaoMin(RUAKE))} de conversa`, logo: 'ufpa.png' },
+    { quem: NATIVIDADE.instituicao, papel: 'psicopedagoga', detalhe: NATIVIDADE.recomendacoes.join(', ').toLowerCase().replace(/, ([^,]+)$/, ' e $1'), logo: 'espaco-natividade-logo.webp' },
+  ],
+  pares: [
+    { aprendemos: EVOLUCAO.aprendizados[0], mudou: 'Perfil a partir dos interesses da criança' },
+    { aprendemos: EVOLUCAO.aprendizados[1], mudou: 'O adulto ajusta e medeia cada atividade' },
+  ],
+  evidencias: [
+    { rotulo: 'Orientação de especialistas', status: 'feito' },
+    { rotulo: 'Demonstração pública · Mundo SENAI', status: 'feito' },
+    { rotulo: 'Teste com crianças em pilotos', status: STATUS.proximoStatus },
+  ],
+}

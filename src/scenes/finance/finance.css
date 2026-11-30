@@ -34,7 +34,7 @@
   white-space: nowrap;
 }
 .fx-flow-lbl b { display: block; font-size: 23px; color: #fff; }
-.fx-flow-lbl span { display: block; font-size: 21px; color: var(--fx-lav); }
+.fx-flow-lbl span { display: block; font-size: 22px; color: var(--fx-lav); }
 .fx-flow-lbl.ouro { border-color: rgba(255, 182, 44, .65); }
 .fx-flow-lbl.ouro span { color: var(--c-ouro-claro); }
 .fx-flow-lbl.proposta { border-style: dashed; }
@@ -78,7 +78,7 @@
 .fx-seg-lbls > div { flex-shrink: 0; padding-right: 28px; }
 .fx-seg-lbls b { display: block; font-size: 27px; color: #fff; }
 .fx-seg-lbls span { display: block; margin-top: 4px; font-size: 23px; color: var(--c-on-dark-soft); }
-.fx-sub { position: absolute; left: var(--safe-x); margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.fx-sub { position: absolute; left: var(--safe-x); margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
 .fx-vars { position: absolute; left: var(--safe-x); top: 634px; display: flex; gap: 130px; }
 .fx-vars b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 66px; line-height: 1.05; color: #fff; }
 .fx-vars span { display: block; margin-top: 4px; font-size: 25px; color: var(--c-on-dark); }
@@ -94,21 +94,21 @@
 /* ── 4. Caixa ───────────────────────────────────────────────────── */
 .fx-axis, .fx-bars, .fx-months, .fx-res { position: absolute; inset: 0; }
 .fx-grid { position: absolute; left: 262px; right: var(--safe-x); height: 0; border-top: 1px solid rgba(234, 220, 244, .14); }
-.fx-grid span { position: absolute; right: calc(100% + 18px); top: -14px; font-size: 21px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.fx-grid span { position: absolute; right: calc(100% + 18px); top: -14px; font-size: 22px; color: var(--c-on-dark-soft); white-space: nowrap; }
 .fx-grid.zero { border-top: 3px solid rgba(255, 255, 255, .8); }
 .fx-grid.zero span { top: -15px; color: #fff; font-weight: 700; }
 .fx-mbar { position: absolute; }
 .fx-mbar.pos { border-radius: 10px 10px 0 0; background: linear-gradient(180deg, var(--c-ouro-claro) 0%, var(--c-ouro) 100%); transform-origin: 50% 100%; }
 .fx-mbar.neg { border-radius: 0 0 10px 10px; background: var(--fx-neg); transform-origin: 50% 0; }
 .fx-months span { position: absolute; top: 778px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: var(--c-on-dark); }
-.fx-rowlbl { position: absolute; left: var(--safe-x); top: 826px; margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--c-on-dark-soft); }
+.fx-rowlbl { position: absolute; left: var(--safe-x); top: 826px; margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--c-on-dark-soft); }
 .fx-res span { position: absolute; top: 826px; transform: translateX(-50%); padding: 3px 12px; border: 2px solid transparent; border-radius: 999px; font-size: 24px; font-weight: 700; white-space: nowrap; }
 .fx-res .neg { color: var(--fx-neg); }
 .fx-res .pos { color: var(--fx-pos); }
 .fx-res .first { border-color: var(--c-ouro); color: #fff; }
 .fx-call { position: absolute; width: 330px; }
 .fx-call b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1.05; }
-.fx-call span { display: block; margin-top: 6px; font-size: 21px; line-height: 1.3; color: var(--c-on-dark); }
+.fx-call span { display: block; margin-top: 6px; font-size: 22px; line-height: 1.3; color: var(--c-on-dark); }
 .fx-call--neg b { color: var(--fx-neg); }
 .fx-call--pos { width: 380px; }
 .fx-call--pos b { color: var(--fx-pos); }
@@ -119,3 +119,42 @@
 .fx-lead--h { height: 0; border-left: 0; border-top: 2px dashed rgba(255, 210, 122, .7); }
 .fx-legend { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 918px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 23px; line-height: 1.3; color: var(--c-on-dark-soft); }
 .fx-legend b { color: #fff; }
+
+/* ── V2 · página 9 (cena finance.model) ─────────────────────────── */
+.fm { position: absolute; inset: 0; }
+.fm-h { position: absolute; left: var(--safe-x); margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); }
+.fm-barras { position: absolute; left: var(--safe-x); top: 214px; display: flex; flex-direction: column; gap: 26px; }
+.fm-row { display: flex; align-items: center; gap: 22px; }
+.fm-lbl { margin: 0 0 8px; font-size: 30px; color: var(--c-on-dark); }
+.fm-bar { height: 56px; border-radius: 0 14px 14px 0; transform-origin: 0 50%; }
+.fm-bar--lavanda { background: #c4a3dc; }
+.fm-bar--ouro { background: linear-gradient(90deg, var(--c-ouro) 0%, var(--c-ouro-claro) 100%); }
+.fm-val { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1; color: #fff; }
+.fm-concl { position: absolute; left: 1180px; top: 236px; width: 644px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 54px; line-height: 1.12; color: #fff; }
+.fm-concl em { font-style: normal; }
+.fm-concl .ouro { color: var(--c-ouro-claro); }
+.fm-concl .lav { color: #d9bdf0; }
+.fm-regua { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 506px; height: 2px; background: rgba(234, 220, 244, .14); transform-origin: 0 50%; }
+
+.fm-trilho { position: absolute; left: var(--safe-x); right: var(--safe-x); height: 136px; display: flex; align-items: stretch; gap: 22px; }
+.fm-t { flex: 0 0 300px; margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.fm-t b { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; }
+.fm-t span { font-size: 28px; color: var(--c-on-dark-soft); }
+.fm-trilho--ouro .fm-t b { color: var(--c-ouro-claro); }
+.fm-trilho--lavanda .fm-t b { color: #d9bdf0; }
+.fm-pag {
+  flex: 0 0 440px;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  padding: 0 28px;
+  border-left: 6px solid;
+  background: rgba(255, 255, 255, .05);
+  border-radius: 0 18px 18px 0;
+}
+.fm-trilho--ouro .fm-pag { border-color: var(--c-ouro); }
+.fm-trilho--lavanda .fm-pag { border-color: #c4a3dc; }
+.fm-pag b { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.05; color: #fff; }
+.fm-pag span { font-size: 30px; font-weight: 700; color: var(--c-ouro-claro); }
+.fm-trilho--lavanda .fm-pag span { color: #d9bdf0; }
+.fm-pag--futuro { background: transparent; border-left-style: dashed; }
+.fm-pag--futuro span { font-weight: 400; color: var(--c-on-dark-soft) !important; }
+.fm-fonte { position: absolute; left: var(--safe-x); top: 984px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .03em; color: var(--c-on-dark-soft); }
