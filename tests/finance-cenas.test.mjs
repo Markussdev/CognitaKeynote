@@ -6,10 +6,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MESES_A, CAIXA_FINAL_A, UNIVERSIDADES } from '../src/data/plano-a.js'
 import { RISCOS_POR_NIVEL, RESPOSTAS_V23, riscoPorId } from '../src/data/riscos.js'
-import { CUSTO_B, EQUILIBRIO_B } from '../src/data/plano-b.js'
+import { EQUILIBRIO_B, CENARIO_B } from '../src/data/plano-b.js'
 import { FASES, MESES_LINHA, ATAS, INSTRUMENTOS } from '../src/data/planejamento.js'
 import {
-  LINHA, faixaDoMes, xDoMarco, xDaData, COLUNAS, COLUNAS_INST, xDaColuna, MATRIZ_B, chaveDaMatriz, GRAF, alturaCaixa,
+  LINHA, faixaDoMes, xDoMarco, xDaData, COLUNAS, COLUNAS_INST, xDaColuna, PLANO_B_GEO, segmentosCenarioB, GRAF, alturaCaixa,
 } from '../src/scenes/finance/geometria.js'
 
 const fonteDe = (...arqs) => arqs.map((a) => readFileSync(new URL(`../src/scenes/finance/${a}`, import.meta.url), 'utf8')).join('\n')
@@ -37,16 +37,23 @@ test('página 9: marcos da linha do tempo nas faixas dos meses; atas na data, se
   }
 })
 
-test('página 12: 30 vagas em 3 fileiras; a chave abraça só as fileiras do equilíbrio', () => {
-  const ch = chaveDaMatriz(EQUILIBRIO_B.acompanhado.familias)
-  assert.equal(ch.fileiras, 2)
-  assert.equal(Math.ceil(CUSTO_B.capacidade / MATRIZ_B.colunas), 3)
-  const passo = MATRIZ_B.ponto + MATRIZ_B.gap
-  assert.equal(ch.y1, MATRIZ_B.y + 2 * passo - MATRIZ_B.gap)
-  assert.ok(ch.x > MATRIZ_B.x + MATRIZ_B.colunas * passo - MATRIZ_B.gap, 'chave à direita dos pontos')
-  // O número fica alinhado ao Caixa Cognita (DIAG.caixa.x = 820 em diagrama.js).
-  assert.match(fonteDe('diagrama.js'), /caixa: \{ x: 820,/)
-  assert.ok(ch.x + 14 < 820 - 20, 'chave termina antes do número')
+test('página 12: Plus → caixa → destinos sem sobreposição; caixa na posição do Plano A; barra proporcional', () => {
+  const { plus, caixa, dest, bolsas, pessoas, barra } = PLANO_B_GEO
+  // O caixa é a mesma peça do Plano A (DIAG.caixa em diagrama.js).
+  assert.match(fonteDe('diagrama.js'), /caixa: \{ x: 820, y: 290, w: 330, h: 376 \}/)
+  assert.deepEqual(caixa, { x: 820, y: 290, w: 330, h: 376 })
+  assert.ok(plus.x + plus.w < caixa.x - 60 && caixa.x + caixa.w < dest.x - 60, 'colunas com espaço para os fios')
+  assert.ok(dest.x + dest.w <= 1824 && bolsas.x + bolsas.w <= 1824, 'área segura')
+  assert.ok(bolsas.y + bolsas.h < dest.tops[0] && dest.tops[0] + dest.h < dest.tops[1], 'nota e destinos empilhados')
+  assert.ok(dest.tops[1] + dest.h <= caixa.y + caixa.h && plus.y + plus.h <= caixa.y + caixa.h, 'fluxo termina antes da faixa')
+  // Dez pessoas numa fileira que termina antes do cenário ilustrativo.
+  const fim = pessoas.x + EQUILIBRIO_B.familias * (pessoas.d + pessoas.gap) - pessoas.gap
+  assert.ok(fim < barra.x - 40, `fileira até ${fim}`)
+  // Barra do cenário: manutenção + excedente na mesma escala, ocupando a largura.
+  const [m, e] = segmentosCenarioB(CENARIO_B.manutencao, CENARIO_B.excedente)
+  assert.ok(Math.abs(m.w / m.valor - e.w / e.valor) < 1e-9, 'mesma escala')
+  assert.ok(Math.abs(e.x + e.w - (barra.x + barra.w)) < 1e-9)
+  assert.ok(m.w >= 200, 'cabe o rótulo R$ 385')
 })
 
 test('página 10: dez riscos ordenados; R01 e R08 em destaque, com as respostas da v2.3', () => {
@@ -87,9 +94,9 @@ test('textos do palco: ressalvas obrigatórias, sem Santander, sem lucro nem rec
     'avaliações preliminares da equipe, não probabilidades percentuais', 'riscos não eliminados',
     'Caixa Cognita', 'Reserva acumulada', 'sobra de cada mês', 'patrocínios não contratados', 'Reserva e expansão',
     'crianças por mês', 'em cotas no ano', 'ao mesmo tempo', 'AVISO_A',
-    'Diversificar a receita para garantir a continuidade', 'patrocínios seguem como estratégia prioritária de inclusão',
-    'Cotas remanescentes', 'seguem nas vagas patrocinadas', 'cobrem o custo operacional',
-    'cobrem apenas a manutenção da plataforma', 'custo modelado', 'AVISO_B',
+    'Única fonte de receita', 'por mês, por família', 'a família faz a mediação', 'Manutenção da plataforma',
+    'o excedente de cada mês', 'Ponto de equilíbrio da plataforma', 'famílias assinantes', 'cobrem a manutenção',
+    'Cenário ilustrativo', 'excedente → reserva e expansão', 'PREMISSA_BOLSAS', 'RESSALVA_B', 'AVISO_B',
   ]) assert.ok(f.includes(t), t)
   assert.ok(!/receita (realizada|alcançada|obtida)|lucro líquido|parceria (firmada|assinada)/i.test(f))
   // Páginas 9 e 12 sem nada do modelo v2.3 (bolsa de R$ 2.400, R$ 754,55 por
@@ -102,19 +109,20 @@ test('textos do palco: ressalvas obrigatórias, sem Santander, sem lucro nem rec
   assert.ok(f.includes('UNIVERSIDADES.status') && !/sem repasse/.test(f))
 })
 
-test('Plano A e Plano B usam o MESMO componente de diagrama; o B entra sobre o A', () => {
+test('Plano A e Plano B compartilham o Caixa Cognita; o B entra sobre o A e o caixa fica parado', () => {
   const a = fonteDe('plano-a.js')
   const b = fonteDe('plano-b.js')
-  for (const s of [a, b]) assert.ok(s.includes("from './diagrama.js'") && s.includes('criarDiagramaCaixa('))
-  assert.ok(b.includes("transicao: 'sobreposta'"))
-  // Os dois usam os MESMOS destinos (premissas do Plano A): ficam parados na troca.
-  assert.ok(a.includes('destinos: DESTINOS_A') && b.includes('destinos: DESTINOS_A'))
-  // No B, caixa e destinos não animam (ficam parados na troca de pagadores).
-  const animadosB = b.slice(b.indexOf('animados:'), b.indexOf('\n', b.indexOf('animados:')))
-  for (const ref of ['d.caixa', 'd.destinos', 'd.fluxosSaida', 'd.uni']) assert.ok(!animadosB.includes(ref), ref)
-  // Os destinos não carregam valores agregados do Plano A.
-  assert.ok(!fonteDe('diagrama.js').includes('export const DESTINOS'), 'sem destinos v2.3 no componente')
   const partes = fonteDe('partes.js')
+  assert.ok(a.includes('criarDiagramaCaixa(') && a.includes('destinos: DESTINOS_A'))
+  assert.ok(fonteDe('diagrama.js').includes('${caixaHTML()}'), 'o Plano A desenha o caixa pela peça compartilhada')
+  const planoB = partes.slice(partes.indexOf('export function criarPlanoB'), partes.indexOf('\n}\n', partes.indexOf('export function criarPlanoB')))
+  assert.ok(planoB.includes('${caixaHTML()}'), 'o Plano B usa a MESMA peça')
+  assert.ok(b.includes("transicao: 'sobreposta'"))
+  const animadosB = b.slice(b.indexOf('animados:'), b.indexOf('],', b.indexOf('animados:')))
+  assert.ok(!/caixa/.test(animadosB), 'o caixa não anima no B')
+  // Plano B: só o Plus como receita; sem universidades, sem bolsas como destino.
+  for (const fora of ['UNIVERSIDADES', 'DESTINOS_A', 'bolsaMensal', 'ACOMPANHADO', 'Cotas']) assert.ok(!planoB.includes(fora), fora)
+  assert.ok(!fonteDe('diagrama.js').includes('export const DESTINOS'), 'sem destinos v2.3 no componente')
   const destinosA = partes.slice(partes.indexOf('export const DESTINOS_A'), partes.indexOf(']', partes.indexOf('export const DESTINOS_A')))
   assert.ok(destinosA.length > 0 && !/TOTAIS_A|MESES_A|caixaFinal/.test(destinosA))
 })

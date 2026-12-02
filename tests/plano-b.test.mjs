@@ -3,56 +3,52 @@
 // equilíbrio com as mensalidades propostas). Geometria em finance-cenas.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { PB, ACOMPANHADO, PLUS, CUSTO_B, EQUILIBRIO_B, familiasPara, AVISO_B } from '../src/data/plano-b.js'
+import { PB, PLUS, MANUTENCAO_B, EQUILIBRIO_B, CENARIO_B, familiasPara, PREMISSA_BOLSAS, RESSALVA_B, AVISO_B } from '../src/data/plano-b.js'
 import { FASES, ATAS, INSTRUMENTOS } from '../src/data/planejamento.js'
-import { PREMISSAS_A, TOTAIS_A, HORAS_SEMANAIS_A } from '../src/data/plano-a.js'
+import { PREMISSAS_A, HORAS_SEMANAIS_A } from '../src/data/plano-a.js'
 import { preco } from '../src/data/finance.js'
 // partes.js importa assets.js (Vite): aqui se lê o código-fonte.
 import { readFileSync } from 'node:fs'
 const partes = readFileSync(new URL('../src/scenes/finance/partes.js', import.meta.url), 'utf8')
 const trecho = (ini) => partes.slice(partes.indexOf(ini), partes.indexOf(']', partes.indexOf(ini)))
 
-test('Plano B: preços propostos (não validados), coexistindo com o Plano A', () => {
-  assert.equal(PB.status, 'proposta_nao_validada_comercialmente')
-  assert.equal(PB.semImpostosEncargosNemTaxas, true)
-  assert.equal(PB.podeCoexistirComPlanoA, true)
-  assert.deepEqual([ACOMPANHADO.plano, preco(ACOMPANHADO.precoMes)], ['Cognita Acompanhado', 'R$ 120'])
+test('Plano B: só a assinatura Cognita Plus (R$ 39,90), bolsas financiadas à parte, projeção condicional', () => {
+  assert.equal(PB.status, 'projecao_condicional_preco_nao_validado')
+  assert.equal(PB.semImpostosNemTaxas, true)
+  assert.equal(PB.bolsasFinanciadasAParte, true)
+  assert.ok(!('precos' in PB), 'uma única fonte de receita')
   assert.deepEqual([PLUS.plano, preco(PLUS.precoMes)], ['Cognita Plus', 'R$ 39,90'])
+  assert.deepEqual(PB.destinos, ['manutenção da plataforma', 'reserva e expansão'])
+  assert.match(AVISO_B, /Projeções condicionais/)
   assert.match(AVISO_B, /não validados comercialmente/)
-  assert.match(AVISO_B, /impostos, encargos nem taxas/)
+  assert.match(AVISO_B, /sem impostos nem taxas/)
+  assert.match(RESSALVA_B, /manutenção da plataforma, não a operação inteira/)
+  assert.match(PREMISSA_BOLSAS.linhas.join(' '), /financiadas à parte/)
 })
 
-test('custo operacional modelado = 5 tutores × R$ 400 + R$ 385 = R$ 2.385; capacidade 30', () => {
-  assert.equal(CUSTO_B.tutores, TOTAIS_A.tutoresMax)
-  assert.equal(CUSTO_B.tutores, 5)
-  assert.equal(CUSTO_B.bolsa, PREMISSAS_A.bolsaMensal)
-  assert.equal(CUSTO_B.folha, 2000)
-  assert.equal(CUSTO_B.plataforma, PREMISSAS_A.siteMensal)
-  assert.equal(CUSTO_B.operacional, 2385)
-  assert.equal(CUSTO_B.capacidade, TOTAIS_A.criancasAtivasMax)
-  assert.equal(CUSTO_B.capacidade, CUSTO_B.tutores * PREMISSAS_A.criancasPorTutor)
-})
-
-test('equilíbrio: 20 famílias com acompanhamento cobrem o custo; 10 Plus cobrem só a plataforma', () => {
-  const a = EQUILIBRIO_B.acompanhado
-  assert.equal(a.familias, 20)
-  assert.equal(a.receita, 2400)
-  assert.ok(a.receita >= CUSTO_B.operacional && (a.familias - 1) * ACOMPANHADO.precoMes < CUSTO_B.operacional, 'menor número que cobre')
-  assert.ok(a.familias <= CUSTO_B.capacidade)
-  const p = EQUILIBRIO_B.plus
-  assert.equal(p.familias, 10)
-  assert.equal(preco(p.receita), 'R$ 399')
-  assert.ok(p.receita >= CUSTO_B.plataforma && (p.familias - 1) * PLUS.precoMes < CUSTO_B.plataforma)
+test('equilíbrio da manutenção: R$ 385 ÷ R$ 39,90 → 10 famílias = R$ 399/mês', () => {
+  assert.equal(MANUTENCAO_B, PREMISSAS_A.siteMensal)
+  assert.equal(MANUTENCAO_B, 385)
+  assert.equal(EQUILIBRIO_B.familias, 10)
+  assert.equal(EQUILIBRIO_B.receita, 399)
+  assert.equal(preco(EQUILIBRIO_B.receita), 'R$ 399')
+  assert.ok((EQUILIBRIO_B.familias - 1) * PLUS.precoMes < MANUTENCAO_B, 'menor número que cobre')
   assert.equal(familiasPara(100, 50), 2)
 })
 
-test('palco do Plano B: fontes novas + cotas remanescentes; nada da v2.3', () => {
-  const ent = trecho('export const ENTRADAS_B')
-  assert.deepEqual([...ent.matchAll(/id: '(\w+)'/g)].map((m) => m[1]), ['acompanhado', 'plus', 'cotas'])
-  assert.ok(ent.includes('ACOMPANHADO.precoMes') && ent.includes('PLUS.precoMes') && ent.includes('fantasma: true'))
-  const des = trecho('export const DESTINOS_A')
-  assert.ok(des.includes('PREMISSAS_A.bolsaMensal') && des.includes('PREMISSAS_A.siteMensal'))
-  for (const velho of ['754', '2.400', '452', 'Família com tutor', 'taxa Cognita', 'meia bolsa']) assert.ok(!partes.includes(velho), velho)
+test('cenário ilustrativo: 30 famílias = R$ 1.197; R$ 385 de manutenção e R$ 812 para reserva e expansão', () => {
+  assert.equal(CENARIO_B.familias, 30)
+  assert.equal(preco(CENARIO_B.receita), 'R$ 1.197')
+  assert.equal(CENARIO_B.manutencao, 385)
+  assert.equal(CENARIO_B.excedente, 812)
+  assert.equal(CENARIO_B.manutencao + CENARIO_B.excedente, CENARIO_B.receita)
+})
+
+test('palco do Plano B: nada do modelo anterior (Acompanhado, cotas, bolsas como despesa)', () => {
+  const b = partes.slice(partes.indexOf('export function criarPlanoB'), partes.indexOf('\n}\n', partes.indexOf('export function criarPlanoB')))
+  for (const velho of ['120', '754', '2.385', 'Acompanhado', 'Cotas remanescentes', 'custo operacional', 'bolsaMensal']) assert.ok(!b.includes(velho), velho)
+  assert.ok(!partes.includes('ENTRADAS_B'))
+  assert.deepEqual([...trecho('export const DESTINOS_B').matchAll(/id: '(\w+)'/g)].map((m) => m[1]), ['manutencao', 'reserva'])
 })
 
 test('planejamento: fases de junho a novembro sustentadas pelo cronograma; dezembro = Plano A', () => {
