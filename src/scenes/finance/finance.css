@@ -124,30 +124,54 @@
 .pf-gv { position: absolute; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.3; color: var(--pf-res); white-space: nowrap; }
 .pf-gv--fim { font-size: 40px; }
 
-/* Página 12 · mensagem, vagas e ponto de equilíbrio */
-.pf-msg { position: absolute; padding-left: 28px; border-left: 6px solid var(--c-ouro); }
-.pf-msg b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 1.1; color: #fff; white-space: nowrap; }
-.pf-msg span { display: block; margin-top: 6px; font-size: 27px; color: var(--c-ouro-claro); white-space: nowrap; }
-.pf-vagas { position: absolute; inset: 0; }
-.pf-vagas span { position: absolute; display: grid; place-items: center; border-radius: 50%; background: rgba(217, 195, 234, .16); color: rgba(217, 195, 234, .55); box-shadow: inset 0 0 0 2px rgba(217, 195, 234, .3); }
-.pf-vagas span.on { background: var(--c-ouro); color: var(--c-ameixa); box-shadow: none; }
-.pf-vagas svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.pf-chave { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-.pf-chave path { fill: none; stroke: var(--c-ouro); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pf-custo { position: absolute; margin: 0; font-size: 24px; color: var(--c-on-dark-soft); white-space: nowrap; }
-.pf-custo b { color: #fff; }
-.pf-eqb { position: absolute; display: flex; align-items: center; gap: 26px; white-space: nowrap; }
-.pf-eqb .n { flex-shrink: 0; font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 1; color: var(--c-ouro); }
-.pf-eqb p { margin: 0; font-size: 30px; line-height: 1.2; color: var(--c-on-dark); }
-.pf-eqb p b { color: #fff; }
-.pf-eqb > div > span { display: block; margin-top: 6px; font-size: 24px; color: var(--c-on-dark-soft); }
-.pf-eqb span em { font-style: normal; font-weight: 700; color: var(--c-ouro-claro); }
-/* Cenário Plus: secundário, separado por um fio e sem número gigante. */
-.pf-eqb--plus { gap: 20px; padding-top: 18px; border-top: 1px solid rgba(234, 220, 244, .22); width: 1004px; }
-.pf-eqb--plus .pf-ico { background: rgba(196, 163, 220, .22); color: var(--pf-lav-txt); }
-.pf-eqb--plus p { font-size: 28px; }
-.pf-eqb--plus p b { color: var(--pf-lav-txt); }
-.pf-eqb--plus span em { color: var(--pf-lav-txt); }
+/* ── Página 12 · Plano B: Cognita Plus → caixa → manutenção + reserva ── */
+.pf-planob { position: absolute; inset: 0; }
+.pf-plus {
+  position: absolute; display: flex; flex-direction: column;
+  padding: 34px 40px 30px;
+  border-radius: 32px;
+  border: 3px solid var(--c-ouro);
+  background: linear-gradient(160deg, rgba(255, 182, 44, .2) 0%, rgba(255, 182, 44, .05) 75%);
+  box-shadow: 0 0 0 10px rgba(255, 182, 44, .06);
+}
+.pf-plus-cab { display: flex; align-items: center; gap: 18px; }
+.pf-plus-cab .pf-ico { width: 64px; height: 64px; background: rgba(255, 182, 44, .2); color: var(--c-ouro-claro); }
+.pf-plus-cab .pf-ico svg { width: 36px; height: 36px; }
+.pf-plus-cab b { font-family: var(--font-display); font-weight: 700; font-size: 50px; line-height: 1; color: #fff; white-space: nowrap; }
+.pf-plus-preco { margin: 34px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 136px; line-height: 1; letter-spacing: -.015em; color: var(--c-ouro); white-space: nowrap; }
+.pf-plus-por { margin: 12px 0 0; font-size: 36px; color: #fff; white-space: nowrap; }
+.pf-plus-inclui { margin: auto 0 0; padding-top: 20px; border-top: 2px solid rgba(234, 220, 244, .16); font-size: 26px; color: var(--c-on-dark-soft); white-space: nowrap; }
+
+.pf-no--b > div > b { font-size: 36px; }
+.pf-no--b > div > span { margin-top: 6px; font-size: 27px; }
+.pf-no--b > div > span em { font-size: 28px; }
+/* Bolsas fora da simulação: discreto, tracejado (onde o Plano A tem UFPA/UEPA). */
+.pf-no--bolsas { border-style: dashed; border-color: rgba(196, 163, 220, .45); background: transparent; }
+.pf-no--bolsas .pf-ico { background: rgba(196, 163, 220, .14); color: var(--pf-lav-txt); }
+.pf-no--bolsas > div > b { font-size: 28px; color: var(--pf-lav-txt); }
+.pf-no--bolsas > div > span { margin-top: 0; font-size: 23px; }
+
+.pf-eq-n { position: absolute; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 156px; line-height: 1; color: var(--c-ouro); }
+.pf-pessoas { position: absolute; inset: 0; }
+.pf-pessoas span { position: absolute; display: grid; place-items: center; border-radius: 50%; background: var(--c-ouro); color: var(--c-ameixa); }
+.pf-pessoas svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.pf-eq-t { position: absolute; white-space: nowrap; }
+.pf-eq-t p { margin: 0; font-size: 31px; color: var(--c-on-dark); }
+.pf-eq-t p b { color: #fff; }
+.pf-eq-t span { display: block; margin-top: 6px; font-size: 25px; color: var(--c-on-dark-soft); }
+.pf-eq-t span em { font-style: normal; font-weight: 700; color: var(--c-ouro-claro); }
+
+.pf-cen-f { position: absolute; margin: 0; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
+.pf-cen-f b { font-family: var(--font-display); font-weight: 700; font-size: 46px; color: #fff; }
+.pf-cen-barra, .pf-cen-leg { position: absolute; inset: 0; }
+.pf-cen-seg { position: absolute; display: grid; place-items: center; transform-origin: 0 50%; }
+.pf-cen-seg b { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--c-ameixa); }
+.pf-cen-seg--manutencao { border-radius: 14px 0 0 14px; background: var(--c-ouro); }
+.pf-cen-seg--excedente { border-radius: 0 14px 14px 0; background: var(--pf-res); }
+.pf-cen-leg span { position: absolute; font-size: 24px; line-height: 30px; font-weight: 700; white-space: nowrap; }
+.pf-cen-leg .ouro { color: var(--c-ouro-claro); }
+.pf-cen-leg .res { color: var(--pf-res); }
+.pf-ressalva-b { position: absolute; margin: 0; font-size: 24px; color: var(--pf-lav-txt); white-space: nowrap; }
 
 /* ── Histórico v2.2 (só modo defesa): saldo acumulado B2B/B2C ──── */
 .fx { position: absolute; inset: 0; --fx-lav: #d9c3ea; --fx-neg: #f19ab2; --fx-pos: #9fe0bf; }

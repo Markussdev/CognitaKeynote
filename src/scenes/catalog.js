@@ -35,18 +35,18 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'validation', pagina: 3, titulo: 'Pesquisa com o público', seg: 25, rubrica: ['E1', 'E2', 'E4', 'P2', 'C2'], status: 'pronta', v2: true,
-    beats: [
-      { id: 'validation.listen', rotulo: 'Quem ouvimos', seg: 25,
-        fala: 'Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos.' },
-    ],
-  },
-  {
     // Página 4: três indicadores + identidade amazônica.
-    id: 'audience', pagina: 4, titulo: 'Dados e identidade', seg: 20, rubrica: ['E3', 'I1', 'I2', 'I4'], status: 'pronta', v2: true,
+    id: 'audience', pagina: 3, titulo: 'Dados e identidade', seg: 20, rubrica: ['E3', 'I1', 'I2', 'I4'], status: 'pronta', v2: true,
     beats: [
       { id: 'audience.data', rotulo: 'Dados e identidade', seg: 20,
         fala: 'No Brasil, 2,6% das crianças de cinco a nove anos têm diagnóstico de TEA. No Pará são 91 mil pessoas com diagnóstico, e as matrículas na rede estadual cresceram 231% de 2020 a 2025. Por isso o Cognita nasce com identidade amazônica e foco na escola pública.' },
+    ],
+  },
+  {
+    id: 'validation', pagina: 4, titulo: 'Pesquisa com o público', seg: 25, rubrica: ['E1', 'E2', 'E4', 'P2', 'C2'], status: 'pronta', v2: true,
+    beats: [
+      { id: 'validation.listen', rotulo: 'Quem ouvimos', seg: 25,
+        fala: 'Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos.' },
     ],
   },
   {
@@ -111,7 +111,7 @@ export const CATALOG = [
     id: 'plan-b', pagina: 12, titulo: 'Plano B · famílias', seg: 17, rubrica: ['F3', 'F4'], status: 'pronta', v2: true,
     beats: [
       { id: 'plan-b.contingency', rotulo: 'Contingência', seg: 17,
-        fala: 'Se os patrocínios não forem suficientes, diversificamos as fontes: o Cognita Acompanhado, por cento e vinte reais por mês, e o Cognita Plus, só a plataforma. Vinte famílias com acompanhamento cobrem o custo operacional modelado. Os patrocínios continuam sendo nossa prioridade de inclusão.' },
+        fala: 'Se os patrocínios não forem suficientes, o Cognita Plus entra como fonte de receita: uma assinatura de trinta e nove e noventa por mês. Com as bolsas já financiadas, dez famílias cobrem a manutenção da plataforma, e o excedente vai para a reserva e a expansão.' },
     ],
   },
   {

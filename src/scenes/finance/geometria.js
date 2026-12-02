@@ -33,14 +33,23 @@ export const GRAF = { x: 1080, w: 744, base: 920, alt: 150, barra: 40, piso: 4 }
 export function alturaCaixa(v, max = CAIXA_FINAL_A) { return Math.max(GRAF.piso, (v / max) * GRAF.alt) }
 
 // ── Página 12 ──────────────────────────────────────────────────────────
-// Capacidade simultânea em 3 fileiras de 10: o equilíbrio (20) ocupa as
-// duas primeiras inteiras, e a chave liga essas fileiras ao número.
-export const MATRIZ_B = { x: SX, y: 764, colunas: 10, ponto: 46, gap: 14 }
-export function chaveDaMatriz(destacados, m = MATRIZ_B) {
-  const fileiras = Math.ceil(destacados / m.colunas)
-  const passo = m.ponto + m.gap
-  const x = m.x + m.colunas * passo - m.gap + 18
-  const y0 = m.y
-  const y1 = m.y + fileiras * passo - m.gap
-  return { x, y0, y1, meio: (y0 + y1) / 2, fileiras }
+// Fluxo simplificado: Cognita Plus → Caixa Cognita (mesma posição do Plano
+// A: x 820, y 290, 330×376, meio em 478) → manutenção + reserva. A nota das
+// bolsas ocupa o lugar do bloco UFPA/UEPA do Plano A.
+export const PLANO_B_GEO = {
+  plus: { x: SX, y: 196, w: 570, h: 470 },
+  caixa: { x: 820, y: 290, w: 330, h: 376 },
+  dest: { x: 1250, w: 574, h: 150, tops: [312, 494] },
+  bolsas: { x: 1250, y: 134, w: 574, h: 118 },
+  pessoas: { x: 290, y: 764, d: 52, gap: 10 },
+  barra: { x: 1010, y: 822, w: 814, h: 56, gap: 6 },
+}
+// Cenário ilustrativo: receita = manutenção + excedente, na mesma escala.
+export function segmentosCenarioB(manutencao, excedente, b = PLANO_B_GEO.barra) {
+  const util = b.w - b.gap
+  const w1 = (util * manutencao) / (manutencao + excedente)
+  return [
+    { id: 'manutencao', x: b.x, w: w1, valor: manutencao },
+    { id: 'excedente', x: b.x + w1 + b.gap, w: util - w1, valor: excedente },
+  ]
 }

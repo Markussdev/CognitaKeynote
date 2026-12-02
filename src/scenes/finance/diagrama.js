@@ -1,14 +1,12 @@
-// Diagrama do caixa — componente COMPARTILHADO pelos Planos A e B (páginas
-// 11 e 12). Três colunas: quem paga (esquerda) → Caixa Cognita (centro,
-// protagonista dourado) → destinos (direita), mais a parceria universitária
-// (tracejada: proposta de estágio remunerado com repasse, não formalizada).
+// Diagrama do caixa do Plano A (página 11). Três colunas: quem paga
+// (esquerda) → Caixa Cognita (centro, protagonista dourado) → destinos
+// (direita), mais a parceria universitária (tracejada: proposta de estágio
+// remunerado com repasse, não formalizada). Nenhum valor agregado aparece
+// nos destinos, só valores unitários.
 //
-// Contrato visual: a geometria do caixa, dos destinos e da universidade é
-// FIXA nos dois planos — na passagem A → B trocam os pagadores (coluna da
-// esquerda) e a faixa inferior. Os dois planos passam os MESMOS destinos
-// (DESTINOS_A, premissas do Plano A, em partes.js), então caixa e destinos
-// ficam idênticos e parados na troca. Nenhum valor agregado aparece nos
-// destinos, só valores unitários.
+// O Caixa Cognita (caixaHTML) é COMPARTILHADO com o Plano B (página 12), que
+// monta o próprio fluxo simplificado: na passagem A → B (transição
+// sobreposta) o caixa é a peça que fica parada.
 import { asset } from '../../assets.js'
 import { UNIVERSIDADES } from '../../data/plano-a.js'
 
@@ -32,6 +30,7 @@ export const ICON = {
   ata: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
   fluxo: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
   relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pessoa: '<circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
   risco: '<path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5v.01"/>',
 }
 export const ico = (k) => `<span class="pf-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></span>`
@@ -49,11 +48,22 @@ const meioY = (top) => top + DIAG.esq.h / 2
 const caixaMeio = DIAG.caixa.y + DIAG.caixa.h / 2
 const portas = [-84, 0, 84].map((d) => caixaMeio + d) // entradas/saídas no caixa
 const portasDupla = [-50, 50].map((d) => caixaMeio + d)
-const curva = (a, b) => { const mx = (a.x + b.x) / 2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}` }
+export const curva = (a, b) => { const mx = (a.x + b.x) / 2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}` }
 
 function no({ ref, x, y, w, h, cls = '', icone, titulo, valor = '', detalhe = '' }) {
   const linha2 = [valor && `<em>${esc(valor)}</em>`, detalhe && esc(detalhe)].filter(Boolean).join(' · ')
   return `<div class="pf-no ${cls}" data-ref="${ref}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${ico(icone)}<div><b>${esc(titulo)}</b>${linha2 ? `<span>${linha2}</span>` : ''}</div></div>`
+}
+
+// Caixa Cognita: MESMA marcação e posição nos dois planos — na passagem
+// A → B (transição sobreposta) é a peça que fica parada.
+export function caixaHTML() {
+  const { caixa } = DIAG
+  return `<div class="pf-caixa" data-ref="caixa" style="left:${caixa.x}px;top:${caixa.y}px;width:${caixa.w}px;height:${caixa.h}px">
+      <img src="${asset('cognita-icone.webp')}" alt="">
+      <b>Caixa Cognita</b>
+      <span>todo recurso passa pelo Cognita</span>
+    </div>`
 }
 
 /**
@@ -89,11 +99,7 @@ export function criarDiagramaCaixa({ entradas, cabecalho, destinos }) {
       ref: `en_${e.id}`, x: esq.x, y: topsEsq[i], w: esq.w, h: esq.h, cls: e.fantasma ? 'pf-no--fantasma' : 'pf-no--entrada',
       icone: e.icone, titulo: e.titulo, valor: e.valor, detalhe: e.detalhe,
     })).join('')}
-    <div class="pf-caixa" data-ref="caixa" style="left:${caixa.x}px;top:${caixa.y}px;width:${caixa.w}px;height:${caixa.h}px">
-      <img src="${asset('cognita-icone.webp')}" alt="">
-      <b>Caixa Cognita</b>
-      <span>todo recurso passa pelo Cognita</span>
-    </div>
+    ${caixaHTML()}
     ${destinos.map((d, i) => no({
       ref: `de_${d.id}`, x: dir.x, y: dir.tops[i], w: dir.w, h: dir.h, cls: `pf-no--destino pf-no--${d.cor}`,
       icone: d.icone, titulo: d.titulo, detalhe: d.linha,

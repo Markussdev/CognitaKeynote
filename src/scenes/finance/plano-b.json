@@ -1,26 +1,19 @@
 {
-  "modelo": "Plano B · contingência sobre as premissas do Plano A",
-  "status": "proposta_nao_validada_comercialmente",
+  "modelo": "Plano B · assinatura Cognita Plus (contingência)",
+  "status": "projecao_condicional_preco_nao_validado",
   "fonte": {
     "definicao": "equipe C-FORCE, 02/12/2026",
-    "custos": "src/scenes/finance/fluxo-plano-a.json (bolsa, plataforma e capacidade máxima do Plano A)"
+    "custos": "src/scenes/finance/fluxo-plano-a.json (manutenção mensal da plataforma)"
   },
-  "semImpostosEncargosNemTaxas": true,
-  "podeCoexistirComPlanoA": true,
-  "precos": [
-    {
-      "id": "acompanhado",
-      "plano": "Cognita Acompanhado",
-      "precoMes": 120,
-      "por": "criança",
-      "inclui": "plataforma + acompanhamento semanal de um tutor"
-    },
-    {
-      "id": "plus",
-      "plano": "Cognita Plus",
-      "precoMes": 39.9,
-      "por": "família",
-      "inclui": "somente a plataforma; a própria família faz a mediação"
-    }
-  ]
+  "semImpostosNemTaxas": true,
+  "bolsasFinanciadasAParte": true,
+  "assinatura": {
+    "id": "plus",
+    "plano": "Cognita Plus",
+    "precoMes": 39.9,
+    "por": "família",
+    "inclui": "somente a plataforma; a própria família faz a mediação"
+  },
+  "destinos": ["manutenção da plataforma", "reserva e expansão"],
+  "cenarioIlustrativo": { "familias": 30 }
 }

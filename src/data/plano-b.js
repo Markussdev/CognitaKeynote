@@ -1,38 +1,33 @@
-// Plano B no palco (página 12): contingência para quando os patrocínios não
-// bastam; pode coexistir com o Plano A. Preços: src/scenes/finance/plano-b.json
-// (propostas da equipe, não validadas comercialmente). Custos: premissas do
-// Plano A (src/data/plano-a.js). Nada é digitado aqui. Puro (sem DOM).
+// Plano B no palco (página 12): contingência com UMA fonte de receita, a
+// assinatura Cognita Plus. Preço: src/scenes/finance/plano-b.json (proposta
+// da equipe, não validada comercialmente). Custo: manutenção mensal da
+// plataforma do Plano A (src/data/plano-a.js). Nada é digitado aqui.
+// Puro (sem DOM).
 //
-// Custo operacional modelado = capacidade máxima do Plano A (5 tutores com
-// bolsa + manutenção da plataforma), sem impostos, encargos nem taxas.
+// Premissa da simulação: as bolsas dos tutores já têm cobertura separada
+// (Plano A) e NÃO entram como despesa das assinaturas. A receita vai para a
+// manutenção da plataforma e o excedente para a reserva e expansão.
 import PB from '../scenes/finance/plano-b.json' with { type: 'json' }
-import { PREMISSAS_A, TOTAIS_A } from './plano-a.js'
+import { PREMISSAS_A } from './plano-a.js'
 
 export { PB }
 
-const precoDe = (id) => PB.precos.find((p) => p.id === id)
-export const ACOMPANHADO = precoDe('acompanhado')
-export const PLUS = precoDe('plus')
+export const PLUS = PB.assinatura
+export const MANUTENCAO_B = PREMISSAS_A.siteMensal
 
-export const CUSTO_B = {
-  tutores: TOTAIS_A.tutoresMax,
-  bolsa: PREMISSAS_A.bolsaMensal,
-  folha: TOTAIS_A.tutoresMax * PREMISSAS_A.bolsaMensal,
-  plataforma: PREMISSAS_A.siteMensal,
-  operacional: TOTAIS_A.tutoresMax * PREMISSAS_A.bolsaMensal + PREMISSAS_A.siteMensal,
-  capacidade: TOTAIS_A.criancasAtivasMax,
-}
-
+const centavos = (v) => Math.round(v * 100) / 100
 // Menor número de famílias cuja mensalidade cobre o custo.
 export const familiasPara = (custo, precoMes) => Math.ceil(custo / precoMes)
 
-const n1 = familiasPara(CUSTO_B.operacional, ACOMPANHADO.precoMes)
-const n2 = familiasPara(CUSTO_B.plataforma, PLUS.precoMes)
-export const EQUILIBRIO_B = {
-  // Só famílias com acompanhamento: cobrem o custo operacional modelado.
-  acompanhado: { familias: n1, receita: n1 * ACOMPANHADO.precoMes, cobre: CUSTO_B.operacional },
-  // Só famílias Plus: cobrem exclusivamente a manutenção da plataforma.
-  plus: { familias: n2, receita: Math.round(n2 * PLUS.precoMes * 100) / 100, cobre: CUSTO_B.plataforma },
-}
+// Ponto de equilíbrio da manutenção da plataforma.
+const n = familiasPara(MANUTENCAO_B, PLUS.precoMes)
+export const EQUILIBRIO_B = { familias: n, receita: centavos(n * PLUS.precoMes), cobre: MANUTENCAO_B }
 
-export const AVISO_B = 'Preços propostos, ainda não validados comercialmente · simulação sem impostos, encargos nem taxas'
+// Cenário ilustrativo de crescimento: o excedente vai para reserva e expansão.
+const f = PB.cenarioIlustrativo.familias
+const receita = centavos(f * PLUS.precoMes)
+export const CENARIO_B = { familias: f, receita, manutencao: MANUTENCAO_B, excedente: centavos(receita - MANUTENCAO_B) }
+
+export const PREMISSA_BOLSAS = { titulo: 'Bolsas dos tutores', linhas: ['financiadas à parte, no Plano A', 'fora desta simulação'] }
+export const RESSALVA_B = 'O equilíbrio cobre a manutenção da plataforma, não a operação inteira se as bolsas deixarem de ser financiadas'
+export const AVISO_B = 'Projeções condicionais · preços ainda não validados comercialmente · sem impostos nem taxas'

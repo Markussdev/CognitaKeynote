@@ -17,8 +17,8 @@ As falas são **rascunho** para a equipe adaptar; não há divisão nominal conf
 |---|---:|---|---:|---|---:|
 | intro | 1 | 00:00–00:15 | 15s | I2 | 1 (tela de espera) |
 | problem | 2 | 00:15–00:35 | 20s | E3, I1 | 1 |
-| validation | 3 | 00:35–01:00 | 25s | E1, E2, E4, P2, C2 | 1 |
-| audience | 4 | 01:00–01:20 | 20s | E3, I1, I2, I4 | 1 |
+| audience | 3 | 00:35–00:55 | 20s | E3, I1, I2, I4 | 1 |
+| validation | 4 | 00:55–01:20 | 25s | E1, E2, E4, P2, C2 | 1 |
 | solution | 5 | 01:20–01:35 | 15s | C1, I3 | 1 |
 | innovation | 6 | 01:35–01:55 | 20s | C1–C3 | 1 |
 | product | 7 | 01:55–02:10 | 15s | P1, I3 | 1 |
@@ -44,17 +44,17 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 |---|---|---|
 | problem.context / 0–20s | Aprender matemática já é um desafio no Brasil: no PISA 2022, 73% dos estudantes de 15 anos ficaram abaixo do nível básico. Para crianças autistas, outras barreiras podem surgir quando o ensino não as considera. Por isso, o ensino precisa partir de cada criança. | 73% + barra de 100 (PISA 2022, 15 anos, nível básico = nível 2, Inep/OCDE); cinco barreiras em ícone + palavra; "Variam de criança para criança"; "O ensino precisa partir de cada criança." **Se perguntarem:** TEA e discalculia são condições distintas; uma não implica a outra (FONTES.md §7). |
 
-## 03 — validation (25s) · página 3
-
-| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
-|---|---|---|
-| validation.listen / 0–25s | Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos. | Quem ouvimos (Ruaké · UFPA, 3h20 de conversa; Espaço Natividade, psicopedagoga) → o que aprendemos → o que mudou no Cognita; régua: orientação de especialistas e demonstração pública feitas, teste com crianças como próximo passo. Fotos só com autorização. |
-
-## 04 — audience (20s) · página 4
+## 03 — audience (20s) · página 3
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
 | audience.data / 0–20s | No Brasil, 2,6% das crianças de cinco a nove anos têm diagnóstico de TEA. No Pará são 91 mil pessoas com diagnóstico, e as matrículas na rede estadual cresceram 231% de 2020 a 2025. Por isso o Cognita nasce com identidade amazônica e foco na escola pública. | 2,6% + matriz (26 de 1.000); 91 mil + contorno do Pará (IBGE) com Belém; +231% + colunas 1.611 → 5.345; faixa com o mascote gato-maracajá, letras inspiradas nos rios e "Foco na escola pública". Fontes sob cada número. |
+
+## 04 — validation (25s) · página 4
+
+| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
+|---|---|---|
+| validation.listen / 0–25s | Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos. | Quem ouvimos (Ruaké · UFPA, 3h20 de conversa; Espaço Natividade, psicopedagoga) → o que aprendemos → o que mudou no Cognita; régua: orientação de especialistas e demonstração pública feitas, teste com crianças como próximo passo. Fotos só com autorização. |
 
 ## 05 — solution (15s) · página 5
 
@@ -105,7 +105,7 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| plan-b.contingency / 0–17s | Se uma vaga não receber patrocínio, a família poderá contratar o acompanhamento ou utilizar somente a plataforma. Dez famílias com tutor já cobrem a estrutura no modelo projetado. Mas, pelo preço da tutoria, essa é uma contingência, não nossa principal estratégia de inclusão. | O mesmo diagrama do Plano A; só os pagadores mudam: Família com tutor R$ 754,55/mês, Família Plus · sem tutor R$ 39,90/mês (a família media), Cotas do Plano A tracejadas (o B pode ser parcial). 50 pontos, 10 em destaque: "10 famílias com tutor ou 37 famílias Plus cobrem a estrutura mensal" (antes de impostos e taxas; não é a operação inteira). Em rosa: "Preço de tutoria elevado · modelo de contingência". |
+| plan-b.contingency / 0–17s | Se os patrocínios não forem suficientes, o Cognita Plus entra como fonte de receita: uma assinatura de trinta e nove e noventa por mês. Com as bolsas já financiadas, dez famílias cobrem a manutenção da plataforma, e o excedente vai para a reserva e a expansão. | Cognita Plus como única fonte de receita, preço R$ 39,90/mês em destaque → Caixa Cognita (mesma posição do Plano A, parado na transição) → manutenção da plataforma (R$ 385/mês) + reserva e expansão. Nota tracejada: bolsas dos tutores financiadas à parte, fora da simulação. Embaixo: 10 famílias (10 ícones) = R$ 399/mês cobrem a manutenção; cenário ilustrativo de 30 famílias = R$ 1.197/mês (R$ 385 manutenção + R$ 812 de excedente para reserva e expansão). Ressalva: cobre a plataforma, não a operação inteira se as bolsas deixarem de ser financiadas. Projeções condicionais, preços não validados, sem impostos nem taxas. |
 
 ## 13 — closing (10s) · página 13
 
