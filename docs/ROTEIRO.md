@@ -17,8 +17,8 @@ As falas são **rascunho** para a equipe adaptar; não há divisão nominal conf
 |---|---:|---|---:|---|---:|
 | intro | 1 | 00:00–00:15 | 15s | I2 | 1 (tela de espera) |
 | problem | 2 | 00:15–00:35 | 20s | E3, I1 | 1 |
-| validation | 3 | 00:35–01:00 | 25s | E1, E2, E4, P2, C2 | 1 |
-| audience | 4 | 01:00–01:20 | 20s | E3, I1, I2, I4 | 1 |
+| audience | 3 | 00:35–00:55 | 20s | E3, I1, I2, I4 | 1 |
+| validation | 4 | 00:55–01:20 | 25s | E1, E2, E4, P2, C2 | 1 |
 | solution | 5 | 01:20–01:35 | 15s | C1, I3 | 1 |
 | innovation | 6 | 01:35–01:55 | 20s | C1–C3 | 1 |
 | product | 7 | 01:55–02:10 | 15s | P1, I3 | 1 |
@@ -44,17 +44,17 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 |---|---|---|
 | problem.context / 0–20s | Aprender matemática já é um desafio no Brasil: no PISA 2022, 73% dos estudantes de 15 anos ficaram abaixo do nível básico. Para crianças autistas, outras barreiras podem surgir quando o ensino não as considera. Por isso, o ensino precisa partir de cada criança. | 73% + barra de 100 (PISA 2022, 15 anos, nível básico = nível 2, Inep/OCDE); cinco barreiras em ícone + palavra; "Variam de criança para criança"; "O ensino precisa partir de cada criança." **Se perguntarem:** TEA e discalculia são condições distintas; uma não implica a outra (FONTES.md §7). |
 
-## 03 — validation (25s) · página 3
-
-| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
-|---|---|---|
-| validation.listen / 0–25s | Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos. | Quem ouvimos (Ruaké · UFPA, 3h20 de conversa; Espaço Natividade, psicopedagoga) → o que aprendemos → o que mudou no Cognita; régua: orientação de especialistas e demonstração pública feitas, teste com crianças como próximo passo. Fotos só com autorização. |
-
-## 04 — audience (20s) · página 4
+## 03 — audience (20s) · página 3
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
 | audience.data / 0–20s | No Brasil, 2,6% das crianças de cinco a nove anos têm diagnóstico de TEA. No Pará são 91 mil pessoas com diagnóstico, e as matrículas na rede estadual cresceram 231% de 2020 a 2025. Por isso o Cognita nasce com identidade amazônica e foco na escola pública. | 2,6% + matriz (26 de 1.000); 91 mil + contorno do Pará (IBGE) com Belém; +231% + colunas 1.611 → 5.345; faixa com o mascote gato-maracajá, letras inspiradas nos rios e "Foco na escola pública". Fontes sob cada número. |
+
+## 04 — validation (25s) · página 4
+
+| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
+|---|---|---|
+| validation.listen / 0–25s | Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos. | Quem ouvimos (Ruaké · UFPA, 3h20 de conversa; Espaço Natividade, psicopedagoga) → o que aprendemos → o que mudou no Cognita; régua: orientação de especialistas e demonstração pública feitas, teste com crianças como próximo passo. Fotos só com autorização. |
 
 ## 05 — solution (15s) · página 5
 

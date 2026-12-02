@@ -32,8 +32,8 @@ test('ordem das cenas = cronograma do ROTEIRO.md', () => {
 test('v2.3: treze cenas, uma por página, na mesma ordem; bloco financeiro com 70 s', () => {
   assert.equal(CATALOG.length, 13)
   assert.deepEqual(CATALOG.map((s) => s.pagina), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
-  assert.deepEqual(IDS_CENAS, ['intro', 'problem', 'validation', 'audience', 'solution', 'innovation', 'product', 'applicability', 'finance', 'risks', 'plan-a', 'plan-b', 'closing'])
-  assert.deepEqual(CATALOG.map((s) => s.seg), [15, 20, 25, 20, 15, 20, 15, 55, 20, 8, 25, 17, 10])
+  assert.deepEqual(IDS_CENAS, ['intro', 'problem', 'audience', 'validation', 'solution', 'innovation', 'product', 'applicability', 'finance', 'risks', 'plan-a', 'plan-b', 'closing'])
+  assert.deepEqual(CATALOG.map((s) => s.seg), [15, 20, 20, 25, 15, 20, 15, 55, 20, 8, 25, 17, 10])
   const financeiro = CATALOG.slice(8, 12)
   assert.deepEqual(financeiro.flatMap((s) => s.beats.map((b) => [b.id, b.seg])), [
     ['finance.planning', 20], ['risks.mitigation', 8], ['plan-a.funding', 25], ['plan-b.contingency', 17],

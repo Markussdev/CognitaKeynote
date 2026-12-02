@@ -1,7 +1,7 @@
 // Catálogo das cenas — dados puros (sem DOM), importável pelos testes, pela
 // fumaça e, depois, pelo modo apresentador.
 //
-// V2 (30/11/2026): a sequência segue as páginas do deck original da equipe
+// V2 (30/11/2026): a sequência segue o deck original da equipe (público-alvo antes da pesquisa)
 // (`pagina`), com o orçamento de 265 s (margem de 35 s em 5:00). Plano e
 // mapeamento: docs/V2.md. A V1 está na tag local `v1-final`.
 // v2.3 (01/12/2026): o bloco financeiro (antes finance/costs/cashflow, 70 s)
@@ -35,18 +35,18 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'validation', pagina: 3, titulo: 'Pesquisa com o público', seg: 25, rubrica: ['E1', 'E2', 'E4', 'P2', 'C2'], status: 'pronta', v2: true,
-    beats: [
-      { id: 'validation.listen', rotulo: 'Quem ouvimos', seg: 25,
-        fala: 'Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos.' },
-    ],
-  },
-  {
-    // Página 4: três indicadores + identidade amazônica.
-    id: 'audience', pagina: 4, titulo: 'Dados e identidade', seg: 20, rubrica: ['E3', 'I1', 'I2', 'I4'], status: 'pronta', v2: true,
+    // Página 3: três indicadores + identidade amazônica.
+    id: 'audience', pagina: 3, titulo: 'Dados e identidade', seg: 20, rubrica: ['E3', 'I1', 'I2', 'I4'], status: 'pronta', v2: true,
     beats: [
       { id: 'audience.data', rotulo: 'Dados e identidade', seg: 20,
         fala: 'No Brasil, 2,6% das crianças de cinco a nove anos têm diagnóstico de TEA. No Pará são 91 mil pessoas com diagnóstico, e as matrículas na rede estadual cresceram 231% de 2020 a 2025. Por isso o Cognita nasce com identidade amazônica e foco na escola pública.' },
+    ],
+  },
+  {
+    id: 'validation', pagina: 4, titulo: 'Pesquisa com o público', seg: 25, rubrica: ['E1', 'E2', 'E4', 'P2', 'C2'], status: 'pronta', v2: true,
+    beats: [
+      { id: 'validation.listen', rotulo: 'Quem ouvimos', seg: 25,
+        fala: 'Fomos ouvir quem trabalha com esse público. Na Ruaké, da UFPA, uma conversa prevista para meia hora durou mais de três horas. Aprendemos que a pessoa vem antes do diagnóstico e que o adulto faz parte do processo; por isso o perfil parte dos interesses da criança e o adulto ajusta cada atividade. O próximo passo é testar com crianças, em pilotos.' },
     ],
   },
   {

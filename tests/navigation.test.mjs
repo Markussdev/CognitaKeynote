@@ -81,7 +81,7 @@ test('catálogo real: navegação reversa visita as 16 batidas na ordem inversa'
 
 test('catálogo real: salto por cena (1 a 13) cai na primeira batida de cada página', () => {
   const nav = createNavModel(CATALOG)
-  const esperado = ['intro.origin', 'problem.context', 'validation.listen', 'audience.data', 'solution.overview', 'innovation.position', 'product.ecosystem', 'applicability.know', 'finance.planning', 'risks.mitigation', 'plan-a.funding', 'plan-b.contingency', 'closing.purpose']
+  const esperado = ['intro.origin', 'problem.context', 'audience.data', 'validation.listen', 'solution.overview', 'innovation.position', 'product.ecosystem', 'applicability.know', 'finance.planning', 'risks.mitigation', 'plan-a.funding', 'plan-b.contingency', 'closing.purpose']
   assert.deepEqual(esperado.map((_, k) => nav.beats[nav.sceneStart(k)].beatId), esperado)
   assert.equal(nav.sceneStart(13), -1) // "14" não existe
   // Replay numa cena de uma batida reconstrói do zero (não há batida anterior na cena).
