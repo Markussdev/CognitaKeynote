@@ -1,22 +1,25 @@
-// Cena plan-b (v2.3 · plan-b.contingency · 17 s) — página 12: Plano B,
-// famílias. Mensagem: quando uma vaga não recebe patrocínio, muda a fonte de
-// financiamento, não o atendimento com tutor. MESMO diagrama do Plano A
-// (diagrama.js): Caixa Cognita, destinos e universidades na mesma posição,
-// tamanho e texto — só os pagadores (coluna da esquerda) e a faixa inferior
-// mudam. Por isso a cena entra SOBRE a anterior (`transicao: 'sobreposta'`,
-// presenter.js): o que é igual fica parado; o caixa e os destinos nem animam.
-// Família Plus = plataforma com mediação da família, sem tutor.
+// Cena plan-b (plan-b.contingency · 17 s) — página 12: Plano B, contingência
+// para quando a captação de patrocínios não basta (coexiste com o Plano A).
+// Mensagem: diversificar as fontes de receita para garantir a continuidade,
+// com os patrocínios como estratégia prioritária de inclusão.
+// MESMO diagrama do Plano A (diagrama.js), com os MESMOS destinos
+// (DESTINOS_A): Caixa Cognita, destinos e universidades na mesma posição,
+// tamanho e texto — só as fontes de receita (coluna da esquerda) e a faixa
+// inferior mudam. Por isso a cena entra SOBRE a anterior
+// (`transicao: 'sobreposta'`, presenter.js): o caixa e os destinos nem animam.
+// Faixa: ponto de equilíbrio sobre as premissas do Plano A
+// (src/data/plano-b.js).
 import './finance.css'
 import { criarMarcador } from '../../components/marcador.js'
 import { cenaUnica, entra } from '../shared/cena-unica.js'
 import { criarDiagramaCaixa, desenhar, limparTraco } from './diagrama.js'
-import { criarFaixaPlanoB, ENTRADAS_B } from './partes.js'
+import { criarFaixaPlanoB, ENTRADAS_B, DESTINOS_A } from './partes.js'
 
 const cena = cenaUnica('plan-b', 'plan-b.contingency', () => {
   const wrap = document.createElement('div')
   wrap.className = 'pf stage-night'
   const marcador = criarMarcador({ titulo: 'Plano B · famílias' })
-  const d = criarDiagramaCaixa({ entradas: ENTRADAS_B, cabecalho: 'Famílias · valor por mês' })
+  const d = criarDiagramaCaixa({ entradas: ENTRADAS_B, destinos: DESTINOS_A, cabecalho: 'Fontes de receita · por mês' })
   const f = criarFaixaPlanoB()
   wrap.append(d.root, f.root, marcador.el)
   const fios = d.fluxosEntrada
@@ -24,25 +27,26 @@ const cena = cenaUnica('plan-b', 'plan-b.contingency', () => {
   return {
     el: wrap,
     // Caixa, destinos, fios de saída e universidades: estáticos (iguais ao A).
-    animados: () => [marcador.el, d.cabecalho, ...d.entradas, ...fios, f.kEq, ...f.pontos, f.eq, f.eqNota, f.ressalva, f.nota],
+    animados: () => [marcador.el, f.msg, d.cabecalho, ...d.entradas, ...fios, f.kEq, ...f.pontos, f.chave, f.custo, f.eqA, f.eqP, f.nota],
     pre: () => limparTraco(fios),
     final: () => limparTraco(fios),
     entrada(tl) {
       tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0)
-      // Novos pagadores.
-      entra(tl, d.cabecalho, 0.1, { duration: 0.3 })
-      tl.fromTo(d.entradas, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.12 }, 0.15)
-      tl.set(fios, { autoAlpha: 1 }, 0.5)
-      desenhar(tl, fios, 0.5, { duracao: 0.4, intervalo: 0.08 })
-      // Equilíbrio: 50 vagas, 10 em destaque.
-      entra(tl, f.kEq, 0.85, { duration: 0.3 })
-      tl.fromTo(f.pontos, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.18, stagger: 0.006 }, 0.9)
-      tl.fromTo(f.destacados, { scale: 0.5 }, { scale: 1, duration: 0.3, stagger: 0.03, ease: 'back.out(2)' }, 1.3)
-      entra(tl, f.eq, 1.35, { duration: 0.35 })
-      tl.fromTo(f.eqNota, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 1.5)
-      // Ressalva.
-      entra(tl, f.ressalva, 1.65, { duration: 0.4 })
-      tl.fromTo(f.nota, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 1.8)
+      // Mensagem e novas fontes de receita.
+      entra(tl, f.msg, 0.05, { duration: 0.4 })
+      entra(tl, d.cabecalho, 0.2, { duration: 0.3 })
+      tl.fromTo(d.entradas, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.12 }, 0.25)
+      tl.set(fios, { autoAlpha: 1 }, 0.6)
+      desenhar(tl, fios, 0.6, { duracao: 0.4, intervalo: 0.08 })
+      // Equilíbrio: 30 vagas; as 20 com acompanhamento acendem.
+      entra(tl, f.kEq, 1.0, { duration: 0.3 })
+      tl.fromTo(f.pontos, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.2, stagger: 0.012 }, 1.05)
+      tl.fromTo(f.destacados, { scale: 0.6 }, { scale: 1, duration: 0.3, stagger: 0.025, ease: 'back.out(2)' }, 1.55)
+      tl.fromTo(f.chave, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 1.85)
+      entra(tl, f.eqA, 1.9, { duration: 0.4 })
+      entra(tl, f.custo, 2.0, { duration: 0.35 })
+      entra(tl, f.eqP, 2.2, { duration: 0.4 })
+      tl.fromTo(f.nota, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 2.4)
     },
   }
 })

@@ -1,51 +1,55 @@
-/* Cena validation (V2) — documental, em três faixas, sem cards.
-   Faixa 1 (160–500): quem ouvimos (foto autorizada OU instituições).
-   Faixa 2 (556–820): aprendizado → mudança, dois pares alinhados.
+/* Cena validation (V2) — três cartões de evidência + aprendizado → mudança.
+   Faixa 1 (126–620): três cartões (foto autorizada OU logo da instituição).
+   Faixa 2 (652–870): aprendizado → mudança, dois pares alinhados.
    Faixa 3 (900): régua de evidências. */
 .rs { position: absolute; inset: 0; }
 .rs-comp { position: absolute; inset: 0; }
 .rs-h { position: absolute; left: var(--safe-x); margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); }
 .rs-h--mudou { left: 1040px; }
-.rs-regua { position: absolute; left: var(--safe-x); right: var(--safe-x); height: 2px; background: rgba(234, 220, 244, .14); transform-origin: 0 50%; }
 
-/* ── 1. Quem ouvimos ───────────────────────────────────────────── */
-.rs-quem { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 222px; display: flex; gap: 96px; }
-.rs-pessoa { display: flex; align-items: center; gap: 30px; }
-.rs-logo {
-  flex: 0 0 auto;
-  height: 132px; min-width: 132px; padding: 14px 18px;
-  display: grid; place-items: center;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, .94);
+/* ── 1. Cartões: foto principal, logo como selo ────────────────── */
+.rs-cartao {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 2px solid rgba(234, 220, 244, .2);
+  background: rgba(255, 255, 255, .05);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
 }
-.rs-logo img { height: 104px; width: auto; max-width: 260px; object-fit: contain; }
-.rs-pessoa-t { display: flex; flex-direction: column; gap: 4px; }
-.rs-pessoa-t b { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.05; color: #fff; white-space: nowrap; }
-.rs-pessoa-t span { font-size: 30px; color: var(--c-on-dark); }
-.rs-pessoa-t em { font-style: normal; font-size: 30px; font-weight: 700; color: var(--c-ouro-claro); }
+.rs-foto, .rs-sem-foto { position: relative; overflow: hidden; }
+.rs-foto > img { position: absolute; max-width: none; }
+/* Fio dourado entre a foto e o texto. */
+.rs-foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c-ouro); }
+.rs-selo {
+  position: absolute; left: 18px; top: 18px; z-index: 1;
+  height: 76px; min-width: 76px; padding: 8px 12px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+.rs-selo img { height: 60px; width: auto; max-width: 150px; object-fit: contain; }
+/* Sem foto autorizada: a logo ocupa o lugar da foto, sem fingir evidência. */
+.rs-sem-foto { display: grid; place-items: center; background: rgba(234, 220, 244, .08); border-bottom: 4px solid rgba(255, 182, 44, .5); }
+.rs-sem-foto .rs-selo { position: static; height: 150px; min-width: 150px; padding: 16px 22px; border-radius: 26px; box-shadow: none; }
+.rs-sem-foto .rs-selo img { height: 118px; max-width: 300px; }
 
-/* Com foto autorizada: foto à esquerda, instituições empilhadas à direita. */
-.rs-foto { position: absolute; left: var(--safe-x); top: 214px; overflow: hidden; border-radius: 24px; box-shadow: var(--shadow-win); }
-.rs-foto img { width: 100%; height: 100%; object-fit: cover; }
-.rs-comp--foto .rs-quem { left: 700px; top: 208px; flex-direction: column; gap: 18px; }
-.rs-comp--foto .rs-pessoa { gap: 24px; }
-.rs-comp--foto .rs-logo { height: 100px; min-width: 100px; padding: 10px 14px; border-radius: 18px; }
-.rs-comp--foto .rs-logo img { height: 78px; max-width: 200px; }
-.rs-comp--foto .rs-pessoa-t { gap: 2px; }
-.rs-comp--foto .rs-pessoa-t b { font-size: 38px; }
-.rs-comp--foto .rs-pessoa-t span, .rs-comp--foto .rs-pessoa-t em { font-size: 26px; }
+.rs-cartao-t { display: flex; flex-direction: column; gap: 4px; padding: 20px 28px 24px; }
+.rs-cartao-t b { font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 1.08; color: #fff; white-space: nowrap; }
+.rs-cartao-t span { font-size: 27px; color: var(--c-on-dark); white-space: nowrap; }
+.rs-cartao-t em { font-style: normal; font-size: 25px; font-weight: 700; color: var(--c-ouro-claro); white-space: nowrap; }
 
 /* ── 2. Aprendizado → mudança ──────────────────────────────────── */
-.rs-pares { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 566px; display: flex; flex-direction: column; gap: 46px; }
+.rs-pares { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 702px; display: flex; flex-direction: column; gap: 24px; }
 .rs-par { position: relative; height: 70px; }
-.rs-aprendi { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 50px; line-height: 1.2; color: #fff; white-space: nowrap; }
+.rs-aprendi { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.2; color: #fff; white-space: nowrap; }
 .rs-seta { position: absolute; left: 818px; top: 16px; width: 120px; height: 40px; }
 .rs-seta svg { width: 120px; height: 40px; overflow: visible; }
 .rs-seta path { fill: none; stroke: var(--c-ouro); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .rs-mudou { position: absolute; left: 944px; top: 4px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.2; color: var(--c-ouro-claro); white-space: nowrap; }
 
 /* ── 3. Régua de evidências ───────────────────────────────────── */
-.rs-evid { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 860px; padding-top: 44px; border-top: 2px solid rgba(234, 220, 244, .14); display: flex; gap: 52px; align-items: baseline; }
+.rs-evid { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 896px; padding-top: 34px; border-top: 2px solid rgba(234, 220, 244, .14); display: flex; gap: 52px; align-items: baseline; }
 .rs-ev { display: inline-flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; color: #fff; white-space: nowrap; }
 .rs-ev::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 5px rgba(255, 182, 44, .2); }
 .rs-ev--proximo { color: var(--c-on-dark-soft); }

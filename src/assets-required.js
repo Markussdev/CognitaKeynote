@@ -14,7 +14,10 @@ export const REQUIRED = [
   'ruaké.jpg',
   'EspaçoNatividade.jpg',
   'ufpa.png',
+  'ufpa-recorte.webp',
   'espaco-natividade-logo.webp',
+  'mundosenai.jpg',
+  'logo-mundosenai-recorte.webp',
   // V2: moldura institucional (abertura e encerramento) e solução.
   'Pará.jpg',
   'Brasil.jpg',

@@ -85,12 +85,12 @@ export const CATALOG = [
     ],
   },
   {
-    // Bloco financeiro v2.3 (páginas 9–12, 70 s). Números: finance.json,
-    // gerado da planilha v2.3 (scripts/extrair-financeiro.mjs).
+    // Bloco financeiro (páginas 9–12, 70 s). Páginas 9, 11 e 12 sobre as
+    // premissas do Plano A (fluxo-plano-a.json); página 10, matriz de riscos.
     id: 'finance', pagina: 9, titulo: 'Planejamento do projeto', seg: 20, rubrica: ['F1', 'F2', 'F4'], status: 'pronta', v2: true,
     beats: [
-      { id: 'finance.planning', rotulo: 'Meta e custo humano', seg: 20,
-        fala: 'Nosso planejamento mostrou que o maior custo não está na tecnologia, mas na mediação humana. Para acompanhar cinquenta crianças durante um ano, projetamos captar cerca de quatrocentos e cinquenta e três mil reais, principalmente para financiar as bolsas dos tutores.' },
+      { id: 'finance.planning', rotulo: 'Evolução do planejamento', seg: 20,
+        fala: 'Nosso modelo financeiro não nasceu pronto. Desde junho, construímos o termo de abertura, o cronograma, a análise de riscos e o orçamento, acompanhamos o projeto em sete atas de monitoramento e revisamos tudo isso até chegar às premissas atuais: quatrocentos reais por tutor, seis crianças e doze horas semanais.' },
     ],
   },
   {
@@ -111,7 +111,7 @@ export const CATALOG = [
     id: 'plan-b', pagina: 12, titulo: 'Plano B · famílias', seg: 17, rubrica: ['F3', 'F4'], status: 'pronta', v2: true,
     beats: [
       { id: 'plan-b.contingency', rotulo: 'Contingência', seg: 17,
-        fala: 'Se uma vaga não receber patrocínio, a família poderá contratar o acompanhamento ou utilizar somente a plataforma. Dez famílias com tutor já cobrem a estrutura no modelo projetado. Mas, pelo preço da tutoria, essa é uma contingência, não nossa principal estratégia de inclusão.' },
+        fala: 'Se os patrocínios não forem suficientes, diversificamos as fontes: o Cognita Acompanhado, por cento e vinte reais por mês, e o Cognita Plus, só a plataforma. Vinte famílias com acompanhamento cobrem o custo operacional modelado. Os patrocínios continuam sendo nossa prioridade de inclusão.' },
     ],
   },
   {

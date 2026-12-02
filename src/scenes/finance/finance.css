@@ -21,63 +21,29 @@
 .pf-ico { flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(234, 220, 244, .14); color: #fff; }
 .pf-ico svg { display: block; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ── Página 9 · planejamento ───────────────────────────────────── */
-.pf-hero { position: absolute; left: var(--safe-x); top: 184px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 136px; line-height: 1; letter-spacing: -.01em; color: var(--c-ouro); white-space: nowrap; }
-.pf-hero-sub { position: absolute; left: var(--safe-x); top: 336px; margin: 0; font-size: 36px; color: var(--c-on-dark); white-space: nowrap; }
-.pf-hero-sub b { color: #fff; }
+/* ── Página 9 · evolução do planejamento ───────────────────────── */
+.pf-linha { position: absolute; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(217, 195, 234, .35) 0%, rgba(255, 182, 44, .85) 100%); transform-origin: 0 50%; }
+.pf-fase { position: absolute; height: 240px; text-align: center; }
+.pf-fase-mes { position: absolute; left: 0; right: 0; top: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; color: var(--pf-lav-txt); }
+.pf-fase-marco { position: absolute; left: 50%; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 6px var(--c-ameixa); }
+.pf-fase-t { position: absolute; left: 16px; right: 16px; margin: 0; font-size: 27px; line-height: 1.25; color: #fff; }
+.pf-fase.atual .pf-fase-mes { color: var(--c-ouro-claro); }
+.pf-fase.atual .pf-fase-marco { box-shadow: 0 0 0 6px var(--c-ameixa), 0 0 0 10px rgba(255, 182, 44, .45), 0 0 28px 8px rgba(255, 182, 44, .35); }
+.pf-fase.atual .pf-fase-t { font-weight: 700; color: var(--c-ouro-claro); }
+.pf-ata { position: absolute; }
+.pf-ata::before { content: ''; position: absolute; inset: 0; border-radius: 3px; background: var(--pf-lav-txt); box-shadow: 0 0 0 4px var(--c-ameixa); transform: rotate(45deg); }
+.pf-ata-mini { display: inline-block; width: 14px; height: 14px; margin: 0 12px 2px 3px; border-radius: 2px; background: var(--pf-lav-txt); transform: rotate(45deg); vertical-align: middle; }
 
-.pf-taxa { position: absolute; top: 372px; height: 70px; }
-.pf-taxa p { position: absolute; right: 0; bottom: 26px; margin: 0; font-size: 26px; color: var(--c-on-dark); white-space: nowrap; }
-.pf-taxa p b { color: #fff; }
-.pf-taxa i { position: absolute; left: 0; right: 0; bottom: 4px; height: 14px; border: 2px solid rgba(234, 220, 244, .55); border-bottom: 0; border-radius: 8px 8px 0 0; }
-
-.pf-barra { position: absolute; left: var(--safe-x); width: 1728px; transform-origin: 0 50%; }
-.pf-seg { position: absolute; top: 0; bottom: 0; }
-.pf-seg:first-child { border-radius: 20px 0 0 20px; }
-.pf-seg:last-child { border-radius: 0 20px 20px 0; }
-.pf-seg--lav { background: var(--pf-lav); }
-.pf-seg--ouro { background: var(--c-ouro); }
-.pf-seg--res { background: var(--pf-res); }
-.pf-seg--dev { background: var(--pf-dev); }
-
-/* Destaque da mediação humana, dentro do segmento das bolsas */
-.pf-med { position: absolute; display: flex; align-items: center; padding-left: 30px; border-radius: 20px 0 0 20px; box-shadow: inset 0 0 0 4px #fff; }
-.pf-med > span { display: flex; align-items: center; gap: 16px; font-size: 30px; color: var(--c-ameixa); white-space: nowrap; }
-.pf-med b { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; }
-.pf-med .pf-ico { width: 52px; height: 52px; border-radius: 50%; background: var(--c-ameixa); color: var(--pf-lav-txt); }
-.pf-med .pf-ico svg { width: 30px; height: 30px; }
-
-.pf-leg-bolsas { position: absolute; }
-.pf-leg-bolsas b { display: block; font-size: 32px; color: #fff; }
-.pf-leg-bolsas span { display: block; margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--pf-lav-txt); }
-.pf-guias, .pf-rede, .pf-fios, .pf-rguias { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-.pf-guia { fill: none; stroke: rgba(234, 220, 244, .55); stroke-width: 2; }
-.pf-leg { position: absolute; width: 260px; text-align: center; }
-.pf-leg b { display: block; font-size: 26px; color: #fff; }
-.pf-leg span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.15; }
-.pf-leg--ouro span { color: var(--c-ouro-claro); }
-.pf-leg--res span { color: var(--pf-res); }
-.pf-leg--dev span { color: var(--pf-dev); }
-
-.pf-rede line { stroke: rgba(217, 195, 234, .6); stroke-width: 3; }
-.pf-pessoa { position: absolute; display: grid; place-items: center; border-radius: 50%; }
-.pf-pessoa svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.pf-pessoa--tutor { width: 104px; height: 104px; background: var(--pf-lav); color: var(--c-ameixa); }
-.pf-pessoa--tutor svg { width: 56px; height: 56px; }
-.pf-pessoa--crianca { width: 52px; height: 52px; background: var(--c-card); color: var(--c-maracaja); }
-.pf-pessoa--crianca svg { width: 30px; height: 30px; }
-.pf-unidade { position: absolute; left: 472px; top: 816px; }
-.pf-unidade p { margin: 0 0 6px; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
-.pf-unidade em { font-style: normal; font-weight: 700; color: var(--pf-lav-txt); }
-.pf-unidade .pf-un-t { margin-bottom: 10px; font-size: 32px; }
-.pf-unidade .pf-un-t b { font-family: var(--font-display); font-size: 48px; line-height: 1; color: #fff; }
-.pf-bolsas { position: absolute; left: 1268px; top: 822px; width: 556px; }
-.pf-pontos { display: flex; gap: 10px; margin-bottom: 16px; }
-.pf-pontos span { width: 32px; height: 32px; border-radius: 50%; background: var(--pf-lav); }
-.pf-pontos span.meia { background: linear-gradient(90deg, var(--pf-lav) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--pf-lav); }
-.pf-bolsas p { margin: 0; font-size: 28px; color: var(--c-on-dark); white-space: nowrap; }
-.pf-bolsas p b { font-family: var(--font-display); font-size: 36px; color: #fff; }
-.pf-bolsas .pf-mini { margin-top: 4px; font-size: 22px; color: var(--c-on-dark-soft); }
+.pf-inst, .pf-prem { position: absolute; display: flex; align-items: flex-start; gap: 18px; }
+/* Cinco instrumentos: ícone em cima, para o título ter a largura da coluna. */
+.pf-inst { flex-direction: column; gap: 14px; }
+.pf-inst > div > b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; color: #fff; }
+.pf-inst > div > span { display: block; margin-top: 6px; font-size: 24px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.pf-inst .pf-ico { background: rgba(196, 163, 220, .22); color: var(--pf-lav-txt); }
+.pf-inst.destaque .pf-ico { background: rgba(255, 182, 44, .2); color: var(--c-ouro-claro); box-shadow: inset 0 0 0 2px rgba(255, 182, 44, .55); }
+.pf-prem .pf-ico { margin-top: 10px; background: rgba(255, 182, 44, .18); color: var(--c-ouro-claro); }
+.pf-prem > div > b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1.05; color: var(--c-ouro); white-space: nowrap; }
+.pf-prem > div > span { display: block; margin-top: 2px; font-size: 25px; line-height: 1.25; color: var(--c-on-dark); }
 
 /* ── Página 10 · riscos ────────────────────────────────────────── */
 .pf-rl { position: absolute; left: var(--safe-x); width: 1000px; border-top: 1px solid rgba(234, 220, 244, .12); }
@@ -158,16 +124,30 @@
 .pf-gv { position: absolute; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.3; color: var(--pf-res); white-space: nowrap; }
 .pf-gv--fim { font-size: 40px; }
 
-.pf-matriz { position: absolute; left: var(--safe-x); top: 760px; display: grid; grid-template-columns: repeat(25, 28px); gap: 9px; }
-.pf-matriz span { width: 28px; height: 28px; border-radius: 50%; background: rgba(217, 195, 234, .32); }
-.pf-matriz span.on { background: var(--c-ouro); }
-.pf-eq { position: absolute; left: var(--safe-x); top: 846px; margin: 0; font-size: 30px; color: #fff; white-space: nowrap; }
-.pf-eq b { font-family: var(--font-display); font-weight: 700; font-size: 44px; color: var(--c-ouro-claro); }
-.pf-eq i { font-style: normal; color: var(--c-on-dark-soft); }
-.pf-eq-nota { position: absolute; left: var(--safe-x); top: 914px; margin: 0; font-size: 22px; color: var(--c-on-dark-soft); white-space: nowrap; }
-.pf-ressalva { position: absolute; left: 1290px; top: 748px; width: 534px; padding-left: 28px; border-left: 6px solid var(--pf-neg); }
-.pf-ressalva b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; color: var(--pf-neg); }
-.pf-ressalva span { display: block; margin-top: 14px; font-size: 26px; line-height: 1.3; color: var(--c-on-dark); }
+/* Página 12 · mensagem, vagas e ponto de equilíbrio */
+.pf-msg { position: absolute; padding-left: 28px; border-left: 6px solid var(--c-ouro); }
+.pf-msg b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 1.1; color: #fff; white-space: nowrap; }
+.pf-msg span { display: block; margin-top: 6px; font-size: 27px; color: var(--c-ouro-claro); white-space: nowrap; }
+.pf-vagas { position: absolute; inset: 0; }
+.pf-vagas span { position: absolute; display: grid; place-items: center; border-radius: 50%; background: rgba(217, 195, 234, .16); color: rgba(217, 195, 234, .55); box-shadow: inset 0 0 0 2px rgba(217, 195, 234, .3); }
+.pf-vagas span.on { background: var(--c-ouro); color: var(--c-ameixa); box-shadow: none; }
+.pf-vagas svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pf-chave { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.pf-chave path { fill: none; stroke: var(--c-ouro); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pf-custo { position: absolute; margin: 0; font-size: 24px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.pf-custo b { color: #fff; }
+.pf-eqb { position: absolute; display: flex; align-items: center; gap: 26px; white-space: nowrap; }
+.pf-eqb .n { flex-shrink: 0; font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 1; color: var(--c-ouro); }
+.pf-eqb p { margin: 0; font-size: 30px; line-height: 1.2; color: var(--c-on-dark); }
+.pf-eqb p b { color: #fff; }
+.pf-eqb > div > span { display: block; margin-top: 6px; font-size: 24px; color: var(--c-on-dark-soft); }
+.pf-eqb span em { font-style: normal; font-weight: 700; color: var(--c-ouro-claro); }
+/* Cenário Plus: secundário, separado por um fio e sem número gigante. */
+.pf-eqb--plus { gap: 20px; padding-top: 18px; border-top: 1px solid rgba(234, 220, 244, .22); width: 1004px; }
+.pf-eqb--plus .pf-ico { background: rgba(196, 163, 220, .22); color: var(--pf-lav-txt); }
+.pf-eqb--plus p { font-size: 28px; }
+.pf-eqb--plus p b { color: var(--pf-lav-txt); }
+.pf-eqb--plus span em { color: var(--pf-lav-txt); }
 
 /* ── Histórico v2.2 (só modo defesa): saldo acumulado B2B/B2C ──── */
 .fx { position: absolute; inset: 0; --fx-lav: #d9c3ea; --fx-neg: #f19ab2; --fx-pos: #9fe0bf; }

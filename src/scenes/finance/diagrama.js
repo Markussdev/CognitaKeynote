@@ -5,12 +5,11 @@
 //
 // Contrato visual: a geometria do caixa, dos destinos e da universidade é
 // FIXA nos dois planos — na passagem A → B trocam os pagadores (coluna da
-// esquerda) e a faixa inferior. O texto dos destinos vem de cada plano: o A
-// usa a planilha do Plano A (cotas mensais); o B segue com os descritores da
-// v2.3 (DESTINOS) até a página 12 ser migrada. Nenhum valor agregado aparece
-// nos destinos, só valores unitários.
+// esquerda) e a faixa inferior. Os dois planos passam os MESMOS destinos
+// (DESTINOS_A, premissas do Plano A, em partes.js), então caixa e destinos
+// ficam idênticos e parados na troca. Nenhum valor agregado aparece nos
+// destinos, só valores unitários.
 import { asset } from '../../assets.js'
-import { UNIDADE, preco } from '../../data/finance.js'
 import { UNIVERSIDADES } from '../../data/plano-a.js'
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -27,6 +26,13 @@ export const ICON = {
   patrocinio: '<path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6.1 5 5 0 0 1 21.3 12C19 16.6 12 21 12 21z"/>',
   arvore: '<path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"/><path d="M12 19v3"/>',
   floresta: '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+  // Página 9: instrumentos de gestão e premissas.
+  documento: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/>',
+  ata: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+  fluxo: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  risco: '<path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5v.01"/>',
 }
 export const ico = (k) => `<span class="pf-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></span>`
 
@@ -45,14 +51,6 @@ const portas = [-84, 0, 84].map((d) => caixaMeio + d) // entradas/saídas no cai
 const portasDupla = [-50, 50].map((d) => caixaMeio + d)
 const curva = (a, b) => { const mx = (a.x + b.x) / 2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}` }
 
-// Destinos da v2.3 (padrão; usados pelo Plano B). Só descritores e valores
-// unitários, sem valores agregados. Os do Plano A ficam em partes.js.
-export const DESTINOS = [
-  { id: 'bolsas', icone: 'tutor', titulo: 'Bolsas dos tutores', linha: `${preco(UNIDADE.bolsa)} por mês · ${UNIDADE.horasSemana} h semanais`, cor: 'lav' },
-  { id: 'estrutura', icone: 'estrutura', titulo: 'Estrutura', linha: 'site, servidor, e-mail e lojas', cor: 'ouro' },
-  { id: 'reserva', icone: 'reserva', titulo: 'Reserva e desenvolvimento', linha: 'taxa Cognita · metade para cada', cor: 'res' },
-]
-
 function no({ ref, x, y, w, h, cls = '', icone, titulo, valor = '', detalhe = '' }) {
   const linha2 = [valor && `<em>${esc(valor)}</em>`, detalhe && esc(detalhe)].filter(Boolean).join(' · ')
   return `<div class="pf-no ${cls}" data-ref="${ref}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${ico(icone)}<div><b>${esc(titulo)}</b>${linha2 ? `<span>${linha2}</span>` : ''}</div></div>`
@@ -61,10 +59,10 @@ function no({ ref, x, y, w, h, cls = '', icone, titulo, valor = '', detalhe = ''
 /**
  * entradas: 2 ou 3 itens { id, icone, titulo, valor, detalhe, fantasma? }
  * cabecalho: rótulo da coluna da esquerda.
- * destinos: 3 itens { id, icone, titulo, linha, cor } (padrão: DESTINOS v2.3).
+ * destinos: 3 itens { id, icone, titulo, linha, cor } (os dois planos usam DESTINOS_A).
  * Devolve { root, ...refs, entradas[], fluxosEntrada[], fluxosSaida[], destinos[], caixa, uni, uniLinha, cabecalho }.
  */
-export function criarDiagramaCaixa({ entradas, cabecalho, destinos = DESTINOS }) {
+export function criarDiagramaCaixa({ entradas, cabecalho, destinos }) {
   const { esq, caixa, dir, uni } = DIAG
   const dupla = entradas.length === 2
   const topsEsq = dupla ? esq.topsDupla : esq.tops

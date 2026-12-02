@@ -21,6 +21,8 @@ export const RUAKE = {
   foto: {
     arquivo: 'ruaké.jpg',
     descricao: 'Foto coletiva da reunião',
+    // Cartão da cena (2:1, px da imagem 1280×597): o grupo inteiro.
+    cartao: { x: 43, y: 0, w: 1194, h: 597, largura: 1280, altura: 597 },
     autorizacao: autorizacao('ruaké.jpg'),
   },
 }
@@ -64,6 +66,9 @@ export const NATIVIDADE = {
     // dois participantes; exclui o código da sala, a hora, o aviso
     // "meet.google.com está a partilhar" e a barra de controles.
     recorte: { x: 16, y: 92, w: 1572, h: 642, largura: 1600, altura: 899 },
+    // Cartão da cena (2:1): os dois participantes e parte da tela
+    // compartilhada; também fora do código da sala e dos controles.
+    cartao: { x: 590, y: 152, w: 1000, h: 500, largura: 1600, altura: 899 },
     autorizacao: autorizacao('EspaçoNatividade.jpg'),
   },
 }
@@ -73,7 +78,13 @@ export const MUNDO_SENAI = {
   data: '5 e 6/11/2026', // cognita-hub docs/ARCHITECTURE.md (HEAD), seção Mundo SENAI
   natureza: 'Demonstração pública do protótipo',
   ressalva: 'Exposição do produto — não mede aprendizagem',
-  foto: null, // nenhuma foto do evento no disco (pendência em docs/ASSETS.md)
+  foto: {
+    arquivo: 'mundosenai.jpg',
+    descricao: 'Equipe na demonstração do Cognita Hub',
+    // Cartão da cena (2:1, px da imagem 664×667): rostos e a tela do produto.
+    cartao: { x: 0, y: 52, w: 664, h: 332, largura: 664, altura: 667 },
+    autorizacao: autorizacao('mundosenai.jpg'),
+  },
 }
 
 export const STATUS = {
@@ -82,19 +93,23 @@ export const STATUS = {
   proximoStatus: 'a realizar',
 }
 
-// Lista de fotos para o inventário/teste (autorização pendente em todas).
-export const FOTOS = [RUAKE.foto, NATIVIDADE.foto]
+// Lista de fotos para o inventário/teste (autorização em src/config/equipe.js).
+export const FOTOS = [RUAKE.foto, NATIVIDADE.foto, MUNDO_SENAI.foto]
 
-// ── V2 · cena validation (página 3): quem ouvimos → aprendemos → mudou ──
+// ── V2 · cena validation (página 3): três frentes → aprendemos → mudou ──
+// Frentes: escuta especializada acadêmica (Ruaké/UFPA), escuta especializada
+// prática (Espaço Natividade) e demonstração pública (Mundo SENAI). Cada
+// cartão tem a foto como evidência principal e a logo como selo.
 // A conversa com especialistas é ORIENTAÇÃO; o Mundo SENAI é DEMONSTRAÇÃO
 // PÚBLICA; teste com crianças é o próximo passo (VALIDACAO.md §1, §7).
 // "O que mudou" fica no nível da concepção (VALIDACAO.md §2): o perfil e os
 // controles do adulto existem no produto (ver a Aplicabilidade), sem afirmar
 // que a reunião criou cada funcionalidade.
 export const PESQUISA = {
-  ouvimos: [
-    { quem: RUAKE.instituicao, papel: 'professores e pesquisadores', detalhe: `${formatDuracao(duracaoMin(RUAKE))} de conversa`, logo: 'ufpa.png' },
-    { quem: NATIVIDADE.instituicao, papel: 'psicopedagoga', detalhe: NATIVIDADE.recomendacoes.join(', ').toLowerCase().replace(/, ([^,]+)$/, ' e $1'), logo: 'espaco-natividade-logo.webp' },
+  frentes: [
+    { id: 'ruake', quem: RUAKE.instituicao, papel: 'professores e pesquisadores', detalhe: `${formatDuracao(duracaoMin(RUAKE))} de conversa`, logo: 'ufpa-recorte.webp', foto: RUAKE.foto },
+    { id: 'natividade', quem: NATIVIDADE.instituicao, papel: 'psicopedagoga', detalhe: NATIVIDADE.recomendacoes.join(', ').toLowerCase().replace(/, ([^,]+)$/, ' e $1'), logo: 'espaco-natividade-logo.webp', foto: NATIVIDADE.foto },
+    { id: 'mundo-senai', quem: 'Mundo SENAI', papel: 'demonstração pública', detalhe: 'feedback da apresentação e da proposta', logo: 'logo-mundosenai-recorte.webp', foto: MUNDO_SENAI.foto },
   ],
   pares: [
     { aprendemos: EVOLUCAO.aprendizados[0], mudou: 'Perfil a partir dos interesses da criança' },

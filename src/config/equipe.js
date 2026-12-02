@@ -27,8 +27,9 @@ export const EQUIPE = {
 //   ?fotos=off → nunca mostra fotos (contingência);
 //   ?fotos=on  → mostra todas, SÓ para prévia de ensaio.
 export const FOTOS_AUTORIZADAS = {
-  'ruaké.jpg': false,            // foto coletiva, reunião Ruaké/UFPA (16/09)
-  'EspaçoNatividade.jpg': false, // reunião online com a psicopedagoga (19/11)
+  'ruaké.jpg': true,             // foto coletiva, reunião Ruaké/UFPA (16/09)
+  'EspaçoNatividade.jpg': true,  // reunião online com a psicopedagoga (19/11)
+  'mundosenai.jpg': true,        // equipe na demonstração do Mundo SENAI
 }
 
 // Linha da equipe na abertura: "Ana · Bia · Caio — Técnico: Davi".

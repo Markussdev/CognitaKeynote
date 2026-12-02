@@ -403,9 +403,10 @@ async function main() {
 
     // ── 10b. Fotos da pesquisa (autorização em src/config/equipe.js) ──
     console.log('\n10b. Fotos da pesquisa: só autorizadas; ?fotos=on é prévia; ?fotos=off desliga')
-    const fotosNaCena = () => evaluate(`document.querySelectorAll('.scene-layer .rs-foto img').length`)
-    const esperadoPadrao = FOTOS_AUTORIZADAS['ruaké.jpg'] === true ? 1 : 0
-    for (const [q, esperado, rotulo] of [['', esperadoPadrao, 'padrão (configuração)'], ['&fotos=on', 1, '?fotos=on (prévia de ensaio)'], ['&fotos=off', 0, '?fotos=off']]) {
+    const fotosNaCena = () => evaluate(`document.querySelectorAll('.scene-layer .rs-foto > img').length`)
+    const FOTOS_PESQUISA = ['ruaké.jpg', 'EspaçoNatividade.jpg', 'mundosenai.jpg']
+    const esperadoPadrao = FOTOS_PESQUISA.filter((f) => FOTOS_AUTORIZADAS[f] === true).length
+    for (const [q, esperado, rotulo] of [['', esperadoPadrao, 'padrão (configuração)'], ['&fotos=on', FOTOS_PESQUISA.length, '?fotos=on (prévia de ensaio)'], ['&fotos=off', 0, '?fotos=off']]) {
       await navigate(`${BASE}${q}#validation.listen`)
       const n = await fotosNaCena()
       check(n === esperado, `${rotulo}: ${n} foto(s) na pesquisa (esperado ${esperado})`)

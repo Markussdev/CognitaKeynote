@@ -1,0 +1,26 @@
+{
+  "modelo": "Plano B · contingência sobre as premissas do Plano A",
+  "status": "proposta_nao_validada_comercialmente",
+  "fonte": {
+    "definicao": "equipe C-FORCE, 02/12/2026",
+    "custos": "src/scenes/finance/fluxo-plano-a.json (bolsa, plataforma e capacidade máxima do Plano A)"
+  },
+  "semImpostosEncargosNemTaxas": true,
+  "podeCoexistirComPlanoA": true,
+  "precos": [
+    {
+      "id": "acompanhado",
+      "plano": "Cognita Acompanhado",
+      "precoMes": 120,
+      "por": "criança",
+      "inclui": "plataforma + acompanhamento semanal de um tutor"
+    },
+    {
+      "id": "plus",
+      "plano": "Cognita Plus",
+      "precoMes": 39.9,
+      "por": "família",
+      "inclui": "somente a plataforma; a própria família faz a mediação"
+    }
+  ]
+}

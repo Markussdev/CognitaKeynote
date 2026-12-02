@@ -1,19 +1,20 @@
 // Composições do bloco financeiro (páginas 9 a 12). Cada `criar*`
 // devolve { root, ...refs } com o ESTADO FINAL desenhado a partir de
-// src/data/finance.js (v2.3: páginas 9, 10 e 12), src/data/plano-a.js
-// (página 11) e src/data/riscos.js — nenhum número é digitado aqui.
+// src/data/planejamento.js + cronograma (página 9), src/data/riscos.js
+// (página 10), src/data/plano-a.js (páginas 9 e 11) e src/data/plano-b.js
+// (página 12) — nenhum número é digitado aqui.
 // Sem timeline: as cenas animam; o modo defesa pode reutilizar as peças.
-import {
-  FIN, META, TAXA, BOLSAS, UNIDADE, PARTE_TUTOR, PLANO_B,
-  reais, preco, pct, mil, AVISO_SEM_IMPOSTOS,
-} from '../../data/finance.js'
+import { preco } from '../../data/finance.js'
 import {
   PREMISSAS_A, MESES_A, TOTAIS_A, COTAS_A, HORAS_SEMANAIS_A, AVISO_A,
 } from '../../data/plano-a.js'
+import { ACOMPANHADO, PLUS, CUSTO_B, EQUILIBRIO_B, AVISO_B } from '../../data/plano-b.js'
+import { FASES, MESES_LINHA, ATAS, INSTRUMENTOS } from '../../data/planejamento.js'
 import { RISCOS_POR_NIVEL, DEPENDENCIAS, RESPOSTAS_V23 } from '../../data/riscos.js'
-import { ICON, ico } from './diagrama.js'
+import { ICON, ico, DIAG } from './diagrama.js'
 import {
-  BARRA, segmentosDaBarra, LEGENDAS_EXTERNAS, LEGENDA_TOPO, guiaDaLegenda, RISCO_LINHA, GRAF, alturaCaixa,
+  LINHA, faixaDoMes, xDoMarco, xDaData, COLUNAS, COLUNAS_INST, xDaColuna, MATRIZ_B, chaveDaMatriz,
+  RISCO_LINHA, GRAF, alturaCaixa,
 } from './geometria.js'
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -21,71 +22,55 @@ const div = (cls, html = '') => { const n = document.createElement('div'); n.cla
 const refs = (root) => { const r = {}; root.querySelectorAll('[data-ref]').forEach((n) => { r[n.dataset.ref] = n }); return r }
 const SX = 96
 
-// ── Página 9 · planejamento: meta, composição e unidade operacional ────
+// ── Página 9 · evolução do planejamento ────────────────────────────────
+// Linha do tempo (fases do cronograma + atas na data real), instrumentos de
+// gestão (incluindo a análise de riscos, tema da página 10) e premissas
+// atuais do Plano A.
+export const PREMISSAS_PLAN = [
+  { id: 'bolsa', icone: 'tutor', valor: preco(PREMISSAS_A.bolsaMensal), rotulo: 'por mês, por tutor' },
+  { id: 'plataforma', icone: 'estrutura', valor: preco(PREMISSAS_A.siteMensal), rotulo: 'por mês, manutenção da plataforma' },
+  { id: 'criancas', icone: 'turma', valor: String(PREMISSAS_A.criancasPorTutor), rotulo: 'crianças por tutor' },
+  { id: 'horas', icone: 'relogio', valor: `${HORAS_SEMANAIS_A} h`, rotulo: 'semanais por tutor' },
+]
+const TOPO_FASE = 196
+const TOPO_INST = 522
+const TOPO_PREM = 792
 export function criarPlanejamento() {
-  const segs = segmentosDaBarra()
-  const seg = Object.fromEntries(segs.map((s) => [s.id, s]))
-  const [bolsas] = segs
-  const yB = BARRA.y + BARRA.h
-  const cores = { bolsas: 'lav', estrutura: 'ouro', reserva: 'res', desenvolvimento: 'dev' }
-  const taxaX0 = seg.reserva.x
-  const taxaX1 = seg.desenvolvimento.x + seg.desenvolvimento.w
-  // Unidade operacional: tutor à esquerda, quatro crianças num arco.
-  const TUTOR = { x: 176, y: 880 }
-  const KIDS = [[322, 822], [372, 862], [372, 918], [322, 958]]
-  const pontos = Array.from({ length: BOLSAS.tutores }, (_, i) => (i < BOLSAS.integrais ? 'cheia' : 'meia'))
+  const n = FASES.length
+  const larg = faixaDoMes(n)
+  const marcoY = (m) => LINHA.y - TOPO_FASE - m / 2
   const root = div('pf-plan')
   root.innerHTML = `
-    <p class="pf-h" data-ref="kMeta" style="left:${SX}px;top:150px">Meta de captação · ano 1</p>
-    <p class="pf-hero" data-ref="hero">${reais(META.valor)}</p>
-    <p class="pf-hero-sub" data-ref="heroSub">para <b>${META.criancas} crianças</b> e <b>${META.tutores} tutores</b> · projeção, não contratada</p>
+    <p class="pf-h" data-ref="kLinha" style="left:${SX}px;top:150px">Junho a dezembro · planejar, monitorar, revisar</p>
+    <div class="pf-linha" data-ref="linha" style="left:${LINHA.x}px;top:${LINHA.y - 2}px;width:${LINHA.w}px"></div>
+    ${FASES.map((f, i) => {
+      const atual = i === n - 1
+      const m = atual ? LINHA.marcoAtual : LINHA.marco
+      return `
+    <div class="pf-fase${atual ? ' atual' : ''}" data-ref="fase${i}" data-mes="${f.mes}" style="left:${xDoMarco(i, n) - larg / 2}px;top:${TOPO_FASE}px;width:${larg}px">
+      <b class="pf-fase-mes">${f.nome}</b>
+      <i class="pf-fase-marco" style="top:${marcoY(m)}px;width:${m}px;height:${m}px;margin-left:${-m / 2}px"></i>
+      <p class="pf-fase-t" style="top:${LINHA.y - TOPO_FASE + 40}px">${esc(f.titulo)}</p>
+    </div>`
+    }).join('')}
+    ${ATAS.map((a, i) => `<i class="pf-ata" data-ref="ata${i}" data-data="${a.inicio}" style="left:${xDaData(a.inicio, MESES_LINHA) - LINHA.ata / 2}px;top:${LINHA.y - LINHA.ata / 2}px;width:${LINHA.ata}px;height:${LINHA.ata}px"></i>`).join('')}
 
-    <div class="pf-taxa" data-ref="taxa" style="left:${taxaX0}px;width:${taxaX1 - taxaX0}px">
-      <p><b>Taxa Cognita</b> · ${pct(TAXA.sobreCustoDireto)} sobre o custo direto</p>
-      <i></i>
-    </div>
+    <p class="pf-h" data-ref="kGestao" style="left:${SX}px;top:${TOPO_INST - 50}px">Instrumentos de gestão</p>
+    ${INSTRUMENTOS.map((t, i) => `
+    <div class="pf-inst${t.destaque ? ' destaque' : ''}" data-ref="inst${i}" style="left:${xDaColuna(i, COLUNAS_INST)}px;top:${TOPO_INST}px;width:${COLUNAS_INST.w - 24}px">${ico(t.icone)}<div><b>${esc(t.titulo)}</b><span>${t.atas ? '<i class="pf-ata-mini"></i>' : ''}${esc(t.linha)}</span></div></div>`).join('')}
 
-    <div class="pf-barra" data-ref="barra" style="top:${BARRA.y}px;height:${BARRA.h}px">
-      ${segs.map((s) => `<div class="pf-seg pf-seg--${cores[s.id]}" data-seg="${s.id}" style="left:${s.x - SX}px;width:${s.w}px"></div>`).join('')}
-    </div>
-    <div class="pf-med" data-ref="med" style="left:${bolsas.x}px;top:${BARRA.y}px;width:${bolsas.w}px;height:${BARRA.h}px">
-      <span>${ico('tutor')}<b>Mediação humana</b> · ${pct(PARTE_TUTOR)} do custo direto</span>
-    </div>
-
-    <div class="pf-leg-bolsas" data-ref="legBolsas" style="left:${SX}px;top:${yB + 26}px">
-      <b>Bolsas dos tutores</b><span>${preco(bolsas.valor)} por ano</span>
-    </div>
-    <svg class="pf-guias" data-ref="guias" viewBox="0 0 1920 1080" aria-hidden="true">
-      ${LEGENDAS_EXTERNAS.map((l) => `<polyline class="pf-guia" points="${guiaDaLegenda(seg[l.id], l).map((p) => p.join(',')).join(' ')}"/>`).join('')}
-    </svg>
-    ${LEGENDAS_EXTERNAS.map((l) => `<div class="pf-leg pf-leg--${cores[l.id]}" data-ref="leg_${l.id}" style="left:${l.centro - 130}px;top:${LEGENDA_TOPO}px"><b>${esc(seg[l.id].rotulo)}</b><span>${mil(seg[l.id].valor)}</span></div>`).join('')}
-
-    <p class="pf-h" data-ref="kUnidade" style="left:${SX}px;top:762px">Unidade operacional</p>
-    <svg class="pf-rede" data-ref="rede" viewBox="0 0 1920 1080" aria-hidden="true">
-      ${KIDS.map(([x, y]) => `<line x1="${TUTOR.x}" y1="${TUTOR.y}" x2="${x}" y2="${y}"/>`).join('')}
-    </svg>
-    <div class="pf-pessoa pf-pessoa--tutor" data-ref="tutor" style="left:${TUTOR.x - 52}px;top:${TUTOR.y - 52}px"><svg viewBox="0 0 24 24">${ICON.tutor}</svg></div>
-    ${KIDS.map(([x, y], i) => `<div class="pf-pessoa pf-pessoa--crianca" data-ref="kid${i}" style="left:${x - 26}px;top:${y - 26}px"><svg viewBox="0 0 24 24">${ICON.crianca}</svg></div>`).join('')}
-    <div class="pf-unidade" data-ref="unidade">
-      <p class="pf-un-t"><b>1 tutor</b> · ${UNIDADE.criancas} crianças</p>
-      <p>Bolsa de <em>${preco(UNIDADE.bolsa)}/mês</em> · ${UNIDADE.horasSemana} h por semana</p>
-      <p>${UNIDADE.sessoesSemana} sessão semanal de ${UNIDADE.horasSessao} h por criança</p>
-    </div>
-    <div class="pf-bolsas" data-ref="bolsasN">
-      <div class="pf-pontos">${pontos.map((p) => `<span class="${p}"></span>`).join('')}</div>
-      <p><b>${BOLSAS.integrais}</b> bolsas integrais + <b>${BOLSAS.parciais}</b> meia bolsa</p>
-      <p class="pf-mini">${BOLSAS.tutores} tutores · a meia bolsa acompanha ${BOLSAS.criancasNaParcial} crianças</p>
-    </div>
-    <p class="pf-nota" data-ref="nota">${AVISO_SEM_IMPOSTOS} · bolsas e estrutura = custo direto; a taxa Cognita é somada a ele</p>`
+    <p class="pf-h" data-ref="kPremissas" style="left:${SX}px;top:${TOPO_PREM - 50}px">Premissas atuais · Plano A</p>
+    ${PREMISSAS_PLAN.map((p, i) => `
+    <div class="pf-prem" data-ref="prem${i}" style="left:${xDaColuna(i)}px;top:${TOPO_PREM}px;width:${COLUNAS.w - 32}px">${ico(p.icone)}<div><b>${esc(p.valor)}</b><span>${esc(p.rotulo)}</span></div></div>`).join('')}
+    <p class="pf-nota" data-ref="nota">Fases e instrumentos: cronograma da equipe · premissas: planilha do Plano A · ${AVISO_A}</p>`
   const r = refs(root)
   return {
     root,
     ...r,
-    segs: [...r.barra.children],
-    legendas: LEGENDAS_EXTERNAS.map((l) => r[`leg_${l.id}`]),
-    guias: [...r.guias.children],
-    criancas: KIDS.map((_, i) => r[`kid${i}`]),
-    linhasRede: [...r.rede.children],
+    fases: FASES.map((_, i) => r[`fase${i}`]),
+    atas: ATAS.map((_, i) => r[`ata${i}`]),
+    instrumentos: INSTRUMENTOS.map((_, i) => r[`inst${i}`]),
+    premissas: PREMISSAS_PLAN.map((_, i) => r[`prem${i}`]),
   }
 }
 
@@ -178,26 +163,44 @@ export function criarFaixaPlanoA() {
   return { root, ...r, barras: [...r.graf.children], meses: [...r.gmeses.children], termos: [...r.formula.children] }
 }
 
-// ── Página 12 · faixa do Plano B: equilíbrio da estrutura + ressalva ──
-export const MATRIZ_B = { colunas: 25, total: META.criancas }
+// ── Página 12 · faixa do Plano B: ponto de equilíbrio ─────────────────
+// Capacidade simultânea do Plano A (30 crianças); as 20 famílias com
+// acompanhamento que cobrem o custo operacional modelado ficam em destaque.
+// As famílias Plus cobrem só a plataforma: cenário à parte (ícone, sem
+// número gigante nem chave), para não ser lido como as 10 vagas restantes.
 export function criarFaixaPlanoB() {
-  const n = PLANO_B.equilibrioComTutor.familias
-  const plus = PLANO_B.equilibrioPlus.familias
+  const eA = EQUILIBRIO_B.acompanhado
+  const eP = EQUILIBRIO_B.plus
+  const C = CUSTO_B
+  const { x, y, colunas, ponto, gap } = MATRIZ_B
+  const passo = ponto + gap
+  const fileiras = Math.ceil(C.capacidade / colunas)
+  const ch = chaveDaMatriz(eA.familias)
+  const xr = DIAG.caixa.x // alinhado ao Caixa Cognita
   const root = div('pf-faixa pf-faixa--b')
   root.innerHTML = `
-    <p class="pf-h" data-ref="kEq" style="left:${SX}px;top:712px">Equilíbrio da estrutura mensal</p>
-    <div class="pf-matriz" data-ref="matriz">${Array.from({ length: MATRIZ_B.total }, (_, i) => `<span class="${i < n ? 'on' : ''}"></span>`).join('')}</div>
-    <p class="pf-eq" data-ref="eq"><b>${n}</b> famílias com tutor <i>ou</i> <b>${plus}</b> famílias Plus cobrem a estrutura mensal</p>
-    <p class="pf-eq-nota" data-ref="eqNota">Antes de impostos e taxas de pagamento · cobre a estrutura (${reais(PLANO_B.estruturaMensal)}/mês), não a operação inteira</p>
-    <div class="pf-ressalva" data-ref="ressalva">
-      <b>Preço de tutoria elevado</b>
-      <b>modelo de contingência</b>
-      <span>Pode ser parcial: vaga com cota segue no Plano A</span>
+    <div class="pf-msg" data-ref="msg" style="left:${SX}px;top:118px">
+      <b>Diversificar a receita para garantir a continuidade</b>
+      <span>patrocínios seguem como estratégia prioritária de inclusão</span>
     </div>
-    <p class="pf-nota" data-ref="nota">Família com tutor = mesmo custo por criança do Plano A (${preco(PLANO_B.comTutor.precoMes)}/mês) · ${AVISO_SEM_IMPOSTOS}</p>`
+
+    <p class="pf-h" data-ref="kEq" style="left:${SX}px;top:712px">Ponto de equilíbrio · capacidade de ${C.capacidade} crianças</p>
+    <div class="pf-vagas" data-ref="matriz">${Array.from({ length: C.capacidade }, (_, i) => `<span class="${i < eA.familias ? 'on' : ''}" style="left:${x + (i % colunas) * passo}px;top:${y + Math.floor(i / colunas) * passo}px;width:${ponto}px;height:${ponto}px"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON.crianca}</svg></span>`).join('')}</div>
+    <svg class="pf-chave" data-ref="chave" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M${ch.x},${ch.y0} h14 V${ch.y1} h-14 M${ch.x + 14},${ch.meio} H${xr - 20}"/></svg>
+    <p class="pf-custo" data-ref="custo" style="left:${SX}px;top:${y + fileiras * passo + 2}px">custo modelado: <b>${C.tutores}</b> tutores × <b>${preco(C.bolsa)}</b> + plataforma <b>${preco(C.plataforma)}</b></p>
+
+    <div class="pf-eqb pf-eqb--a" data-ref="eqA" style="left:${xr}px;top:${ch.meio - 56}px">
+      <b class="n">${eA.familias}</b>
+      <div><p><b>famílias com acompanhamento</b> cobrem o custo operacional</p><span>${eA.familias} × ${preco(ACOMPANHADO.precoMes)} = <em>${preco(eA.receita)}/mês</em> · custo modelado ${preco(eA.cobre)}/mês</span></div>
+    </div>
+    <div class="pf-eqb pf-eqb--plus" data-ref="eqP" style="left:${xr}px;top:${ch.meio + 72}px">
+      ${ico('plataforma')}
+      <div><p>Só Plus: <b>${eP.familias} famílias</b> cobrem apenas a manutenção da plataforma</p><span>${eP.familias} × ${preco(PLUS.precoMes)} = <em>${preco(eP.receita)}/mês</em> · plataforma ${preco(eP.cobre)}/mês</span></div>
+    </div>
+    <p class="pf-nota" data-ref="nota">${AVISO_B}</p>`
   const r = refs(root)
   const pontos = [...r.matriz.children]
-  return { root, ...r, pontos, destacados: pontos.slice(0, n) }
+  return { root, ...r, pontos, destacados: pontos.slice(0, eA.familias) }
 }
 
 // Usado pelos testes: entradas e destinos do Plano A vêm da planilha do
@@ -214,8 +217,10 @@ export const DESTINOS_A = [
   { id: 'estrutura', icone: 'estrutura', titulo: 'Estrutura', linha: `manutenção do site · ${preco(PREMISSAS_A.siteMensal)} por mês`, cor: 'ouro' },
   { id: 'reserva', icone: 'reserva', titulo: 'Reserva e expansão', linha: 'o que sobra no mês fica no caixa', cor: 'res' },
 ]
+// Plano B: mensalidades propostas (src/data/plano-b.js) + as cotas que
+// continuam financiando as vagas patrocinadas (os dois planos coexistem).
 export const ENTRADAS_B = [
-  { id: 'tutor', icone: 'familia', titulo: PLANO_B.comTutor.plano, valor: `${preco(PLANO_B.comTutor.precoMes)}/mês`, detalhe: `${FIN.premissas.horasPorSessao} h por semana` },
-  { id: 'plus', icone: 'plataforma', titulo: 'Família Plus · sem tutor', valor: `${preco(PLANO_B.plus.precoMes)}/mês`, detalhe: 'a família media' },
-  { id: 'cotas', icone: 'patrocinio', titulo: 'Cotas do Plano A', detalhe: 'seguem onde houver patrocínio', fantasma: true },
+  { id: 'acompanhado', icone: 'familia', titulo: ACOMPANHADO.plano, valor: `${preco(ACOMPANHADO.precoMes)}/mês`, detalhe: 'por criança · com tutor' },
+  { id: 'plus', icone: 'plataforma', titulo: PLUS.plano, valor: `${preco(PLUS.precoMes)}/mês`, detalhe: 'só a plataforma' },
+  { id: 'cotas', icone: 'patrocinio', titulo: 'Cotas remanescentes', detalhe: 'seguem nas vagas patrocinadas', fantasma: true },
 ]

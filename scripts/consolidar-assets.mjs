@@ -46,6 +46,10 @@ const LISTA = [
   ['keynote:assets/senai1.png', 'senai-logo-recorte.webp', 520, { trim: true }],
   // Espaço Natividade: o original tem 2428 px e 920 KB
   ['keynote:assets/Espaco_Natividade.png', 'espaco-natividade-logo.webp', 640, { trim: true }],
+  // Mundo SENAI: o PNG tem margem transparente larga (selo da Pesquisa)
+  ['keynote:assets/logo-mundosenai.png', 'logo-mundosenai-recorte.webp', 400, { trim: true }],
+  // UFPA: brasão sem a margem transparente (selo da Pesquisa)
+  ['keynote:assets/ufpa.png', 'ufpa-recorte.webp', 240, { trim: true }],
 ]
 
 let total = 0
