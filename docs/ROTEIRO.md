@@ -1,6 +1,13 @@
 # Cognita Keynote — Roteiro fala | tela (V2)
 
-Versão 0.3 — 30/11/2026. **V2 completa:** uma cena por página da apresentação original da equipe (`cforce - presentation.pdf`, 12 páginas), 265 s com 35 s de margem em 5:00, **15 comandos** (uma batida por cena; quatro estados na Aplicabilidade). A V1 (8 cenas, 19 batidas) está na tag local `v1-final`. Plano e regras: `docs/V2.md`.
+Versão 0.4 — 01/12/2026. **Financeiro v2.3:** o bloco financeiro (antes Modelo de negócio, Custos e Fluxo de caixa, 70 s) virou quatro cenas: Planejamento do projeto, Análise de riscos, Plano A (cotas) e Plano B (famílias), com os mesmos 70 s. Total de **13 cenas e 16 comandos**, 265 s com 35 s de margem em 5:00.
+
+Histórico:
+
+- **v0.3 (30/11):** V2 com 12 cenas e 15 comandos, uma por página do deck original (`cforce - presentation.pdf`).
+- **V1:** 8 cenas e 19 batidas, na tag local `v1-final`.
+
+Plano e regras: `docs/V2.md`. Números do financeiro: `docs/FINANCEIRO.md`.
 
 As falas são **rascunho** para a equipe adaptar; não há divisão nominal confirmada. Os tempos são metas de ensaio, nunca autoavanço.
 
@@ -16,10 +23,11 @@ As falas são **rascunho** para a equipe adaptar; não há divisão nominal conf
 | innovation | 6 | 01:35–01:55 | 20s | C1–C3 | 1 |
 | product | 7 | 01:55–02:10 | 15s | P1, I3 | 1 |
 | applicability | 8 | 02:10–03:05 | 55s | P1, I3, C1, C2 | 4 |
-| finance | 9 | 03:05–03:30 | 25s | F1, F3 | 1 |
-| costs | 10 | 03:30–03:50 | 20s | F2, F4 | 1 |
-| cashflow | 11 | 03:50–04:15 | 25s | F4, F5 | 1 |
-| closing | 12 | 04:15–04:25 | 10s | I2, I3 | 1 |
+| finance | 9 | 03:05–03:25 | 20s | F1, F2, F4 | 1 |
+| risks | 10 | 03:25–03:33 | 8s | F1, F4 | 1 |
+| plan-a | 11 | 03:33–03:58 | 25s | F3, F4, F5, I2 | 1 |
+| plan-b | 12 | 03:58–04:15 | 17s | F3, F4 | 1 |
+| closing | 13 | 04:15–04:25 | 10s | I2, I3 | 1 |
 | Margem | — | 04:25–05:00 | 35s | — | trocas de integrante |
 
 Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em ~2–3 s enquanto a pessoa já fala; ninguém espera a animação. Na Aplicabilidade, as microações da demo (toques, contagem) rodam dentro de cada estado, sem comando.
@@ -28,7 +36,7 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| intro.origin / 0–15s | Somos a C-FORCE, de Belém do Pará. Criamos o Cognita Hub porque cada criança merece encontrar um caminho próprio para aprender matemática. | Fundo Noite Maracajá do site (rosetas, âmbar suave). À esquerda, "Cognita Hub" e "A matemática ao alcance de cada mente."; à direita, a marca completa, grande. Moldura: bandeiras do Pará e do Brasil, Desafio Liga Jovem, C-FORCE · Belém, Pará e SENAI. Nomes da equipe e do técnico vêm de `src/config/equipe.js` (hoje vazios, linha oculta). Fica parada: serve de tela de espera. |
+| intro.origin / 0–15s | Somos a C-FORCE, de Belém do Pará. Criamos o Cognita Hub porque cada criança merece encontrar um caminho próprio para aprender matemática. | Só a marca completa do Cognita Hub, centralizada, sobre o fundo Noite Maracajá do site (rosetas, âmbar suave). Sem texto nem moldura: a equipe se apresenta pela fala; a identificação institucional fica no encerramento. Fica parada: serve de tela de espera. |
 
 ## 02 — problem (20s) · página 2
 
@@ -58,7 +66,7 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| innovation.position / 0–20s | Já existem boas soluções: a Matific para matemática, a Jade para educação inclusiva e a tutoria para acompanhamento individual. O nosso recorte junta matemática inicial, crianças autistas de cinco a nove anos, mediação humana e escola pública. | As três alternativas com ênfase e méritos documentados; fio dourado; "Nosso recorte" com os quatro elementos. Sem SIM/NÃO, sem ranking. Matriz completa na defesa (painel 4). |
+| innovation.position / 0–20s | Já existem boas soluções: a Matific para matemática, a Jade para educação inclusiva e a tutoria para acompanhamento individual. O nosso recorte junta matemática inicial, crianças autistas de cinco a nove anos, mediação humana e escola pública. | As três alternativas com o mesmo peso (ícone, ênfase, um mérito documentado); embaixo, a marca do Cognita e os quatro elementos do recorte em ícones dourados (mesmos desenhos das ênfases). Sem SIM/NÃO, sem ranking. Matriz completa na defesa (painel 4). |
 
 ## 07 — product (15s) · página 7
 
@@ -75,25 +83,31 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 | applicability.mediate / 25–41s | A Lia faz a atividade. O adulto acompanha e, como ela foi bem, decide aumentar a dificuldade: de três para quatro dinossauros. A decisão é de quem media, não do sistema. | Modo Criança real ampliado: conta 3, feedback, "Controles do adulto" → "Mais difícil" (nível 1 → 2); 4 dinossauros; a decisão entra na faixa. |
 | applicability.learn / 41–55s | Ao final, a plataforma grava o que aconteceu, o tutor registra como foi, e a família recebe uma devolutiva com o próximo passo. | Registro real: "Gravado pela plataforma" (execução) × "Anotado pelo tutor" (como foi) → devolutiva à família (`composeFamilySummary`); ciclo fecha ↺. |
 
-## 09 — finance (25s) · página 9
+## 09 — finance (20s) · página 9
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| finance.model / 0–25s | Descobrimos que uma hora de tutor custa mais do que a licença rende por criança no mês. Por isso, separamos a plataforma da mediação: escolas e famílias pagam a plataforma; a mediação vem dos educadores da escola, e propomos patrocínio para turmas. O poder público é uma possibilidade de expansão. | R$ 25,65 × R$ 17,94 na mesma escala; "Por isso, separamos a plataforma da mediação"; trilhos Plataforma (B2B R$ 399–699/mês, B2C R$ 39,90/mês, B2G expansão) e Mediação (educadores da escola, patrocínio · proposta, não contratado); preços em validação. |
+| finance.planning / 0–20s | Nosso planejamento mostrou que o maior custo não está na tecnologia, mas na mediação humana. Para acompanhar cinquenta crianças durante um ano, projetamos captar cerca de quatrocentos e cinquenta e três mil reais, principalmente para financiar as bolsas dos tutores. | Meta de captação do ano 1 **R$ 452.727,73** (dourado), "50 crianças e 13 tutores · projeção, não contratada"; barra proporcional da captação: bolsas (lavanda, "Mediação humana · 95% do custo direto"), estrutura (dourado), reserva e desenvolvimento (legendas externas); "Taxa Cognita · 20% sobre o custo direto"; unidade operacional: 1 tutor + 4 crianças, bolsa R$ 2.400/mês, 8 h/semana, 1 sessão semanal de 2 h; 12 bolsas integrais + 1 meia bolsa. Entrada ~2 s: número → barra → mediação → unidade. |
 
-## 10 — costs (20s) · página 10
-
-| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
-|---|---|---|
-| costs.plan / 0–20s | Estimamos cerca de mil e quatrocentos reais de custo fixo por mês na operação web. Com 39 famílias ou quatro escolas, esse custo se paga, e dez por cento do resultado positivo vão para a reserva. | R$ 1.384,88/mês (web + e-mail R$ 384,88 + provisão R$ 1.000, estimativa); gateway, imposto 6% (condicional), reserva 10%; equilíbrio 39 famílias ou 4 escolas Starter. finance.json. |
-
-## 11 — cashflow (25s) · página 11
+## 10 — risks (8s) · página 10
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
-| cashflow.year1 / 0–25s | Partindo de uma escola e dez famílias, projetamos resultado mensal positivo no terceiro mês e saldo acumulado positivo no quarto. Ao fim do ano, o cenário aponta cerca de vinte e três mil reais em caixa, além da reserva. É uma projeção, condicionada à aquisição prevista e ao custeio externo da tutoria. | Saldo acumulado projetado M1–M12: −R$ 986,55 (M2), +R$ 50,17 (M4), R$ 23.443,19 (M12) + R$ 2.714,42 de reserva; resultado do mês com M3 marcado; premissas e "tutoria fora do caixa" sempre visíveis. |
+| risks.mitigation / 0–8s | Identificamos dois riscos principais: depender de voluntários e depender de um único financiador. Foi por isso que estruturamos dois planos. | As dez barras da matriz v1 por índice; R01 (64) e R08 (63) em destaque, as outras apagadas; respostas propostas na v2.3: **bolsa própria + tutores captados com universidades** e **vários patrocinadores, em cotas + Plano B**. Rodapé: avaliações preliminares da equipe, não probabilidades percentuais; riscos não eliminados. Entrada ~1,5 s. |
 
-## 12 — closing (10s) · página 12
+## 11 — plan-a (25s) · página 11
+
+| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
+|---|---|---|
+| plan-a.funding / 0–25s | ⚠ **Fala a revisar** (descreve as cotas da v2.3; a tela mudou em 02/12): No nosso plano principal, empresas patrocinam uma criança, uma turma ou a estrutura da plataforma. O Cognita administra esses recursos e paga suas próprias bolsas. As universidades entram como possíveis parceiras na seleção e supervisão dos tutores, não como financiadoras. Parte da captação é destinada à reserva e ao desenvolvimento. | Cotas mensais (Angelim R$ 1.000/mês · 1 tutor; Floresta R$ 4.000/mês · 4 tutores) → **Caixa Cognita** → bolsas dos tutores (R$ 400/mês · 12 h), estrutura (site R$ 385/mês), reserva e expansão; UFPA · UEPA tracejadas, "tutores em estágio remunerado · proposta · com repasse financeiro"; 5 crianças por mês × 12 meses = 60 crianças, R$ 70.000 em cotas no ano (projeção, não contratada); ciclo de 6 meses, até 30 ao mesmo tempo, 5 tutores; reserva acumulada M1–M12 (R$ 215 → R$ 45.380, soma das sobras). Sem impostos, encargos nem inadimplência. |
+
+## 12 — plan-b (17s) · página 12
+
+| Batida / tempo relativo | Fala sugerida (porquê) | Tela |
+|---|---|---|
+| plan-b.contingency / 0–17s | Se uma vaga não receber patrocínio, a família poderá contratar o acompanhamento ou utilizar somente a plataforma. Dez famílias com tutor já cobrem a estrutura no modelo projetado. Mas, pelo preço da tutoria, essa é uma contingência, não nossa principal estratégia de inclusão. | O mesmo diagrama do Plano A; só os pagadores mudam: Família com tutor R$ 754,55/mês, Família Plus · sem tutor R$ 39,90/mês (a família media), Cotas do Plano A tracejadas (o B pode ser parcial). 50 pontos, 10 em destaque: "10 famílias com tutor ou 37 famílias Plus cobrem a estrutura mensal" (antes de impostos e taxas; não é a operação inteira). Em rosa: "Preço de tutoria elevado · modelo de contingência". |
+
+## 13 — closing (10s) · página 13
 
 | Batida / tempo relativo | Fala sugerida (porquê) | Tela |
 |---|---|---|
@@ -103,5 +117,6 @@ Cada linha das tabelas abaixo é **um comando do operador**. A tela se monta em 
 
 - Ler as falas em voz alta e cronometrar com trocas, pausas e cliques. Ajustar se a organização determinar outro tempo (regulamento em Downloads).
 - Revisar cada linha com quem vai apresentar e confirmar as alegações. Gravar ensaio e cortar redundâncias.
-- Não avançar automaticamente entre batidas. Se houver atraso, o operador salta com número + Enter (1 a 12); não cortar critério inteiro.
+- Não avançar automaticamente entre batidas. Se houver atraso, o operador salta com número + Enter (1 a 13); não cortar critério inteiro.
+- Bloco financeiro: perguntas sobre impostos, fluxo mensal, cronograma ou o modelo B2B/B2C anterior vão para o modo defesa (painel 1, só depois do encerramento).
 - Fotos: só com autorização registrada em `src/config/equipe.js`; `?fotos=off` desliga todas.

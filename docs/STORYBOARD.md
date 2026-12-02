@@ -2,6 +2,8 @@
 
 Versão 0.1. Acompanha `ROTEIRO.md` e `AVALIACAO.md`. Direção de arte proposta, não arte final nem implementação testada.
 
+> **Financeiro v2.3 (01/12/2026):** as linhas `finance.*` da tabela abaixo foram trocadas pelas quatro batidas do bloco financeiro v2.3 (13 cenas, 16 comandos no total). Detalhes: `docs/FINANCEIRO.md` e `docs/IMPLEMENTACAO.md`.
+>
 > **V2 (30/11/2026):** este storyboard descreve a V1 (8 cenas, 19 batidas). A estrutura agora segue as 12 páginas do deck original — mapeamento, regras de composição e de animação em `docs/V2.md`; IDs e tempos em `ROTEIRO.md` v0.2. O contrato visual e técnico abaixo continua valendo.
 
 ## Contrato visual e técnico
@@ -33,10 +35,10 @@ Versão 0.1. Acompanha `ROTEIRO.md` e `AVALIACAO.md`. Direção de arte proposta
 | applicability.child | Dispositivo infantil grande, atividade claramente visível | Troca tutor → criança; reprodução local | crianca-atividade.mp4 |
 | applicability.mediate | Área de roteiro pedagógico e registro da sessão | Destaque pontual nos campos usados | tutor-registro.mp4 ou captura |
 | applicability.followup | Histórico/família, depois ciclo fechado com três perfis | Linha de conexão discreta; congelar no estado final | familia-acompanhamento.webp, tutor-historico.webp |
-| finance.learning | Evolução de 3 premissas, sem excesso de cards | Substituição em três passos curtos dentro da batida | finance.json |
-| finance.revenue | Diagrama de pagadores e acesso; B2B principal | Entrada de fluxos em sequência breve | finance.json |
-| finance.costs | Custo fixo em escala grande + linhas de variáveis e reserva | Destaque fixo/variável sem esconder custos | finance.json |
-| finance.cash | Gráfico 12 meses, zero marcado, premissas visíveis | Revelar barras/linha até saldo final; manter dados | fluxo-caixa.json reconciliado |
+| finance.planning *(v2.3)* | Meta de captação em dourado; barra proporcional da captação (bolsas lavanda, estrutura dourado, reserva menta, desenvolvimento marfim, legendas externas); faixa 1 tutor → 4 crianças | Número → barra cresce → destaque da mediação humana → unidade operacional (~2 s) | finance.json v2.3 |
+| risks.mitigation *(v2.3)* | Dez barras da matriz v1; R01 e R08 em dourado; respostas v2.3 à direita | Barras entram com o mesmo peso; as oito menores apagam; respostas entram (~1,5 s) | src/data/riscos.js |
+| plan-a.funding *(Plano A 02/12)* | Três colunas: Cota Angelim e Cota Floresta (mensais) → Caixa Cognita (protagonista dourado) → bolsas, estrutura, reserva e expansão; UFPA/UEPA tracejadas (estágio remunerado, proposta com repasse); 5 crianças/mês × 12 = 60 crianças + reserva acumulada M1–M12 (R$ 215 → R$ 45.380) | Cotas → caixa → destinos → universidades → ano 1 e gráfico (~2,7 s) | fluxo-plano-a.json |
+| plan-b.contingency *(v2.3)* | O MESMO diagrama do Plano A (caixa e destinos na mesma posição e tamanho); pagadores Família com tutor / Família Plus / Cotas do A (tracejado); 50 pontos com 10 em destaque; ressalva em rosa | Entra sobre o Plano A (o que é igual fica parado); só pagadores e faixa animam (~2 s) | finance.json v2.3 |
 | closing.purpose | Logo, assinatura, identidade amazônica discreta | Fade final e estado permanente | logo-cognita.svg, mascote.png |
 
 ## Cena piloto: applicability

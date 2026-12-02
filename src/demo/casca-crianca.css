@@ -174,5 +174,5 @@
 @keyframes casca-pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
 /* = Hub "trava sensorial", mas seguindo a decisão de movimento da keynote
-   (sistema ou ?motion=), marcada em <html data-motion> por src/main.js. */
+   (só com ?motion=off), marcada em <html data-motion> por src/main.js. */
 [data-motion="reduced"] .casca *, [data-motion="reduced"] .casca *::before, [data-motion="reduced"] .casca *::after { transition: none !important; animation: none !important; }

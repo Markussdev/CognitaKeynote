@@ -8,10 +8,13 @@ import * as comp from './concorrentes.js'
 
 const CONSTRUTORES = {
   'fin.fluxo': fin.fluxo,
-  'fin.saldo': fin.saldo,
-  'fin.custos': fin.custos,
-  'fin.equilibrio': fin.equilibrio,
-  'fin.cenarios': fin.cenarios,
+  'fin.cotas': fin.cotas,
+  'fin.tutor': fin.tutor,
+  'fin.sensibilidade': fin.sensibilidade,
+  'fin.planob': fin.planoB,
+  'fin.limites': fin.limites,
+  'fin.cronograma': fin.cronograma,
+  'fin.legado': fin.legado,
   'risk.matriz': risk.matriz,
   'risk.dependencias': risk.dependencias,
   'risk.operacao': risk.operacao,

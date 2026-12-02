@@ -50,3 +50,49 @@ test('sem placeholder nem ponte de transição no registro da V2', () => {
     assert.ok(cenas.includes(id), `pasta da cena ${id}`)
   }
 })
+
+// ── Últimos ajustes (30/11): anotação de Belém e síntese dos concorrentes ──
+import { anotacaoBelem, MAPA } from '../src/scenes/audience/partes.js'
+import { RESUMO_ALTERNATIVAS, elementosDoRecorte } from '../src/scenes/innovation/resumo.js'
+import { ALTERNATIVAS, POSICIONAMENTO } from '../src/data/concorrentes.js'
+
+// Contorno do Pará (unidades do mapa) → polígono, para ponto-no-polígono.
+function poligonoDoPara() {
+  return PARA.d.replace(/[MZ]/g, ' ').trim().split(/\s*L\s*/).map((p) => p.trim().split(',').map(Number))
+}
+function dentro([x, y], pol) {
+  let d = false
+  for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) {
+    const [xi, yi] = pol[i]; const [xj, yj] = pol[j]
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d
+  }
+  return d
+}
+
+test('Belém: ponto nas coordenadas reais (dentro do Pará) e rótulo inteiro FORA do contorno', () => {
+  const k = MAPA.h / PARA.h
+  const a = anotacaoBelem(k)
+  const pol = poligonoDoPara()
+  assert.ok(dentro([PARA.belem.x, PARA.belem.y], pol), 'ponto de Belém dentro do contorno')
+  assert.equal(a.ponto.x, PARA.belem.x * k)
+  // Caixa do rótulo "Belém" (24 px, ~80×32 px no palco), em unidades do mapa.
+  const x0 = a.rotulo.x, y0 = a.rotulo.y - 16, x1 = x0 + 80, y1 = y0 + 32
+  for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, (y0 + y1) / 2]]) {
+    assert.ok(!dentro([x / k, y / k], pol), `rótulo fora do contorno em (${x.toFixed(0)}, ${y.toFixed(0)})`)
+  }
+  // Dentro da coluna do Pará (contêiner do mapa começa 120 px dentro de uma coluna de 520).
+  assert.ok(120 + x1 <= 520, 'rótulo dentro da coluna')
+})
+
+test('concorrentes (V2): resumo só com méritos documentados; defesa continua com criarPosicionamento', () => {
+  for (const a of ALTERNATIVAS) {
+    const r = RESUMO_ALTERNATIVAS[a.nome]
+    assert.ok(r, `${a.nome} resumido`)
+    assert.ok(Number.isInteger(r.merito) && a.meritos[r.merito], `${a.nome}: mérito documentado`)
+  }
+  assert.equal(RESUMO_ALTERNATIVAS.Matific.enfase, 'Matemática adaptativa')
+  assert.deepEqual(elementosDoRecorte().map((e) => e.texto), [POSICIONAMENTO.eixos[0], POSICIONAMENTO.eixos[1], 'Mediação humana', POSICIONAMENTO.acesso])
+  const partes = readFileSync(new URL('../src/scenes/innovation/partes.js', import.meta.url), 'utf8')
+  assert.match(partes, /export function criarPosicionamento\(\)/)
+  assert.match(partes, /export function criarConcorrentes\(\)/)
+})

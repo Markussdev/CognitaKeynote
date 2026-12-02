@@ -1,8 +1,8 @@
-// Cena innovation (V2 · 20 s) — página 6: alternativas e recorte do
-// Cognita numa composição (innovation.position). As alternativas entram
-// primeiro, com seus méritos; o recorte do Cognita chega à parte, depois
-// do fio dourado, embaixo. Sem matriz SIM/NÃO, sem ranking, sem logos de
-// terceiros.
+// Cena innovation (V2 · 20 s) — página 6: síntese da pesquisa competitiva
+// numa composição (innovation.position). As alternativas entram primeiro,
+// com o mesmo peso; depois o recorte do Cognita: a marca e os quatro
+// elementos. Tudo na tela em ~1,7 s. Sem matriz SIM/NÃO, sem logos de
+// terceiros; a matriz completa fica no modo defesa.
 import './innovation.css'
 import { MOTION } from '../../engine/timeline.js'
 import { criarMarcador } from '../../components/marcador.js'
@@ -18,15 +18,19 @@ export default cenaUnica('innovation', 'innovation.position', () => {
 
   return {
     el: wrap,
-    animados: () => [marcador.el, c.hAlt, ...c.colunas, c.fio, c.hNosso, c.logo, ...c.itensRecorte, c.fonte],
+    animados: () => [marcador.el, c.hAlt, ...c.colunas, c.fonte, c.fio, c.hNosso, c.logo, ...c.itensRecorte, ...c.mais],
     entrada(tl) {
       tl.fromTo(marcador.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0)
+      // O que já existe, com o mesmo peso.
       entra(tl, c.hAlt, 0.05)
-      entra(tl, c.colunas, 0.15, { stagger: 0.2 })
-      entra(tl, c.fonte, 0.6)
-      tl.fromTo(c.fio, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: MOTION.easeInOut }, 0.9)
-      entra(tl, [c.hNosso, c.logo], 1.1, { stagger: 0.1 })
-      entra(tl, c.itensRecorte, 1.35, { stagger: 0.12 })
+      entra(tl, c.colunas, 0.12, { stagger: 0.15 })
+      entra(tl, c.fonte, 0.5)
+      // O nosso recorte: a marca e os quatro elementos.
+      tl.fromTo(c.fio, { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: MOTION.easeInOut }, 0.6)
+      entra(tl, c.hNosso, 0.75)
+      tl.fromTo(c.logo, { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 0.8)
+      entra(tl, c.itensRecorte, 1.0, { stagger: 0.12 })
+      tl.fromTo(c.mais, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, stagger: 0.12 }, 1.12)
     },
   }
 })

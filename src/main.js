@@ -23,8 +23,8 @@ if (missing.length) console.error('[keynote] assets ausentes:', missing)
 
 // Decisão única de movimento (JS e CSS leem a mesma). Ver engine/timeline.js.
 document.documentElement.dataset.motion = motionPrefs.reduced ? 'reduced' : 'full'
-if (motionPrefs.reduced && !motionPrefs.forced) {
-  console.info('[keynote] sistema pede movimento reduzido → modo estático. Use ?motion=on para animar.')
+if (motionPrefs.systemReduced && !motionPrefs.forced) {
+  console.info('[keynote] o sistema pede movimento reduzido; a keynote anima mesmo assim. Use ?motion=off para o modo estático.')
 }
 
 mountViewport(stage)

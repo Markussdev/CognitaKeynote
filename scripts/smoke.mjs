@@ -213,7 +213,7 @@ async function main() {
     const beats = await evaluate('window.__keynote.presenter.nav.beats.map((b) => b.beatId)')
     const esperadas = CATALOG.flatMap((s) => s.beats.map((b) => b.id))
     check(beats.length === esperadas.length && beats.join() === esperadas.join(), `palco com as ${esperadas.length} batidas do catálogo, na ordem (${beats.length})`)
-    check(await evaluate('window.__keynote.catalog.length') === 12, 'V2: 12 cenas (uma por página do deck)')
+    check(await evaluate('window.__keynote.catalog.length') === 13, 'V2 + financeiro v2.3: 13 cenas (uma por página)')
     check(await evaluate('window.__keynote.presenter.state.beatId') === 'intro.origin', 'sem hash abre em intro.origin')
     check(await evaluate('document.documentElement.dataset.motion') === 'full', '?motion=on força movimento completo')
     const fonts = await evaluate(`Promise.all([document.fonts.load('700 30px "Baloo 2"'), document.fonts.load('400 20px "Atkinson Hyperlegible"')]).then(() => [document.fonts.check('700 30px "Baloo 2"'), document.fonts.check('400 20px "Atkinson Hyperlegible"')])`)
@@ -285,7 +285,7 @@ async function main() {
 
     // ── 5. Cliques rápidos durante transições ──────────────────────────
     console.log('\n5. Comandos durante transições (interrupção)')
-    for (const [inicio, n] of [['intro.origin', 3], ['product.ecosystem', 4], ['applicability.know', 3], ['finance.model', 2], ['validation.listen', 3]]) {
+    for (const [inicio, n] of [['intro.origin', 3], ['product.ecosystem', 4], ['applicability.know', 3], ['finance.planning', 3], ['validation.listen', 3]]) {
       await dispatch({ type: 'goto', beatId: inicio })
       for (let k = 0; k < n; k += 1) { await dispatch({ type: 'next' }); await sleep(120) }
       await settle(); await waitIdle(); await sleep(80)
@@ -301,7 +301,7 @@ async function main() {
       await dispatch({ type: 'prev' }); await sleep(60)
       await confere(beats[i - 1], `voltar no meio da animação de ${id} → ${beats[i - 1]} íntegro`)
     }
-    for (const [a, b] of [['intro.origin', 'applicability.mediate'], ['applicability.adapt', 'applicability.learn'], ['applicability.mediate', 'applicability.know'], ['finance.model', 'cashflow.year1'], ['validation.listen', 'solution.overview'], ['costs.plan', 'problem.context']]) {
+    for (const [a, b] of [['intro.origin', 'applicability.mediate'], ['applicability.adapt', 'applicability.learn'], ['applicability.mediate', 'applicability.know'], ['finance.planning', 'plan-b.contingency'], ['plan-a.funding', 'risks.mitigation'], ['validation.listen', 'solution.overview'], ['plan-b.contingency', 'problem.context']]) {
       await dispatch({ type: 'goto', beatId: a })
       await dispatch({ type: 'next' }); await sleep(400)
       await dispatch({ type: 'goto', beatId: b }); await sleep(60)
@@ -344,9 +344,22 @@ async function main() {
     await key('3', 'Digit3', { vk: 51, text: '3' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
     check(await beatAtual() === 'validation.listen', '3 + Enter salta para a cena 3 (validation)')
     await key('1', 'Digit1', { vk: 49, text: '1' }); await key('1', 'Digit1', { vk: 49, text: '1' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
-    check(await beatAtual() === 'cashflow.year1', '1 1 + Enter salta para a cena 11 (dois dígitos: cashflow)')
+    check(await beatAtual() === 'plan-a.funding', '1 1 + Enter salta para a cena 11 (dois dígitos: Plano A)')
     await key('2', 'Digit2', { vk: 50, text: '2' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
     check(await beatAtual() === 'problem.context', '2 + Enter salta para a cena 2 (problem)')
+    await key('1', 'Digit1', { vk: 49, text: '1' }); await key('3', 'Digit3', { vk: 51, text: '3' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'closing.purpose', '1 3 + Enter salta para a cena 13 (encerramento)')
+    await key('9', 'Digit9', { vk: 57, text: '9' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'finance.planning', '9 + Enter salta para a cena 9 (planejamento financeiro)')
+    await key('1', 'Digit1', { vk: 49, text: '1' }); await key('2', 'Digit2', { vk: 50, text: '2' }); await key('Enter', 'Enter', { vk: 13 }); await sleep(250)
+    check(await beatAtual() === 'plan-b.contingency', '1 2 + Enter salta para a cena 12 (Plano B)')
+    // Plano A → Plano B: a cena nova entra SOBRE a anterior (o que é igual fica parado).
+    await dispatch({ type: 'goto', beatId: 'plan-a.funding' }); await sleep(300)
+    await dispatch({ type: 'next' }); await sleep(90)
+    const camadasAB = await evaluate(`[...document.querySelectorAll('.scene-layer')].map((l) => [l.dataset.scene, +getComputedStyle(l).opacity])`)
+    check(camadasAB.length === 2 && camadasAB[0][0] === 'plan-a' && camadasAB[0][1] === 1 && camadasAB[1][0] === 'plan-b' && camadasAB[1][1] < 1, `A → B sobreposta: Plano A inteiro por baixo durante a entrada (${JSON.stringify(camadasAB)})`)
+    await settle(); await waitIdle(); await sleep(150)
+    await confere('plan-b.contingency', 'A → B termina no estado de referência, só com a camada do Plano B')
     await key('Home', 'Home', { vk: 36 }); await sleep(250)
     check(await beatAtual() === 'intro.origin', 'Home vai ao início')
     await key('End', 'End', { vk: 35 }); await sleep(250)
@@ -358,14 +371,14 @@ async function main() {
 
     // ── 8. Reload com hash ─────────────────────────────────────────────
     console.log('\n8. Reload')
-    for (const id of ['problem.context', 'applicability.mediate', 'applicability.learn', 'cashflow.year1', 'audience.data']) {
+    for (const id of ['problem.context', 'applicability.mediate', 'applicability.learn', 'finance.planning', 'risks.mitigation', 'plan-a.funding', 'plan-b.contingency', 'audience.data']) {
       await navigate(`${BASE}#${id}`)
       await confere(id, `reload em #${id} reconstrói o mesmo estado`)
     }
 
     // ── 9. Escala / letterbox ──────────────────────────────────────────
     console.log('\n9. Escala do palco')
-    await dispatch({ type: 'goto', beatId: 'cashflow.year1' }); await sleep(200)
+    await dispatch({ type: 'goto', beatId: 'plan-a.funding' }); await sleep(200)
     for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768], [1280, 1024]]) {
       await viewport(w, h); await sleep(200)
       const r = await evaluate(`(() => { const b = document.getElementById('stage').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight } })()`)
@@ -426,9 +439,9 @@ async function main() {
     const waitDef = async () => { await evaluate('window.__keynote.defense.settle()'); await sleep(60) }
 
     await viewport(1920, 1080)
-    await navigate(`${BASE}#cashflow.year1`)
+    await navigate(`${BASE}#plan-b.contingency`)
     await tecla('d', 'KeyD', 68)
-    check(!(await evaluate('window.__keynote.defense.active')) && await beatAtual() === 'cashflow.year1', 'D no meio do pitch não faz nada (só no encerramento)')
+    check(!(await evaluate('window.__keynote.defense.active')) && await beatAtual() === 'plan-b.contingency', 'D no meio do pitch não faz nada (só no encerramento)')
     await key('End', 'End', { vk: 35 }); await sleep(300)
     const sigFim = await sig()
     check(sigFim === ref['closing.purpose'], 'encerramento íntegro antes da defesa')
@@ -439,7 +452,7 @@ async function main() {
     await shot('defesa-repouso')
     await tecla('1', 'Digit1', 49); await waitDef()
     check((await camada()).tela === 'fin.fluxo', '1 abre o painel Financeiro (1.1 fluxo de caixa)')
-    const todas = ['fin.fluxo', 'fin.saldo', 'fin.custos', 'fin.equilibrio', 'fin.cenarios', 'risk.matriz', 'risk.dependencias', 'risk.operacao', 'risk.demais', 'comp.alternativas', 'comp.matriz', 'comp.posicionamento', 'comp.fontes']
+    const todas = ['fin.fluxo', 'fin.cotas', 'fin.tutor', 'fin.sensibilidade', 'fin.planob', 'fin.limites', 'fin.cronograma', 'fin.legado', 'risk.matriz', 'risk.dependencias', 'risk.operacao', 'risk.demais', 'comp.alternativas', 'comp.matriz', 'comp.posicionamento', 'comp.fontes']
     for (let i = 0; i < todas.length; i += 1) {
       if (i > 0) { await sleep(200); await tecla('ArrowRight', 'ArrowRight', 39); await waitDef() }
       const c = await camada()
@@ -480,8 +493,8 @@ async function main() {
     check(!(await evaluate('window.__keynote.defense.active')) && cs.filhos === 0 && await beatAtual() === 'closing.purpose', 'D sai da defesa e volta ao encerramento')
     check(await sig() === sigFim, 'após sair: encerramento idêntico')
     await key('ArrowLeft', 'ArrowLeft', { vk: 37 }); await sleep(300)
-    check(await beatAtual() === 'cashflow.year1', 'teclado do pitch volta a funcionar ao sair (← vai para cashflow.year1)')
-    await confere('cashflow.year1', 'cashflow.year1 íntegro depois da defesa')
+    check(await beatAtual() === 'plan-b.contingency', 'teclado do pitch volta a funcionar ao sair (← vai para plan-b.contingency)')
+    await confere('plan-b.contingency', 'plan-b.contingency íntegro depois da defesa')
     await navigate(`${BASE}#closing.purpose`)
     check(!(await evaluate('window.__keynote.defense.active')), 'reload depois de sair não reabre a defesa')
     await navigate(`${BASE}&defesa=off#closing.purpose`)
@@ -517,7 +530,7 @@ async function main() {
     await abrirCentral()
     check(await ate('window.__controle.conectado'), 'central conecta ao palco (handshake hello → state)')
     check(await cev('window.__controle.remoto.pitch.beatId') === 'closing.purpose', 'central vê o pitch no encerramento')
-    await cev(`window.__controle.selecionar('fin.cenarios')`); await sleep(300)
+    await cev(`window.__controle.selecionar('fin.limites')`); await sleep(300)
     check(await defState() === '{"active":false,"live":null}', 'selecionar na central não muda o telão (defesa inativa)')
     await cev(`document.querySelector('[data-acao="entrar"]').click()`)
     check(await ate('window.__controle.remoto.defense.active') && await evaluate('window.__keynote.defense.active'), 'botão Entrar liga a defesa no palco')
@@ -527,7 +540,7 @@ async function main() {
     check(await cev(`document.querySelector('.ctl-tela.sel')?.dataset.tela`) === 'comp.matriz', 'a lista da central acompanha o painel da tela selecionada')
     await cev(`(() => { const i = document.querySelector('[data-ref="busca"]'); i.value = 'imposto'; i.dispatchEvent(new Event('input')) })()`); await sleep(150)
     const achados = await cev(`[...document.querySelectorAll('.ctl-lista [data-tela]')].map((n) => n.dataset.tela)`)
-    check(achados.includes('fin.cenarios') && (await camada()).filhos === 0, `busca "imposto" encontra fin.cenarios sem tocar o telão (${achados.join(', ')})`)
+    check(achados.includes('fin.limites') && (await camada()).filhos === 0, `busca "imposto" encontra fin.limites sem tocar o telão (${achados.join(', ')})`)
     await cev(`(() => { const i = document.querySelector('[data-ref="busca"]'); i.value = ''; i.dispatchEvent(new Event('input')) })()`)
     await cev(`window.__controle.selecionar('comp.matriz')`); await sleep(150)
     await cshot('central-selecao')
@@ -559,12 +572,12 @@ async function main() {
     check(await ate(`window.__controle.remoto.defense.active === false`) && !(await evaluate('window.__keynote.defense.active')), 'Sair pela central desliga a defesa')
     check(await beatAtual() === 'closing.purpose' && await sig() === sigFim, 'após sair pela central: pitch no encerramento, íntegro')
     // Fora do encerramento a central não consegue entrar.
-    await dispatch({ type: 'goto', beatId: 'cashflow.year1' }); await sleep(300)
-    check(await ate(`window.__controle.remoto.pitch.beatId === 'cashflow.year1'`), 'central acompanha a batida do pitch')
+    await dispatch({ type: 'goto', beatId: 'plan-a.funding' }); await sleep(300)
+    check(await ate(`window.__controle.remoto.pitch.beatId === 'plan-a.funding'`), 'central acompanha a batida do pitch')
     check(await cev(`document.querySelector('[data-acao="entrar"]').disabled`), 'Entrar desabilitado fora do encerramento')
     await cev(`window.__controle.enviar({ type: 'enter' }, 'teste')`); await sleep(500)
     check(!(await evaluate('window.__keynote.defense.active')), 'comando de entrar fora do encerramento é recusado pelo palco')
-    await confere('cashflow.year1', 'pitch intacto após a recusa')
+    await confere('plan-a.funding', 'pitch intacto após a recusa')
     await cshot('central-pitch')
     // Palco fechado: a central mostra a queda.
     await cdp.send('Page.navigate', { url: 'about:blank' }); await sleep(300)

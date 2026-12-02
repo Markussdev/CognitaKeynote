@@ -8,7 +8,11 @@
 | Abertura | 29/11/2026 | **`intro.origin`** (10 s) implementada para validação visual isolada. |
 | P3a | 29/11/2026 | **Modo defesa**: infraestrutura, central privada (`controle.html`) e três painéis (Financeiro, Riscos, Concorrentes; 13 telas). Pesquisa, Produto e Segurança reservados. |
 | **V2 · A** | 30/11/2026 | **Reestruturação V2** pelas 12 páginas do deck original (`docs/V2.md`): catálogo com 12 cenas e 265 s, ponte V1 → V2, Problemática da V1 movida para a cena `audience`, **nova Problemática** (`problem.context`, página 2). Checkpoint da V1: tag `v1-final` + `backups/keynote-v1-f1b2104-dist.zip`. |
+| **Fin v2.3** | 01/12/2026 | **Financeiro v2.3**: o bloco Modelo de negócio, Custos e Fluxo de caixa virou quatro cenas: Planejamento, Riscos, Plano A e Plano B. São **13 cenas e 16 comandos**, com os mesmos 265 s. A extração reproduzível da planilha v2.3 grava `finance.json` e `cronograma.json`. Os dados v2.2 ficam separados como histórico. Modo defesa: painel Financeiro com 8 telas v2.3. Ver a seção "Financeiro v2.3". |
+| **Plano A 02/12** | 02/12/2026 | **Página 11 na planilha do Plano A** (`Cognita_Hub_Fluxo_de_Caixa_Plano_A.xlsx`): cotas mensais Angelim/Floresta, bolsa de estágio remunerado de R$ 400 por 12 h, 60 crianças no ano, reserva acumulada R$ 215 → R$ 45.380. UFPA · UEPA "proposta · com repasse financeiro" nos slides 10–12. Tela 1.1 da defesa no mesmo modelo. As páginas 9 e 12 seguem na v2.3, divergência aberta. Ver "Plano A de 02/12". |
 | **V2 · B** | 30/11/2026 | **V2 completa**: as 12 cenas definitivas (15 comandos), sem placeholder; texto reduzido; configuração central da equipe e das fotos (`src/config/equipe.js`); moldura institucional; contorno do Pará (IBGE); checagem de legibilidade no smoke para todas as cenas; capturas em `backups/keynote-v2-capturas.pdf` e `backups/keynote-v2-visao-geral.png`. |
+
+**Financeiro v2.3 (01/12).** Ver a seção "Financeiro v2.3" abaixo e `docs/FINANCEIRO.md`. A seção "Cena Viabilidade financeira (60 s)" é histórico da V1.
 
 **V2 completa.** Plano, mapa das 12 cenas, regras de ritmo e de direção visual, configuração e pendências: `docs/V2.md`. Falas e tempos: `ROTEIRO.md` v0.3. As seções "Decisões visuais (P1a/P2)", "Cena Validação", "Cena Problema da V1" e a tabela da demo abaixo descrevem a V1 e ficam como histórico; o que vale para a V2 está em `docs/V2.md`.
 
@@ -22,7 +26,7 @@ src/engine/
   viewport.js           escala min(w/1920, h/1080), letterbox, centerInStage()
   navigation.js         modelo PURO de navegação + bindKeyboard()
   presenter.js          fonte única de verdade {sceneId, beatId}; monta/desmonta cenas
-  timeline.js           GSAP, tokens de movimento, decisão de movimento (sistema / ?motion=)
+  timeline.js           GSAP, tokens de movimento, decisão de movimento (anima sempre; ?motion=off)
 src/data/               DADOS PUROS (sem DOM) — reutilizáveis no modo defesa
   finance.js            lê finance.json; deriva 17,94 / equilíbrio / marcos; formata pt-BR
   validacao.js          evidências da Validação (datas, durações, recortes, status, fotos)
@@ -93,7 +97,7 @@ tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hu
 
 ### Parâmetros de URL
 
-- `?motion=on` / `?motion=off`: anima sempre / estático. O padrão segue o sistema. **O notebook do pitch está com "Efeitos de animação" do Windows desligados**, então sem parâmetro a keynote roda estática. O `iniciar-keynote.cmd` usa `?motion=on`.
+- `?motion=off`: modo estático. **Padrão desde 02/12/2026: anima sempre**, mesmo com prefers-reduced-motion ligado no sistema (decisão do Marcus). O notebook do pitch está com "Efeitos de animação" do Windows desligados, o que antes deixava a keynote estática sem parâmetro. `?motion=on` continua aceito, mas é redundante.
 - `?fotos=off`: troca as fotos da Validação pela composição textual equivalente (contingência se a autorização de imagem não vier).
 - `?debug`: HUD com a batida e o modo de movimento.
 - `?defesa=off`: desliga o modo defesa (D não faz nada; a central mostra "desligada").
@@ -132,7 +136,7 @@ tests/                  node:test: navegação, catálogo × ROTEIRO, demo × Hu
 
 Fotos: autorização **pendente** em todas (registrada em `src/data/validacao.js` e no `ASSETS.md`). Com `?fotos=off` ou sem o arquivo, a moldura vira texto com as mesmas informações. O teste de fumaça cobre esse modo.
 
-## Cena Viabilidade financeira (60 s)
+## Cena Viabilidade financeira (60 s) — histórico V1/V2, substituída pela v2.3
 
 Todos os números vêm de `finance.json` via `src/data/finance.js`. Nada é digitado no CSS ou na timeline (FINANCEIRO.md §Implementação).
 
@@ -144,6 +148,64 @@ Todos os números vêm de `finance.json` via `src/data/finance.js`. Nada é digi
 | `finance.cash` | "Saldo acumulado projetado · 12 meses". Barras = `accumulatedBalance`, com os negativos (M1–M3) **abaixo da linha R$ 0**. Linha separada "Resultado do mês" = `monthlyResult` (M3, primeiro positivo, circulado). Marcos: −R$ 986,55 (M2, menor saldo, capital de giro mínimo no modelo) · +R$ 50,17 (M4, saldo acumulado fica positivo) · R$ 23.443,19 (M12, após a reserva) + R$ 2.714,42 separados como reserva. Legenda permanente com as premissas, "tutoria fora do caixa" e "M12: 6 escolas e 120 famílias são metas, não clientes" | `months[]`, `annual.reserve` |
 
 Escala do gráfico: linear de −R$ 2.500 a R$ 25.000, sem eixo quebrado. As barras negativas são pequenas porque o déficit é pequeno diante do saldo final, e isso é verdade. Os valores aparecem escritos ao lado.
+
+## Financeiro v2.3 (70 s) — `finance.planning`, `risks.mitigation`, `plan-a.funding`, `plan-b.contingency`
+
+Pedido de 01/12/2026: trocar só o bloco financeiro, preservando as outras cenas, o encerramento e a arquitetura.
+
+**Dados**
+
+- `scripts/extrair-financeiro.mjs` lê a planilha v2.3 com um leitor de OOXML próprio (`scripts/lib/ooxml.mjs`: zip + XML, **sem dependências**). Grava `src/scenes/finance/finance.json` e `src/data/cronograma.json`.
+- Cada valor é **recalculado a partir das premissas**; uma diferença acima de meio centavo aborta a extração. `--verificar` só confere.
+- O JSON v2.2 virou `finance-v22-legado.json` (módulo `src/data/finance-legado.js`), usado apenas na tela de defesa `fin.legado`.
+- `src/data/finance.js` expõe a v2.3: `META`, `COTAS`, `COMPOSICAO`, `TAXA`, `BOLSAS`, `UNIDADE`, `FLUXO_A`, `PLANO_B` e os formatadores.
+- O aviso "Sem impostos e sem taxas de pagamento" é uma constante única.
+
+**Cenas (todas em `src/scenes/finance/`)**
+
+| Página | Cena · batida | Arquivo | Composição | Entrada |
+|---:|---|---|---|---|
+| 9 | `finance` · `finance.planning` | `index.js` | Meta R$ 452.727,73 + barra proporcional (bolsas/estrutura/reserva/desenvolvimento, legendas externas com guias em degrau) + "Mediação humana · 95% do custo direto" + unidade 1 tutor → 4 crianças + 12 integrais e 1 meia bolsa | ~2 s: número → barra → mediação → unidade |
+| 10 | `risks` · `risks.mitigation` | `riscos.js` | Dez barras da matriz v1; as oito menores apagam; respostas v2.3 a R01 e R08 | ~1,5 s |
+| 11 | `plan-a` · `plan-a.funding` | `plano-a.js` | Diagrama (cotas → Caixa Cognita → destinos; UFPA/UEPA tracejadas) + meta 12+2+1 = 50 crianças + reserva acumulada M1–M12 | ~2,7 s: cotas → caixa → destinos → universidades → meta e gráfico |
+| 12 | `plan-b` · `plan-b.contingency` | `plano-b.js` | O MESMO diagrama; só os pagadores mudam; 50 pontos (10 em destaque) + ressalva em rosa | ~2 s |
+
+- `diagrama.js` é o componente compartilhado pelos Planos A e B:
+  - geometria fixa do caixa, dos destinos e da universidade;
+  - os mesmos textos nos dois planos;
+  - nenhum valor agregado do Plano A nos destinos.
+- `geometria.js` guarda as contas puras (barra, guias e gráfico), testadas sem DOM.
+- `partes.js` monta as composições.
+- `legado-v22.js` é o antigo gráfico de saldo, só na defesa.
+
+**Transição A → B**
+
+- Com `transicao: 'sobreposta'` no módulo da cena, o presenter faz a camada nova surgir **sobre** a anterior, que fica inteira por baixo.
+- O que as duas têm em comum (caixa, destinos, universidades) fica parado: parece uma substituição dos pagadores.
+- Só vale no avanço normal, opt-in por cena. As outras transições do deck continuam com o crossfade de antes.
+- No Plano B, caixa e destinos nem entram na lista de animados.
+
+**Saltos:** número + Enter de 1 a 13. O painel da central da defesa não lista cenas, então não precisou mudar.
+
+## Plano A de 02/12 (página 11) — `plan-a.funding`
+
+Pedido de 02/12/2026: bolsa dos tutores R$ 400/mês por 12 h semanais, universidades com estágio remunerado e repasse financeiro, reserva acumulada R$ 45.380 em 12 meses (R$ 215 no primeiro). Os números vêm de uma planilha nova, que muda o Plano A inteiro. Por decisão do Marcus, **só a página 11 foi refeita**; as páginas 9 e 12 continuam na v2.3 até a migração. A parceria segue como **proposta**.
+
+**Dados**
+
+- `scripts/extrair-financeiro.mjs` também lê `docs/fontes/Cognita_Hub_Fluxo_de_Caixa_Plano_A.xlsx` (`--plano-a`) e grava `src/scenes/finance/fluxo-plano-a.json`.
+- A extração recalcula, mês a mês: ingressos e saídas do ciclo, crianças ativas, tutores (⌈ativas ÷ 6⌉), Angelim, entradas, bolsas, site, sobra e caixa acumulado. Confere também os totais do topo e a linha "12 meses".
+- O leitor OOXML passou a aceitar tags com prefixo de namespace (`<x:c>`), porque a planilha nova foi gerada pelo Open XML SDK e não pelo Excel.
+- `src/data/plano-a.js` expõe `PREMISSAS_A`, `MESES_A`, `TOTAIS_A`, `COTAS_A`, `HORAS_SEMANAIS_A` (6 × 1 sessão × 2 h = 12), `UNIVERSIDADES` e `AVISO_A`.
+
+**Página 11**
+
+- O diagrama aceita duas entradas, centradas na coluna, e destinos por plano. O A usa `DESTINOS_A`: bolsas R$ 400 · 12 h, site R$ 385, reserva e expansão. O B segue com os destinos da v2.3, então na passagem A → B os textos dos destinos mudam.
+- O texto das universidades é único (`UNIVERSIDADES`), nos dois planos e no R01 da página 10.
+- Ícones novos de árvore: `arvore` (Angelim) e `floresta`.
+- Faixa: "5 crianças por mês × 12 meses = 60 crianças · R$ 70.000 em cotas no ano", com "ciclo de 6 meses · até 30 crianças ao mesmo tempo · 5 tutores".
+- Gráfico: reserva acumulada proporcional ao M12, com piso visual de 4 px para o M1 (R$ 215 daria 0,7 px).
+- Defesa 1.1: fluxo mês a mês da planilha nova. As telas 1.2–1.5 ganharam um aviso só na central ("⚠ Modelo v2.3…"). Na 1.6, a provisão operacional aparece como v2.3.
 
 ## Decisões visuais (P2)
 
@@ -285,13 +347,16 @@ src/data/riscos.js       matriz de riscos (planilha), puro
 
 | Código | ID | Conteúdo | Fonte dos números |
 |---|---|---|---|
-| 1.1 | `fin.fluxo` | Tabela M1–M12 + Ano: escolas, famílias, receita, gateway, imposto, fixos, reserva, resultado, saldo; marcos M3/M4 e déficit de M2 | finance.json |
-| 1.2 | `fin.saldo` | Gráfico de saldo do pitch no estado final (reuso de `criarCaixa`) | finance.json |
-| 1.3 | `fin.custos` | Fixos itemizados (Supabase, Vercel, Resend, domínio, provisão) com barras proporcionais; variáveis; tutoria fora do caixa | finance.json |
-| 1.4 | `fin.equilibrio` | 39 famílias ou 4 escolas com a conta (custo fixo ÷ margem); marcos M2/M3/M4 | finance.json, `margemPorCobranca` |
-| 1.5 | `fin.cenarios` | 6% × 15,5%: saldo final, reserva, mês de saldo positivo, equilíbrio | finance.json (`sensitivityIllustrative`) |
+| 1.1 | `fin.fluxo` | Plano A, M1–M12 + Ano: crianças, tutores equivalentes, entrada das cotas, bolsas, estrutura, saída, sobra, reserva, desenvolvimento, reserva acumulada | finance.json v2.3 (`fluxoA`) |
+| 1.2 | `fin.cotas` | Preço das cotas (custo direto + 20%), meta do ano 1 (12+2+1, R$ 452.727,73) e destino da taxa (reserva e desenvolvimento) | `cotas`, `meta`, `destinoDaTaxa` |
+| 1.3 | `fin.tutor` | Bolsa, carga, sessões, R$ 600 e R$ 69,23/h; 13 tutores (12 + meia bolsa); folha R$ 30.000/mês; R$ 754,55 por criança; 95% do custo direto | `premissas`, `custoPorCriancaMes` |
+| 1.4 | `fin.sensibilidade` | Bolsa atual × metade × piso do magistério: total a captar, Cota Turma, por criança | `sensibilidade` |
+| 1.5 | `fin.planob` | Preços do Plano B, equilíbrio (10 com tutor ou 37 Plus), simulação com 50 famílias, ressalva | `planoB` |
+| 1.6 | `fin.limites` | Limitações tributárias (sem imposto/taxas; Anexo III × V; MEI; gateway; encargos não modelados) e operacionais (patrocínio a captar, universidades propostas, hipótese das 50 crianças desde o M1, provisão estimada, câmbio, 2 h a validar) | Declaração de Escopo v2.3 |
+| 1.7 | `fin.cronograma` | Calendário da equipe em três trilhas (produto, gestão, pesquisa e desafio) + calendário escolar | `cronograma.json` |
+| 1.8 | `fin.legado` | **Histórico v2.2** (B2B/B2C sem tutoria própria): gráfico de saldo da antiga cena `cashflow.year1`, com a faixa "não é o modelo vigente" | `finance-v22-legado.json` |
 | 2.1 | `risk.matriz` | Os dez riscos por risco inerente (impacto × probabilidade, trilho de 1 a 100) | matriz de riscos v1.xlsx |
-| 2.2 | `risk.dependencias` | R01 e R08: descrição integral, se acontecer, para reduzir, como acompanhar | idem, aba Plano de Ação |
+| 2.2 | `risk.dependencias` | R01 e R08: descrição integral, **resposta proposta na v2.3**, plano de ação da matriz e como acompanhar (índices preservados, sem risco residual) | idem, aba Plano de Ação + Escopo v2.3 §12–§14 |
 | 2.3 | `risk.operacao` | R04, R06 e R07 (impacto muito alto): medidas | idem |
 | 2.4 | `risk.demais` | R02, R03, R05, R09 e R10: uma medida cada | idem |
 | 4.1 | `comp.alternativas` | Jade, Matific, Otsimo, Khan Kids e tutoria: tipo e capacidades documentadas | CONCORRENTES.md §2 |
@@ -342,9 +407,23 @@ src/data/riscos.js       matriz de riscos (planilha), puro
 | 16 | STORYBOARD (`problem.scope`: "dados.json com fonte e ano") | O formato sugerido era JSON | Ficou em `src/data/problema.js` (módulo puro, com fonte, URL e status), no mesmo padrão de `validacao.js` |
 | 17 | ASSETS.md ("matriz de riscos faltando") × disco | A planilha existe em Downloads, fora do workspace | Lida localmente e transcrita em `src/data/riscos.js` com a fonte; a planilha não foi copiada para a keynote |
 | 18 | FINANCEIRO.md (R03 "serviços gratuitos", R09 "adequação de atividades") × planilha | O FINANCEIRO resume os rótulos; a planilha tem a descrição completa | Telas usam a descrição da planilha quando há espaço e sínteses curtas (`rotulo`) na matriz. Níveis idênticos, conferidos em teste |
+| 20 | Planilha v2.3, abas "Fluxo 12 meses" e "Fluxo de caixa" | Células com `LET` (imposto, reserva, resultado e saldo) estão gravadas como **zero** em cache | Os cenários B2B/B2C antigos vêm do JSON v2.2, rotulados como histórico. As abas do Plano A e B não usam `LET` e reconciliam |
+| 21 | Planilha v2.3 × v2.2 | Estrutura mensal de R$ 1.439,43 (mobile ligado) × R$ 1.384,88 (só web) | A v2.3 vale para o pitch; a v2.2 fica só no histórico |
+| 22 | Escopo v2.3 §2 × §6.3/§13 | O B2B aparece como "principal motor de receita" e o patrocínio como "principal fonte do ano 1" | Segui o §13: as cotas são o Plano A |
+| 23 | Escopo v2.3 §12 | "R$ 720/mês por criança, já com a taxa" é a Cota Criança mensal, enquanto o custo por criança com tudo é R$ 754,55 | Os dois aparecem com o rótulo certo (defesa 1.2 e 1.3) |
+| 24 | Calendário | Grafia: "Ruak", "VIagem para Brasilia", "Analise" | Corrigida na extração e registrada em `cronograma.json` (`correcoesDeGrafia`) |
+| 25 | Duas cópias da Declaração v2.3 em Downloads | `…v2.3.docx` (18:11) e `…v2.3 (1).docx` (18:33) diferem | Usei a `(1)`, a mais recente e a indicada no pedido |
+| 26 | Planilha do Plano A × v2.3 (páginas 9 e 12) | Bolsa R$ 400 × R$ 2.400; 6 × 4 crianças por tutor; cotas mensais Angelim/Floresta × anuais Criança/Turma/Mantenedora; R$ 70.000 × R$ 452.727,73. A nota da página 12 ("mesmo custo por criança do Plano A") deixa de bater | Página 11 e tela 1.1 no modelo novo; 9, 12 e telas 1.2–1.5 na v2.3, com aviso na central. **Aberta:** a planilha nova não tem taxa Cognita nem Plano B |
+| 27 | Planilha do Plano A, Premissas!B13–B14 | Floresta = 4 tutores × 6 crianças = 24, mas a capacidade anunciada é de 20 | No palco, a Floresta aparece só com "4 tutores"; a capacidade fica no FINANCEIRO.md |
+| 28 | Planilha do Plano A × pedido | A planilha não tem horas; as 12 h semanais vêm do pedido | `HORAS_SEMANAIS_A` = 6 crianças × 1 sessão × 2 h (formato da v2.3) = 12; o teste confere |
+| 29 | ROTEIRO, fala da página 11 | A fala ainda descreve as cotas da v2.3 (criança, turma, estrutura; universidades "não como financiadoras") | Marcada "a revisar" no ROTEIRO e no FINANCEIRO; o texto da fala é decisão da equipe |
 | 19 | CLAUDE.md §9 ("retorno à tela final") × closing ainda placeholder | O repouso da defesa mostra o encerramento atual | Hoje aparece o placeholder "Cena em construção". Quando o closing for implementado, o repouso passa a mostrá-lo sem mudar nada na defesa |
 
 ## Testes executados
+
+- **Plano A de 02/12 (02/12/2026):** `npm test` 123/123 (eram 115; novo `tests/plano-a.test.mjs` com 8 testes e o teste da página 11 reescrito); `npm run build` ok; `npm run smoke` 322 ok, 0 falhas (legibilidade da página 11 nova, A → B sobreposta, telas da defesa, zero requisições externas); `npm run extrair:financeiro -- --verificar` ok. Capturas conferidas: páginas 10, 11 e 12; telas 1.1, 1.6 e 2.2.
+
+- **Financeiro v2.3 (01/12/2026):** ver o registro desta rodada no fim da seção.
 
 - **V2 · B (30/11/2026):**
   - `npm test` passou nos **89 testes**. Novos ou revistos:
@@ -437,6 +516,44 @@ src/data/riscos.js       matriz de riscos (planilha), puro
   A assinatura mais estrita encontrou um resíduo invisível na Aplicabilidade: o ponteiro e o círculo de toque ficavam ocultos, mas fora da origem. Foi corrigido no `apply`, sem mudança visual.
 - Comparação de pixels da Aplicabilidade antes e depois do P1a: idêntica (diferença máxima 0).
 
+- **Financeiro v2.3 (01/12/2026):**
+  - **Antes:** `npm test` passou nos **91 testes** (baseline registrado antes de mexer).
+  - **Depois:** `npm test` passou nos **115 testes**. Novos ou revistos:
+    - reconciliação da captação anual;
+    - crianças e tutores (12 + 2 + 1 = 50; 13 tutores);
+    - meia bolsa;
+    - taxa sobre o custo direto (1/6 da captação, não 20%);
+    - divisão reserva/desenvolvimento;
+    - série mensal do Plano A;
+    - sensibilidade da bolsa;
+    - equilíbrio do Plano B (10 e 37);
+    - ordem das 13 cenas, 16 batidas e 265 s;
+    - IDs não financeiros preservados;
+    - navegação reversa;
+    - salto por cena e teclado (1 1, 1 3, 9 + Enter);
+    - replay nas cenas de uma batida;
+    - encerramento como última batida;
+    - 8 telas financeiras da defesa e telas antigas salvas que não voltam;
+    - cronograma (datas, trilhas, agrupamento);
+    - geometria da barra (escala única, guias que não se cruzam);
+    - textos obrigatórios do palco;
+    - nenhum `R$ <número>` digitado nos componentes;
+    - Plano A e Plano B com o mesmo componente.
+  - Testes v2.2 mantidos em `finance-legado.test.mjs`.
+  - `npm run extrair:financeiro -- --verificar`: JSON em dia com a planilha.
+  - `npm run build`: ok.
+  - `npm run smoke`: **322 checagens, 0 falhas**, no build servido localmente. Inclui:
+    - seção 2b de legibilidade nas quatro cenas novas;
+    - avanço, volta, rajadas e saltos no meio das animações (Planejamento → Plano B, Plano A → Riscos);
+    - replay e reload em `#finance.planning`, `#risks.mitigation`, `#plan-a.funding` e `#plan-b.contingency`;
+    - transição A → B sobreposta: Plano A inteiro por baixo durante a entrada e só a camada do B no fim;
+    - 1280×720;
+    - modo estático;
+    - as 8 telas financeiras e as de riscos na defesa (nada fora do palco, nenhum texto sobreposto);
+    - busca "imposto" na central;
+    - zero requisições fora de 127.0.0.1.
+  - Capturas 1920×1080 das quatro cenas e das telas de defesa conferidas visualmente; nelas foram corrigidos estouro de texto no Plano B, rodapés com três linhas e uma colisão de classe CSS (`.dev`).
+
 Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows em 125/150%, tela estendida, passador físico, modo avião com cache frio na máquina do evento e leitura a 5–8 m.
 
 ## Limitações conhecidas
@@ -448,7 +565,11 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
 - Produto: o tablet cobre parte do card "Dificuldades e preferências" do painel do tutor. É escolha de composição; o card aparece inteiro logo em seguida, na Aplicabilidade.
 - Refinamento artístico de Modelo de negócio, Validação e das cenas do P2 fica para a segunda rodada de direção de arte, cena a cena.
 - Validação: sem foto da apresentação presencial na Ruaké e sem foto do Mundo SENAI (composição textual).
-- Financeiro: riscos (R01/R08), sensibilidade de 15,5% e avisos do JSON ficaram de fora do pitch, conforme o FINANCEIRO.md ("reservar detalhamento para arguição"). Estão prontos nos dados para a defesa.
+- Financeiro v2.3:
+  - O fluxo da planilha supõe as 50 crianças ativas desde o M1.
+  - Impostos e taxas de pagamento não estão no modelo; isso aparece como ressalva nos slides e na tela 1.6.
+  - `backups/keynote-v2-capturas.pdf` e `keynote-v2-visao-geral.png` ainda mostram o financeiro antigo: regenerar.
+  - A planilha está copiada em `docs/fontes/`; o calendário, não (a extração aceita `--calendario <caminho>`).
 
 ## Para validar com o humano
 
@@ -458,7 +579,7 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
 4. **Aprendizados em síntese** ("Pessoa antes do diagnóstico", "O adulto faz parte do processo") e "Antes: atividades relativamente padronizadas" como representação justa do registro da Ruaké.
 5. **Financeiro:** a capacidade Starter 20 / Growth 50 deve entrar no JSON. O tutor como "Tutoria de uma turma · proposta" e o rótulo "Escola ou clínica" estão de acordo com a equipe?
 6. **Tamanho dos rótulos** de premissa (21–25 px) no projetor real.
-7. Os pontos do P0 ainda abertos: `?motion=on` como padrão, ação "Mais difícil", nome "Lia".
+7. Os pontos do P0 ainda abertos: ação "Mais difícil", nome "Lia". (`?motion=on` como padrão: resolvido em 02/12/2026, a keynote anima sempre.)
 8. **Problema:**
    - Trocar a ilustração de "barreiras" do ROTEIRO pelas matrículas do FONTES está de acordo?
    - Conferir 13.413 (5–9 no Pará) no SIDRA. Se confirmado, ele substitui ou complementa os 91 mil.
@@ -468,6 +589,10 @@ Ainda **não** testado e exigindo teste manual: projetor real, escala do Windows
    - Os três méritos de cada alternativa e os três eixos estão como a equipe quer falar?
    - "Tutoria particular" ou só "Tutoria"?
 10. **Produto:** os rótulos "planeja e medeia / aprende / acompanha", a sobreposição do tablet sobre o painel e o tempo da passagem para a Aplicabilidade (~0,4 s depois do clique).
+12. **Financeiro v2.3:**
+    - Os rótulos das respostas a R01 ("Bolsa própria paga pelo Cognita + tutores captados com universidades") e R08 ("Vários patrocinadores, em cotas + Plano B: famílias pagam") estão como a equipe quer?
+    - 8 s bastam para a página de riscos?
+    - Commitar `docs/fontes/Fluxo_de_caixa_Cognita_Hub_v2.3.xlsx` ou deixá-lo fora do repositório?
 11. **Modo defesa:**
     - D só no encerramento e ligado por padrão (`?defesa=off` desliga): de acordo? A organização permite material extra na arguição?
     - As sínteses dos riscos (`rotulo`, `medidas`) representam bem a aba Plano de Ação?

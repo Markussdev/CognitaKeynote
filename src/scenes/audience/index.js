@@ -35,7 +35,7 @@ export default cenaUnica('audience', 'audience.data', () => {
     animados: () => [
       marcador.el, c.regua1, c.regua2,
       c.kA, c.numA, c.descA, c.matriz, ...c.pontosOn, c.capA, c.fonteA,
-      c.kB, c.numB, c.descB, c.mapa, c.belem, c.belemLbl, c.fonteB,
+      c.kB, c.numB, c.descB, c.mapa, c.belem, c.belemGuia, c.belemLbl, c.fonteB,
       c.kC, c.numC, c.descC, c.col0, c.col1, c.ano0, c.ano1, c.fonteC,
       c.rio, c.mascote, c.idTxt, c.publica,
     ],
@@ -60,7 +60,8 @@ export default cenaUnica('audience', 'audience.data', () => {
       tl.fromTo(c.mapaPath, { strokeDasharray: comprimento, strokeDashoffset: comprimento, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.6)
       tl.to(c.mapaPath, { fillOpacity: 1, duration: 0.4 }, 1.3)
       tl.fromTo(c.belem, { autoAlpha: 0, scale: 0.2, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 1.4)
-      entra(tl, [c.belemLbl, c.fonteB], 1.5, { stagger: 0.06 })
+      tl.fromTo(c.belemGuia, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 1.55)
+      entra(tl, [c.belemLbl, c.fonteB], 1.6, { stagger: 0.06 })
 
       // C · rede estadual: as colunas crescem na mesma escala.
       entra(tl, [c.kC, c.numC], 0.65, { stagger: 0.06 })

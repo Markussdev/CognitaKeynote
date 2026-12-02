@@ -12,6 +12,9 @@
 // Riscos, 2017). Os nomes de autores do modelo da planilha não entram.
 // Puro (sem DOM): usado pelo modo defesa e pelos testes.
 
+import { preco } from './finance.js'
+import { PREMISSAS_A, UNIVERSIDADES } from './plano-a.js'
+
 export const FONTE_RISCOS = 'matriz de riscos v1.xlsx · abas Riscos Macroprocesso e Plano de Ação'
 export const ESCALA_FONTE = 'Escalas adaptadas do Roteiro de Auditoria de Gestão de Riscos (TCU, 2017)'
 export const AVISO_RISCOS = 'Avaliações preliminares da equipe, não probabilidades percentuais'
@@ -142,4 +145,28 @@ export const RISCOS_POR_NIVEL = [...RISCOS].sort((a, b) => b.nivel - a.nivel)
 // dependências"); R04, R06 e R07 têm impacto 10 (muito alto).
 export const DEPENDENCIAS = ['R01', 'R08'].map(riscoPorId)
 export const IMPACTO_MAXIMO = RISCOS.filter((r) => r.impacto === 10)
+
+// Respostas propostas na v2.3 aos dois maiores índices (Declaração de Escopo
+// v2.3, §12–§14; slide 10 e modo defesa). Bolsa, cotas e o status das
+// universidades seguem o Plano A da página 11 (src/data/plano-a.js):
+// estágio remunerado com repasse financeiro, ainda proposta. NÃO alteram a matriz: os índices
+// acima são os inerentes, históricos (matriz v1). Não há nota de risco
+// residual nem o risco é dado como resolvido. O plano de ação original
+// (`medidas`) continua valendo.
+export const RESPOSTAS_V23 = {
+  R01: {
+    risco: 'Depender de voluntários ou parceiros',
+    resposta: 'Bolsa própria paga pelo Cognita',
+    complemento: 'tutores captados com universidades',
+    status: `UFPA e UEPA: ${UNIVERSIDADES.status}`,
+    detalhe: `O tutor recebe bolsa de estágio remunerado (${preco(PREMISSAS_A.bolsaMensal)}/mês) do caixa Cognita, financiada pelas cotas; as universidades entram com os estudantes estagiários e a supervisão de um professor orientador. Estágio com repasse financeiro: proposta, ainda não formalizada.`,
+  },
+  R08: {
+    risco: 'Depender de um único parceiro ou financiador',
+    resposta: 'Vários patrocinadores, em cotas',
+    complemento: 'Plano B: famílias pagam',
+    status: 'Patrocínios a captar · Plano B é contingência',
+    detalhe: 'O Plano A é dividido em cotas mensais (Angelim e Floresta) vendidas a empresas diferentes; se uma vaga ficar sem cota, a família pode contratar o acompanhamento ou usar só a plataforma (Plano B, parcial).',
+  },
+}
 export const DEMAIS = RISCOS_POR_NIVEL.filter((r) => !DEPENDENCIAS.includes(r) && !IMPACTO_MAXIMO.includes(r))

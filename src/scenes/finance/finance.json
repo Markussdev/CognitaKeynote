@@ -1,252 +1,402 @@
 {
-  "status": "conditional_projection_not_actual",
-  "source": {
-    "workbook": "Fluxo de caixa — Cognita Hub (1).xlsx",
-    "sheet": "Fluxo 12 meses",
-    "range": "B14:M26",
-    "assumptions": "Premissas!A2:C32"
+  "versao": "2.3",
+  "status": "projecao_condicional_nao_contratada",
+  "fonte": {
+    "planilha": "Fluxo_de_caixa_Cognita_Hub_v2.3.xlsx",
+    "escopo": "Declaracao_de_Escopo_Cognita_Hub_v2.3 (1).docx",
+    "intervalos": {
+      "premissas": "Premissas!B36:B51",
+      "cotas": "'Plano A - Cotas'!D13:G15",
+      "meta": "'Plano A - Cotas'!C20:G23",
+      "custoPorCrianca": "'Plano A - Cotas'!C26:C27",
+      "reservaDesenvolvimento": "'Plano A - Cotas'!C31:D33",
+      "sensibilidade": "'Plano A - Cotas'!C37:G39",
+      "fluxo": "'Plano A - Fluxo ano 1'!B6:L17",
+      "fluxoTotais": "'Plano A - Fluxo ano 1'!E18:L18",
+      "planoBPrecos": "'Plano B - Famílias'!D6:F7",
+      "planoBSimulacao": "'Plano B - Famílias'!C12:D20",
+      "planoBEquilibrio": "'Plano B - Famílias'!C25:D26"
+    },
+    "geradoPor": "scripts/extrair-financeiro.mjs"
   },
-  "assumptions": {
-    "familyMonthlyPrice": 39.9,
-    "schoolStarterMonthlyPrice": 399,
-    "schoolGrowthMonthlyPrice": 699,
-    "initialFamilies": 10,
-    "netNewFamiliesPerMonth": 10,
-    "initialSchools": 1,
-    "newSchoolEveryMonths": 2,
-    "initialCash": 0,
-    "webOnly": true,
-    "gatewayPercent": 3.99,
-    "gatewayFixedPerCharge": 0.39,
-    "taxPercentScenario": 6,
-    "reservePercentOfPositiveOperatingResult": 10,
-    "tutorCostOutsideCashFlow": true,
-    "sponsorshipConfirmed": false,
-    "fxBRLPerUSD": 5.87,
-    "fxReferenceDate": "2026-11-19"
+  "semImpostosNemTaxasDePagamento": true,
+  "patrocinioContratado": false,
+  "parceriaUniversitariaFormalizada": false,
+  "premissas": {
+    "bolsaMensal": 2400,
+    "horasSemanaisPorTutor": 8,
+    "criancasPorTutor": 4,
+    "sessoesPorSemana": 1,
+    "horasPorSessao": 2,
+    "metaCriancas": 50,
+    "taxaCognita": 0.2,
+    "parteDaTaxaParaReserva": 0.5,
+    "mesesDaCota": 12,
+    "pisoMagisterioHora": 25.65,
+    "semanasPorMes": 4.33333333333333,
+    "horasDaAgendaPorTutor": 8,
+    "custoTutorPorCriancaMes": 600,
+    "custoHoraTutor": 69.2307692307692,
+    "tutoresNaMeta": 13,
+    "estruturaMensal": 1439.42541666667,
+    "estruturaCamadas": {
+      "infraWeb": 267.483333333333,
+      "comEmail": 384.883333333333,
+      "comMobile": 439.425416666667,
+      "provisaoOperacional": 1000
+    },
+    "operacaoMobileAtiva": true,
+    "dolar": 5.87,
+    "dataDolar": "2026-11-19",
+    "familiaPlusMensal": 39.9,
+    "gatewayPercentual": 0.0399,
+    "gatewayFixoPorCobranca": 0.39
   },
-  "costs": {
-    "supabase": 146.75,
-    "vercel": 117.4,
-    "resend": 117.4,
-    "domainMonthlyEquivalent": 3.33,
-    "webAndEmail": 384.88,
-    "operatingProvisionEstimate": 1000,
-    "monthlyTotal": 1384.88,
-    "tutorHourlyReferenceExcludingCharges": 25.65
-  },
-  "breakEven": {
-    "familiesOnly": 39,
-    "schoolsOnly": 4,
-    "monthlyPositiveMonth": 3,
-    "cumulativePositiveMonth": 4,
-    "minimumFundingForModeledDeficit": 986.55
-  },
-  "annual": {
-    "grossRevenue": 47880,
-    "gateway": 2230.99,
-    "tax": 2872.8,
-    "fixedCosts": 16618.6,
-    "reserve": 2714.42,
-    "accumulatedBalanceAfterReserve": 23443.19
-  },
-  "months": [
+  "cotas": [
     {
-      "month": 1,
-      "schools": 1,
-      "families": 10,
-      "schoolRevenue": 399,
-      "familyRevenue": 399,
-      "grossRevenue": 798,
-      "gateway": 36.13,
-      "tax": 47.88,
-      "fixedCosts": 1384.88,
-      "reserve": 0,
-      "monthlyResult": -670.89,
-      "accumulatedBalance": -670.89
+      "id": "crianca",
+      "nome": "Cota Criança",
+      "cobre": "1 criança acompanhada",
+      "criancas": 1,
+      "custoDireto": 7200,
+      "taxa": 1440,
+      "preco": 8640,
+      "precoMes": 720
     },
     {
-      "month": 2,
-      "schools": 1,
-      "families": 20,
-      "schoolRevenue": 399,
-      "familyRevenue": 798,
-      "grossRevenue": 1197,
-      "gateway": 55.95,
-      "tax": 71.82,
-      "fixedCosts": 1384.88,
-      "reserve": 0,
-      "monthlyResult": -315.65,
-      "accumulatedBalance": -986.55
+      "id": "turma",
+      "nome": "Cota Turma",
+      "cobre": "1 tutor + 4 crianças",
+      "criancas": 4,
+      "custoDireto": 28800,
+      "taxa": 5760,
+      "preco": 34560,
+      "precoMes": 2880
     },
     {
-      "month": 3,
-      "schools": 2,
-      "families": 30,
-      "schoolRevenue": 798,
-      "familyRevenue": 1197,
-      "grossRevenue": 1995,
-      "gateway": 92.08,
-      "tax": 119.7,
-      "fixedCosts": 1384.88,
-      "reserve": 39.83,
-      "monthlyResult": 358.5,
-      "accumulatedBalance": -628.04
-    },
-    {
-      "month": 4,
-      "schools": 2,
-      "families": 40,
-      "schoolRevenue": 798,
-      "familyRevenue": 1596,
-      "grossRevenue": 2394,
-      "gateway": 111.9,
-      "tax": 143.64,
-      "fixedCosts": 1384.88,
-      "reserve": 75.36,
-      "monthlyResult": 678.22,
-      "accumulatedBalance": 50.17
-    },
-    {
-      "month": 5,
-      "schools": 3,
-      "families": 50,
-      "schoolRevenue": 1197,
-      "familyRevenue": 1995,
-      "grossRevenue": 3192,
-      "gateway": 148.03,
-      "tax": 191.52,
-      "fixedCosts": 1384.88,
-      "reserve": 146.76,
-      "monthlyResult": 1320.81,
-      "accumulatedBalance": 1370.98
-    },
-    {
-      "month": 6,
-      "schools": 3,
-      "families": 60,
-      "schoolRevenue": 1197,
-      "familyRevenue": 2394,
-      "grossRevenue": 3591,
-      "gateway": 167.85,
-      "tax": 215.46,
-      "fixedCosts": 1384.88,
-      "reserve": 182.28,
-      "monthlyResult": 1640.53,
-      "accumulatedBalance": 3011.51
-    },
-    {
-      "month": 7,
-      "schools": 4,
-      "families": 70,
-      "schoolRevenue": 1596,
-      "familyRevenue": 2793,
-      "grossRevenue": 4389,
-      "gateway": 203.98,
-      "tax": 263.34,
-      "fixedCosts": 1384.88,
-      "reserve": 253.68,
-      "monthlyResult": 2283.12,
-      "accumulatedBalance": 5294.62
-    },
-    {
-      "month": 8,
-      "schools": 4,
-      "families": 80,
-      "schoolRevenue": 1596,
-      "familyRevenue": 3192,
-      "grossRevenue": 4788,
-      "gateway": 223.8,
-      "tax": 287.28,
-      "fixedCosts": 1384.88,
-      "reserve": 289.2,
-      "monthlyResult": 2602.83,
-      "accumulatedBalance": 7897.46
-    },
-    {
-      "month": 9,
-      "schools": 5,
-      "families": 90,
-      "schoolRevenue": 1995,
-      "familyRevenue": 3591,
-      "grossRevenue": 5586,
-      "gateway": 259.93,
-      "tax": 335.16,
-      "fixedCosts": 1384.88,
-      "reserve": 360.6,
-      "monthlyResult": 3245.42,
-      "accumulatedBalance": 11142.88
-    },
-    {
-      "month": 10,
-      "schools": 5,
-      "families": 100,
-      "schoolRevenue": 1995,
-      "familyRevenue": 3990,
-      "grossRevenue": 5985,
-      "gateway": 279.75,
-      "tax": 359.1,
-      "fixedCosts": 1384.88,
-      "reserve": 396.13,
-      "monthlyResult": 3565.14,
-      "accumulatedBalance": 14708.02
-    },
-    {
-      "month": 11,
-      "schools": 6,
-      "families": 110,
-      "schoolRevenue": 2394,
-      "familyRevenue": 4389,
-      "grossRevenue": 6783,
-      "gateway": 315.88,
-      "tax": 406.98,
-      "fixedCosts": 1384.88,
-      "reserve": 467.53,
-      "monthlyResult": 4207.73,
-      "accumulatedBalance": 18915.75
-    },
-    {
-      "month": 12,
-      "schools": 6,
-      "families": 120,
-      "schoolRevenue": 2394,
-      "familyRevenue": 4788,
-      "grossRevenue": 7182,
-      "gateway": 335.7,
-      "tax": 430.92,
-      "fixedCosts": 1384.88,
-      "reserve": 503.05,
-      "monthlyResult": 4527.45,
-      "accumulatedBalance": 23443.19
+      "id": "mantenedora",
+      "nome": "Cota Mantenedora",
+      "cobre": "Site, servidor, e-mail e operação",
+      "criancas": 0,
+      "custoDireto": 17273.105,
+      "taxa": 3454.621,
+      "preco": 20727.726,
+      "precoMes": 1727.3105
     }
   ],
-  "sensitivityIllustrative": {
-    "flatTaxPercent": 15.5,
-    "accumulatedBalanceAfterReserve": 19330.5,
-    "reserve": 2278.51,
-    "cumulativePositiveMonth": 5,
-    "familiesOnlyBreakEven": 44,
-    "schoolsOnlyBreakEven": 5,
-    "note": "Recalculated with same assumptions and flat 15.5% tax; not fiscal advice; does not incorporate payroll or tutors."
+  "meta": {
+    "linhas": [
+      {
+        "cota": "turma",
+        "nome": "Cota Turma",
+        "quantidade": 12,
+        "valor": 414720,
+        "custoDireto": 345600,
+        "taxa": 69120,
+        "criancas": 48
+      },
+      {
+        "cota": "crianca",
+        "nome": "Cota Criança",
+        "quantidade": 2,
+        "valor": 17280,
+        "custoDireto": 14400,
+        "taxa": 2880,
+        "criancas": 2
+      },
+      {
+        "cota": "mantenedora",
+        "nome": "Cota Mantenedora",
+        "quantidade": 1,
+        "valor": 20727.726,
+        "custoDireto": 17273.105,
+        "taxa": 3454.621,
+        "criancas": 0
+      }
+    ],
+    "total": {
+      "valor": 452727.726,
+      "custoDireto": 377273.105,
+      "taxa": 75454.621,
+      "criancas": 50
+    }
   },
-  "risks": [
+  "custoPorCriancaMes": 754.54621,
+  "parteDoTutorNoCustoDireto": 0.95421591210431,
+  "destinoDaTaxa": {
+    "reserva": {
+      "ano": 37727.3105,
+      "mes": 3143.94254166667
+    },
+    "desenvolvimento": {
+      "ano": 37727.3105,
+      "mes": 3143.94254166667
+    },
+    "total": {
+      "ano": 75454.621,
+      "mes": 6287.88508333333
+    }
+  },
+  "sensibilidade": [
     {
-      "id": "R01",
-      "score": 64,
-      "label": "Dependência de professores voluntários ou parceiros"
+      "id": "atual",
+      "cenario": "Bolsa atual",
+      "bolsa": 2400,
+      "hora": 69.2307692307692,
+      "cotaTurma": 34560,
+      "totalCaptar": 452727.726,
+      "porCriancaMes": 754.54621
     },
     {
-      "id": "R08",
-      "score": 63,
-      "label": "Dependência de um único parceiro ou financiador"
+      "id": "metade",
+      "cenario": "Metade da bolsa",
+      "bolsa": 1200,
+      "hora": 34.6153846153846,
+      "cotaTurma": 17280,
+      "totalCaptar": 236727.726,
+      "porCriancaMes": 394.54621
+    },
+    {
+      "id": "piso",
+      "cenario": "Piso do magistério",
+      "bolsa": 889.2,
+      "hora": 25.65,
+      "cotaTurma": 12804.48,
+      "totalCaptar": 180783.726,
+      "porCriancaMes": 301.30621
     }
   ],
-  "warnings": [
-    "Preços e crescimento são hipóteses, não vendas confirmadas.",
-    "Alíquota de 6% condicionada ao enquadramento; folha exigida para Fator R não demonstrada no fluxo.",
-    "Tutoria paga fora do caixa depende de financiamento ou mediação institucional; patrocínio não contratado.",
-    "Custo fixo web não inclui lojas mobile, encargos de tutoria ou custos variáveis.",
-    "Saldo inicial zero produz déficit; prever capital de giro e margem.",
-    "Não afirmar capacidade de mil usuários como testada."
-  ]
+  "fluxoA": {
+    "meses": [
+      {
+        "mes": 1,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 3143.94254166667
+      },
+      {
+        "mes": 2,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 6287.88508333333
+      },
+      {
+        "mes": 3,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 9431.827625
+      },
+      {
+        "mes": 4,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 12575.7701666667
+      },
+      {
+        "mes": 5,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 15719.7127083333
+      },
+      {
+        "mes": 6,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 18863.65525
+      },
+      {
+        "mes": 7,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 22007.5977916667
+      },
+      {
+        "mes": 8,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 25151.5403333333
+      },
+      {
+        "mes": 9,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 28295.482875
+      },
+      {
+        "mes": 10,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 31439.4254166667
+      },
+      {
+        "mes": 11,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 34583.3679583333
+      },
+      {
+        "mes": 12,
+        "criancas": 50,
+        "tutoresEquivalentes": 12.5,
+        "entrada": 37727.3105,
+        "bolsas": 30000,
+        "estrutura": 1439.42541666667,
+        "saida": 31439.4254166667,
+        "sobra": 6287.88508333333,
+        "reserva": 3143.94254166667,
+        "desenvolvimento": 3143.94254166667,
+        "reservaAcumulada": 37727.3105
+      }
+    ],
+    "totais": {
+      "entrada": 452727.726,
+      "bolsas": 360000,
+      "estrutura": 17273.105,
+      "saida": 377273.105,
+      "sobra": 75454.621,
+      "reserva": 37727.3105,
+      "desenvolvimento": 37727.3105,
+      "reservaAcumulada": 37727.3105
+    }
+  },
+  "planoB": {
+    "precos": [
+      {
+        "id": "tutor",
+        "plano": "Família com tutor",
+        "inclui": "Plataforma + 1 sessão de 2 h por semana com tutor",
+        "custoDireto": 628.788508333333,
+        "margem": 125.757701666667,
+        "precoMes": 754.54621
+      },
+      {
+        "id": "plus",
+        "plano": "Família Plus (sem tutor)",
+        "inclui": "Plataforma; a própria família faz a mediação",
+        "custoDireto": 28.7885083333333,
+        "margem": 11.1114916666667,
+        "precoMes": 39.9
+      }
+    ],
+    "simulacao": {
+      "familiasComTutor": 50,
+      "familiasPlus": 0,
+      "tutores": 13,
+      "receita": {
+        "mes": 37727.3105,
+        "ano": 452727.726
+      },
+      "bolsas": {
+        "mes": 30000,
+        "ano": 360000
+      },
+      "estrutura": {
+        "mes": 1439.42541666667,
+        "ano": 17273.105
+      },
+      "sobra": {
+        "mes": 6287.88508333333,
+        "ano": 75454.621
+      },
+      "reserva": {
+        "mes": 3143.94254166667,
+        "ano": 37727.3105
+      },
+      "desenvolvimento": {
+        "mes": 3143.94254166667,
+        "ano": 37727.3105
+      }
+    },
+    "equilibrio": [
+      {
+        "id": "tutor",
+        "situacao": "Só famílias com tutor",
+        "sobraPorFamilia": 154.54621,
+        "familias": 10
+      },
+      {
+        "id": "plus",
+        "situacao": "Só Família Plus",
+        "sobraPorFamilia": 39.9,
+        "familias": 37
+      }
+    ]
+  }
 }

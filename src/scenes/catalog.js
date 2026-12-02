@@ -1,12 +1,15 @@
 // Catálogo das cenas — dados puros (sem DOM), importável pelos testes, pela
 // fumaça e, depois, pelo modo apresentador.
 //
-// V2 (30/11/2026): a sequência segue as 12 páginas do deck original da
-// equipe (`pagina`), com o orçamento de 265 s (margem de 35 s em 5:00).
-// Plano e mapeamento: docs/V2.md. A V1 está na tag local `v1-final`.
+// V2 (30/11/2026): a sequência segue as páginas do deck original da equipe
+// (`pagina`), com o orçamento de 265 s (margem de 35 s em 5:00). Plano e
+// mapeamento: docs/V2.md. A V1 está na tag local `v1-final`.
+// v2.3 (01/12/2026): o bloco financeiro (antes finance/costs/cashflow, 70 s)
+// virou quatro cenas — planejamento, riscos, Plano A e Plano B — com os
+// mesmos 70 s. 13 cenas, 16 comandos.
 //
-// `v2: true` = implementação definitiva da V2: uma composição por cena; só
-// a Aplicabilidade tem estados internos (quatro). 15 comandos no total.
+// `v2: true` = implementação definitiva: uma composição por cena; só a
+// Aplicabilidade tem estados internos (quatro).
 // `status`: 'pronta' (tem módulo) | 'esboco' (placeholder navegável).
 // `seg` = meta de ensaio, nunca autoavanço. `fala` é RASCUNHO (nota do
 // apresentador), não fala validada pela equipe.
@@ -82,28 +85,37 @@ export const CATALOG = [
     ],
   },
   {
-    id: 'finance', pagina: 9, titulo: 'Modelo de negócio', seg: 25, rubrica: ['F1', 'F3'], status: 'pronta', v2: true,
+    // Bloco financeiro v2.3 (páginas 9–12, 70 s). Números: finance.json,
+    // gerado da planilha v2.3 (scripts/extrair-financeiro.mjs).
+    id: 'finance', pagina: 9, titulo: 'Planejamento do projeto', seg: 20, rubrica: ['F1', 'F2', 'F4'], status: 'pronta', v2: true,
     beats: [
-      { id: 'finance.model', rotulo: 'Como nos sustentamos', seg: 25,
-        fala: 'Descobrimos que uma hora de tutor custa mais do que a licença rende por criança no mês. Por isso, separamos a plataforma da mediação: escolas e famílias pagam a plataforma; a mediação vem dos educadores da escola, e propomos patrocínio para turmas. O poder público é uma possibilidade de expansão.' },
+      { id: 'finance.planning', rotulo: 'Meta e custo humano', seg: 20,
+        fala: 'Nosso planejamento mostrou que o maior custo não está na tecnologia, mas na mediação humana. Para acompanhar cinquenta crianças durante um ano, projetamos captar cerca de quatrocentos e cinquenta e três mil reais, principalmente para financiar as bolsas dos tutores.' },
     ],
   },
   {
-    id: 'costs', pagina: 10, titulo: 'Custos e planejamento', seg: 20, rubrica: ['F2', 'F4'], status: 'pronta', v2: true,
+    id: 'risks', pagina: 10, titulo: 'Análise de riscos', seg: 8, rubrica: ['F1', 'F4'], status: 'pronta', v2: true,
     beats: [
-      { id: 'costs.plan', rotulo: 'Custos', seg: 20,
-        fala: 'Estimamos cerca de mil e quatrocentos reais de custo fixo por mês na operação web. Com 39 famílias ou quatro escolas, esse custo se paga, e dez por cento do resultado positivo vão para a reserva.' },
+      { id: 'risks.mitigation', rotulo: 'Dois riscos, duas respostas', seg: 8,
+        fala: 'Identificamos dois riscos principais: depender de voluntários e depender de um único financiador. Foi por isso que estruturamos dois planos.' },
     ],
   },
   {
-    id: 'cashflow', pagina: 11, titulo: 'Fluxo de caixa', seg: 25, rubrica: ['F4', 'F5'], status: 'pronta', v2: true,
+    id: 'plan-a', pagina: 11, titulo: 'Plano A · cotas de patrocínio', seg: 25, rubrica: ['F3', 'F4', 'F5', 'I2'], status: 'pronta', v2: true,
     beats: [
-      { id: 'cashflow.year1', rotulo: 'Ano 1', seg: 25,
-        fala: 'Partindo de uma escola e dez famílias, projetamos resultado mensal positivo no terceiro mês e saldo acumulado positivo no quarto. Ao fim do ano, o cenário aponta cerca de vinte e três mil reais em caixa, além da reserva. É uma projeção, condicionada à aquisição prevista e ao custeio externo da tutoria.' },
+      { id: 'plan-a.funding', rotulo: 'Cotas e caixa', seg: 25,
+        fala: 'No nosso plano principal, empresas patrocinam uma criança, uma turma ou a estrutura da plataforma. O Cognita administra esses recursos e paga suas próprias bolsas. As universidades entram como possíveis parceiras na seleção e supervisão dos tutores, não como financiadoras. Parte da captação é destinada à reserva e ao desenvolvimento.' },
     ],
   },
   {
-    id: 'closing', pagina: 12, titulo: 'Conclusão', seg: 10, rubrica: ['I2', 'I3'], status: 'pronta', v2: true,
+    id: 'plan-b', pagina: 12, titulo: 'Plano B · famílias', seg: 17, rubrica: ['F3', 'F4'], status: 'pronta', v2: true,
+    beats: [
+      { id: 'plan-b.contingency', rotulo: 'Contingência', seg: 17,
+        fala: 'Se uma vaga não receber patrocínio, a família poderá contratar o acompanhamento ou utilizar somente a plataforma. Dez famílias com tutor já cobrem a estrutura no modelo projetado. Mas, pelo preço da tutoria, essa é uma contingência, não nossa principal estratégia de inclusão.' },
+    ],
+  },
+  {
+    id: 'closing', pagina: 13, titulo: 'Conclusão', seg: 10, rubrica: ['I2', 'I3'], status: 'pronta', v2: true,
     beats: [
       { id: 'closing.purpose', rotulo: 'Propósito', seg: 10,
         fala: 'Desenvolvido na Amazônia, o Cognita Hub existe para colocar a matemática ao alcance de cada mente. Obrigado.' },

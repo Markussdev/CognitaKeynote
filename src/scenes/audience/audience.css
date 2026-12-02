@@ -26,8 +26,13 @@
 .au-mapa { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* Espessuras em unidades do contorno (escala ≈ 0,68): 3,2 → ~2,2 px. */
 .au-mapa path { fill: rgba(234, 220, 244, .13); stroke: var(--c-ouro); stroke-width: 3.2; stroke-linejoin: round; }
-.au-mapa circle { fill: var(--c-ouro-claro); stroke: var(--c-night); stroke-width: 3; }
-.au-belem { position: absolute; margin: 0; font-size: 24px; font-weight: 700; color: #fff; white-space: nowrap; }
+/* Anotação cartográfica de Belém: ponto real + halo, linha guia, rótulo
+   fora do contorno (px do contêiner do mapa). */
+.au-anot { position: absolute; left: 0; top: 0; overflow: visible; }
+.au-halo { fill: rgba(255, 182, 44, .24); }
+.au-ponto { fill: var(--c-ouro-claro); stroke: var(--c-night); stroke-width: 2; }
+.au-guia { fill: none; stroke: rgba(255, 210, 122, .85); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.au-belem { position: absolute; margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #fff; white-space: nowrap; }
 
 /* C · colunas na mesma escala */
 .au-cols { position: absolute; left: 0; top: 296px; height: 264px; display: flex; align-items: flex-end; border-bottom: 3px solid rgba(255, 255, 255, .7); }

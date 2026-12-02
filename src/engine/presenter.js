@@ -84,8 +84,15 @@ export function createPresenter({ stage, catalog, registry, layerHost, onChange,
           outgoing = old
           gsap.set(active.layer, { autoAlpha: 0 })
           fade = gsap.timeline({ onComplete: () => { if (outgoing) { destroyScene(outgoing); outgoing = null } fade = null } })
-            .to(old.layer, { autoAlpha: 0, duration: MOTION.fast, ease: 'none' })
-            .to(active.layer, { autoAlpha: 1, duration: MOTION.fast, ease: 'none' }, '<0.1')
+          // `transicao: 'sobreposta'` (opt-in da cena): a nova camada surge
+          // SOBRE a anterior, que fica inteira por baixo — o que as duas têm
+          // em comum fica parado (Plano A → Plano B). Padrão: crossfade.
+          if (registry[next.sceneId]?.transicao === 'sobreposta') {
+            fade.to(active.layer, { autoAlpha: 1, duration: MOTION.fast, ease: 'none' })
+          } else {
+            fade.to(old.layer, { autoAlpha: 0, duration: MOTION.fast, ease: 'none' })
+              .to(active.layer, { autoAlpha: 1, duration: MOTION.fast, ease: 'none' }, '<0.1')
+          }
         } else {
           destroyScene(old)
         }

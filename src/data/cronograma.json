@@ -1,0 +1,280 @@
+{
+  "fonte": {
+    "calendario": "Calendário - CFORCE.xlsx",
+    "geradoPor": "scripts/extrair-financeiro.mjs",
+    "correcoesDeGrafia": {
+      "Reunião com a Ruak": "Reunião com a Ruaké",
+      "VIagem para Brasilia": "Viagem para Brasília",
+      "Revisão da Analise de Risco": "Revisão da Análise de Risco",
+      "Reestruturação e otimização da arquitetura do sistema.": "Reestruturação e otimização da arquitetura do sistema"
+    }
+  },
+  "ano": 2026,
+  "atividades": [
+    {
+      "atividade": "Primeira Reunião e Início do Projeto",
+      "inicio": "2026-06-02",
+      "fim": "2026-06-02"
+    },
+    {
+      "atividade": "Desenvolvimento do protótipo inicial e identidade visual",
+      "inicio": "2026-06-03",
+      "fim": "2026-06-08"
+    },
+    {
+      "atividade": "Modelagem do banco de dados e autenticação",
+      "inicio": "2026-06-09",
+      "fim": "2026-06-09"
+    },
+    {
+      "atividade": "Modelagem do banco de dados, autenticação e painéis do tutor e responsável",
+      "inicio": "2026-06-10",
+      "fim": "2026-06-12"
+    },
+    {
+      "atividade": "Implementação do registro de sessões e acompanhamento pedagógico",
+      "inicio": "2026-06-13",
+      "fim": "2026-06-14"
+    },
+    {
+      "atividade": "Provas Escolares",
+      "inicio": "2026-06-15",
+      "fim": "2026-06-18"
+    },
+    {
+      "atividade": "Férias",
+      "inicio": "2026-06-19",
+      "fim": "2026-08-03"
+    },
+    {
+      "atividade": "Retorno das aulas",
+      "inicio": "2026-08-04",
+      "fim": "2026-08-07"
+    },
+    {
+      "atividade": "Cronogramas e TAP",
+      "inicio": "2026-08-11",
+      "fim": "2026-08-18"
+    },
+    {
+      "atividade": "Reestruturação da plataforma para versão 2",
+      "inicio": "2026-08-11",
+      "fim": "2026-08-13"
+    },
+    {
+      "atividade": "Biblioteca de atividades pedagógicas",
+      "inicio": "2026-08-14",
+      "fim": "2026-08-18"
+    },
+    {
+      "atividade": "Interface infantil",
+      "inicio": "2026-08-19",
+      "fim": "2026-08-24"
+    },
+    {
+      "atividade": "Trilhas personalizadas de aprendizagem",
+      "inicio": "2026-08-19",
+      "fim": "2026-08-24"
+    },
+    {
+      "atividade": "Integração de painéis e experiência infantil",
+      "inicio": "2026-08-25",
+      "fim": "2026-08-28"
+    },
+    {
+      "atividade": "Orçamento Inicial",
+      "inicio": "2026-08-25",
+      "fim": "2026-08-28"
+    },
+    {
+      "atividade": "Ata 1 - Monitoramento",
+      "inicio": "2026-08-29",
+      "fim": "2026-08-29"
+    },
+    {
+      "atividade": "Aprimoramento da segurança, cadastro e consentimentos",
+      "inicio": "2026-08-30",
+      "fim": "2026-08-31"
+    },
+    {
+      "atividade": "Modelo Financeiro",
+      "inicio": "2026-09-01",
+      "fim": "2026-09-09"
+    },
+    {
+      "atividade": "Publicação Oficial da versão 2.0 do Cognita Hub",
+      "inicio": "2026-09-01",
+      "fim": "2026-09-01"
+    },
+    {
+      "atividade": "Guias pedagógicos e aprimoramento de perfis",
+      "inicio": "2026-09-03",
+      "fim": "2026-09-06"
+    },
+    {
+      "atividade": "Mentoria Estadual",
+      "inicio": "2026-09-10",
+      "fim": "2026-09-10"
+    },
+    {
+      "atividade": "Ata 2 - Monitoramento",
+      "inicio": "2026-09-12",
+      "fim": "2026-09-12"
+    },
+    {
+      "atividade": "Ajustes na Apresentação",
+      "inicio": "2026-09-15",
+      "fim": "2026-09-15"
+    },
+    {
+      "atividade": "Reunião com a Ruaké",
+      "inicio": "2026-09-16",
+      "fim": "2026-09-16"
+    },
+    {
+      "atividade": "Reestruturação e otimização da arquitetura do sistema",
+      "inicio": "2026-09-17",
+      "fim": "2026-09-20"
+    },
+    {
+      "atividade": "Revisão",
+      "inicio": "2026-09-22",
+      "fim": "2026-09-22"
+    },
+    {
+      "atividade": "Banca Estadual Profissional",
+      "inicio": "2026-09-23",
+      "fim": "2026-09-23"
+    },
+    {
+      "atividade": "Ata 3 - Monitoramento",
+      "inicio": "2026-09-26",
+      "fim": "2026-09-26"
+    },
+    {
+      "atividade": "Pós-feedback",
+      "inicio": "2026-09-29",
+      "fim": "2026-09-29"
+    },
+    {
+      "atividade": "Revisão da Análise de Risco",
+      "inicio": "2026-10-01",
+      "fim": "2026-10-01"
+    },
+    {
+      "atividade": "Revisão do TAP",
+      "inicio": "2026-10-06",
+      "fim": "2026-10-06"
+    },
+    {
+      "atividade": "Revisão do TAP",
+      "inicio": "2026-10-08",
+      "fim": "2026-10-08"
+    },
+    {
+      "atividade": "Ata 4 - Monitoramento",
+      "inicio": "2026-10-10",
+      "fim": "2026-10-10"
+    },
+    {
+      "atividade": "Revisão dos Cronogramas",
+      "inicio": "2026-10-20",
+      "fim": "2026-10-20"
+    },
+    {
+      "atividade": "Revisão dos Cronogramas",
+      "inicio": "2026-10-22",
+      "fim": "2026-10-22"
+    },
+    {
+      "atividade": "Ata 5 - Monitoramento",
+      "inicio": "2026-10-24",
+      "fim": "2026-10-24"
+    },
+    {
+      "atividade": "Revisão do Orçamento e Modelo Financeiro",
+      "inicio": "2026-10-27",
+      "fim": "2026-10-27"
+    },
+    {
+      "atividade": "Revisão do Orçamento e Modelo Financeiro",
+      "inicio": "2026-10-29",
+      "fim": "2026-10-29"
+    },
+    {
+      "atividade": "Reformulação da identidade visual e comunicação institucional",
+      "inicio": "2026-11-02",
+      "fim": "2026-11-04"
+    },
+    {
+      "atividade": "Mentoria Nacional",
+      "inicio": "2026-11-05",
+      "fim": "2026-11-05"
+    },
+    {
+      "atividade": "Ata 6 - Monitoramento",
+      "inicio": "2026-11-07",
+      "fim": "2026-11-07"
+    },
+    {
+      "atividade": "Últimos Ajustes Projeto",
+      "inicio": "2026-11-10",
+      "fim": "2026-11-10"
+    },
+    {
+      "atividade": "Últimos Ajustes Projeto",
+      "inicio": "2026-11-12",
+      "fim": "2026-11-12"
+    },
+    {
+      "atividade": "Criação das Apresentações",
+      "inicio": "2026-11-17",
+      "fim": "2026-11-17"
+    },
+    {
+      "atividade": "Correção nos fluxos de autenticação e cadastro",
+      "inicio": "2026-11-19",
+      "fim": "2026-11-19"
+    },
+    {
+      "atividade": "Criação das Apresentações",
+      "inicio": "2026-11-19",
+      "fim": "2026-11-19"
+    },
+    {
+      "atividade": "Ata 7 - Monitoramento",
+      "inicio": "2026-11-21",
+      "fim": "2026-11-21"
+    },
+    {
+      "atividade": "Prazo Final das Falas",
+      "inicio": "2026-11-24",
+      "fim": "2026-11-24"
+    },
+    {
+      "atividade": "Revisão",
+      "inicio": "2026-11-25",
+      "fim": "2026-11-26"
+    },
+    {
+      "atividade": "Entregas Finais",
+      "inicio": "2026-11-27",
+      "fim": "2026-11-27"
+    },
+    {
+      "atividade": "Viagem para Brasília",
+      "inicio": "2026-11-30",
+      "fim": "2026-11-30"
+    },
+    {
+      "atividade": "Banca Nacional",
+      "inicio": "2026-12-01",
+      "fim": "2026-12-04"
+    },
+    {
+      "atividade": "Viagem de volta",
+      "inicio": "2026-12-05",
+      "fim": "2026-12-05"
+    }
+  ]
+}

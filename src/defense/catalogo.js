@@ -1,5 +1,5 @@
 // Catálogo do modo defesa — dados puros (sem DOM), importável pelos testes,
-// pelo palco e pela central privada. NÃO faz parte do catálogo das 19
+// pelo palco e pela central privada. NÃO faz parte do catálogo das 16
 // batidas do pitch (src/scenes/catalog.js) e não tem tempo de roteiro.
 //
 // Painel = categoria de arguição (Financeiro, Riscos...). Cada painel tem
@@ -13,59 +13,106 @@
 
 export const PAINEIS = [
   {
+    // v2.3 (01/12/2026): Plano A (cotas) e Plano B (famílias) vigentes; os
+    // cenários B2B/B2C da v2.2 ficam só na última tela, como histórico.
+    // 02/12/2026: a tela 1.1 passou para a planilha do Plano A (cotas mensais
+    // Angelim/Floresta, a mesma da página 11); cotas, tutor, bolsa e Plano B
+    // seguem na v2.3 (páginas 9 e 12) até a migração — avisado na central.
     id: 'financeiro', n: 1, titulo: 'Financeiro', status: 'pronto',
     telas: [
       {
-        id: 'fin.fluxo', rotulo: 'Fluxo', titulo: 'Fluxo de caixa projetado · 12 meses',
-        perguntas: ['De onde vêm os números do caixa?', 'Quanto vocês faturam por mês?', 'Quantos clientes no fim do ano?', 'Qual é a receita anual?'],
+        id: 'fin.fluxo', rotulo: 'Fluxo A', titulo: 'Plano A · fluxo de caixa do ano 1, mês a mês',
+        perguntas: ['De onde vêm os números do caixa?', 'Quanto entra e quanto sai por mês?', 'O que sobra no fim do ano?', 'Por que a reserva acelera no 2º semestre?'],
         orientacao: [
-          'Projeção condicional, não receita realizada. Escolas e famílias são metas, não clientes atuais.',
-          'Receita bruta anual projetada R$ 47.880; saldo após a reserva R$ 23.443,19 em M12.',
-          'Premissas: começa com 1 escola e 10 famílias; +10 famílias líquidas/mês; +1 escola a cada 2 meses.',
-          'Tutoria paga fica fora do caixa: mediação da instituição ou patrocínio.',
+          'Projeção, não receita realizada: as cotas ainda serão captadas (nenhum patrocínio contratado).',
+          'Entram 5 crianças por mês e cada uma fica um ciclo de 6 meses: a partir do M6 são 30 ativas e 5 tutores (6 crianças por tutor).',
+          'Saem as bolsas (R$ 400 por tutor, estágio remunerado de 12 h semanais) e a manutenção do site (R$ 385/mês). As cotas previstas vão de 1 a 10 Angelim (R$ 1.000/mês cada).',
+          'A sobra de cada mês fica no caixa: reserva acumulada de R$ 215 no M1 a R$ 45.380 no M12. No ano entram R$ 70.000 e saem R$ 24.620.',
+          'Acelera porque, depois do M6, tutores e custos ficam estáveis enquanto as cotas previstas continuam subindo.',
+          'Sem impostos, encargos nem inadimplência.',
         ],
-        fonte: 'Fluxo de caixa — Cognita Hub (1).xlsx · Fluxo 12 meses (B14:M26)',
+        fonte: "Cognita_Hub_Fluxo_de_Caixa_Plano_A.xlsx · 'Fluxo de caixa'!A9:N22",
       },
       {
-        id: 'fin.saldo', rotulo: 'Saldo', titulo: 'Saldo acumulado · gráfico do pitch',
-        perguntas: ['Quando o projeto se paga?', 'Quanto capital de giro vocês precisam?'],
+        id: 'fin.cotas', rotulo: 'Cotas', titulo: 'Plano A · cotas, meta do ano 1 e taxa Cognita',
+        perguntas: ['Quanto custa patrocinar?', 'Por que 12 Cotas Turma?', 'O que é a taxa Cognita?', 'Para onde vai a reserva?'],
         orientacao: [
-          'M2 é o menor saldo (−R$ 986,55): capital de giro mínimo no modelo, mais margem para imprevistos.',
-          'M3: primeiro resultado mensal positivo (+R$ 358,50). M4: saldo acumulado positivo (+R$ 50,17).',
-          'Saldo inicial zero na planilha: não chamar de investimento recebido nem recuperado.',
+          '⚠ Modelo v2.3 (páginas 9 e 12): difere do Plano A da página 11 (planilha de 02/12, cotas Angelim/Floresta).',
+          'Preço da cota = custo direto + 20% de taxa Cognita (acréscimo sobre o custo, não 20% da captação).',
+          'Cota Criança R$ 8.640/ano; Cota Turma R$ 34.560/ano (1 tutor + 4 crianças); Cota Mantenedora R$ 20.727,73/ano (estrutura).',
+          'Meta: 12 Turmas + 2 Crianças + 1 Mantenedora = 50 crianças, R$ 452.727,73.',
+          'Taxa: R$ 75.454,62 no ano — R$ 37.727,31 para a reserva e R$ 37.727,31 para o desenvolvimento.',
+          'Contrapartidas propostas: selo, logo, relatório agregado e anônimo; a empresa não escolhe criança nem acessa dados.',
         ],
-        fonte: 'finance.json · months[].accumulatedBalance',
+        fonte: "'Plano A - Cotas'!D13:G15, C20:G23, C31:D33 · Escopo v2.3 §6.3 e §13",
       },
       {
-        id: 'fin.custos', rotulo: 'Custos', titulo: 'Custos fixos e variáveis · cenário web',
-        perguntas: ['Quais são os custos?', 'Por que R$ 1.000 de provisão?', 'E o aplicativo mobile?', 'Quanto custa a tutoria?'],
+        id: 'fin.tutor', rotulo: 'Tutor', titulo: 'Custo por criança e trabalho do tutor',
+        perguntas: ['Quanto ganha um tutor?', 'Quantas horas por criança?', 'Quanto custa uma criança?', 'Quem são os tutores?'],
         orientacao: [
-          'Web + e-mail R$ 384,88 (Supabase, Vercel, Resend, domínio) + provisão estimada R$ 1.000 = R$ 1.384,88/mês.',
-          'A provisão é estimativa, não custo contratado.',
-          'Mobile é outro cenário do escopo (R$ 1.439,42/mês; 41 famílias ou 5 escolas a 6%). Não misturar.',
-          'Tutoria: R$ 25,65/h é referência sem encargos; 1 h/mês para 50 crianças = R$ 1.282,50 só em horas.',
+          '⚠ Modelo v2.3 (páginas 9 e 12): difere do Plano A da página 11 (planilha de 02/12, cotas Angelim/Floresta).',
+          'Bolsa de R$ 2.400/mês por 8 h semanais, 4 crianças, 1 sessão online de 2 h por semana cada: R$ 600 por criança/mês, R$ 69,23 por hora.',
+          'Custo por criança com tudo incluído: R$ 754,55/mês; o tutor responde por cerca de 95% do custo direto.',
+          '13 tutores: 12 com bolsa integral e 1 com meia bolsa (R$ 1.200, 4 h, 2 crianças).',
+          'Tutores: estudantes de Pedagogia, Psicologia e Licenciatura em Matemática via estágio/extensão (UFPA e UEPA, parceria proposta, não formalizada). A bolsa é paga pelo Cognita.',
+          'Se 2 h por semana bastam é algo a medir no piloto.',
         ],
-        fonte: 'finance.json · costs, assumptions · FINANCEIRO.md',
+        fonte: "Premissas!B36:B51 · 'Plano A - Cotas'!C26:C27 · Escopo v2.3 §13.1–§13.3",
       },
       {
-        id: 'fin.equilibrio', rotulo: 'Equilíbrio', titulo: 'Ponto de equilíbrio · sem tutoria paga pelo Cognita',
-        perguntas: ['Quantos clientes para empatar?', 'Qual é a margem por cliente?'],
+        id: 'fin.sensibilidade', rotulo: 'Bolsa', titulo: 'Sensibilidade · valor da bolsa do tutor',
+        perguntas: ['E se a bolsa fosse menor?', 'Por que não pagar o piso?', 'Qual variável mais pesa?'],
         orientacao: [
-          '39 famílias OU 4 escolas Starter, no cenário web.',
-          'Margem = preço × (1 − 3,99% − 6%) − R$ 0,39 por cobrança, arredondando para cima.',
-          'R$ 1,38 por usuário é só rateio de fixos em mil usuários: não é custo por criança nem capacidade testada.',
+          '⚠ Modelo v2.3 (páginas 9 e 12): difere do Plano A da página 11 (planilha de 02/12, cotas Angelim/Floresta).',
+          'A bolsa é a variável que mais muda o valor a captar.',
+          'Metade da bolsa (R$ 1.200): R$ 236.727,73 no ano. Piso do magistério por hora (R$ 25,65 → R$ 889,20/mês): R$ 180.783,73.',
+          'O plano usa a bolsa atual; os outros cenários são só comparação.',
         ],
-        fonte: 'Fluxo de caixa — Cognita Hub (1).xlsx · Ponto de equilíbrio',
+        fonte: "'Plano A - Cotas'!C37:G39 · Declaração de Escopo v2.3 §13.5",
       },
       {
-        id: 'fin.cenarios', rotulo: 'Cenários', titulo: 'Cenários tributários · 6% × 15,5%',
-        perguntas: ['E se não se enquadrarem nos 6%?', 'Como chegaram à alíquota?', 'Qual o impacto de pagar mais imposto?'],
+        id: 'fin.planob', rotulo: 'Plano B', titulo: 'Plano B · famílias: preços e equilíbrio',
+        perguntas: ['E se não conseguirem patrocínio?', 'Quanto a família paga?', 'Quantas famílias para empatar?', 'Isso é acessível?'],
         orientacao: [
-          '6% depende do Fator R; a folha exigida não está demonstrada no fluxo. Confirmar com contador.',
-          'Com 15,5% fixos: saldo final R$ 19.330,50, saldo positivo no M5, equilíbrio com 44 famílias ou 5 escolas.',
-          'Sensibilidade ilustrativa, não orientação fiscal nem garantia de enquadramento.',
+          '⚠ Modelo v2.3 (páginas 9 e 12): difere do Plano A da página 11 (planilha de 02/12, cotas Angelim/Floresta).',
+          'Contingência, pode ser parcial: vaga sem cota passa ao Plano B; as com cota seguem no A. Mesmo tutor, mesma bolsa, mesma plataforma.',
+          'Família com tutor R$ 754,55/mês (o mesmo valor de uma criança no Plano A); Família Plus R$ 39,90/mês, sem tutor.',
+          '10 famílias com tutor ou 37 Plus cobrem a estrutura mensal (R$ 1.439,43), antes de impostos e taxas: não é a operação inteira.',
+          'R$ 754,55 está fora do alcance da maioria das famílias: por isso é contingência, não a estratégia de inclusão.',
         ],
-        fonte: 'finance.json · sensitivityIllustrative',
+        fonte: "'Plano B - Famílias'!D6:F7, C12:D20, C25:D26 · Escopo v2.3 §14",
+      },
+      {
+        id: 'fin.limites', rotulo: 'Limites', titulo: 'Limitações tributárias e operacionais',
+        perguntas: ['E os impostos?', 'Vocês têm CNPJ?', 'Os patrocinadores já existem?', 'A universidade já aceitou?'],
+        orientacao: [
+          'Os Planos A e B não incluem imposto nem taxas de pagamento. Com CNPJ, somar o imposto do regime escolhido.',
+          'Simples Anexo III (6%) exige Fator R ≥ 28% (folha com pró-labore); sem isso, Anexo V (15,5%). Confirmar com contador.',
+          'Patrocínios a captar; universidades como parceria proposta. Nada disso está contratado ou formalizado.',
+          'Provisão operacional de R$ 1.000/mês é estimativa; infraestrutura em dólar (US$ 1 = R$ 5,87 em 19/11/2026).',
+        ],
+        fonte: 'Declaração de Escopo v2.3 §5, §12, §13.5 e §14.3 · Premissas!B6:B25',
+      },
+      {
+        id: 'fin.cronograma', rotulo: 'Cronograma', titulo: 'Cronograma do projeto · 2026',
+        perguntas: ['Como vocês se organizaram?', 'Quando fizeram o modelo financeiro?', 'Quando foi a reunião com a Ruaké?'],
+        orientacao: [
+          'Início em 02/06; versão 2.0 publicada em 01/09; modelo financeiro em 01–09/09, revisado em 27 e 29/10.',
+          'Reunião com a Ruaké em 16/09; banca estadual em 23/09; mentoria nacional em 05/11.',
+          'Monitoramento com 7 atas (29/08 a 21/11); revisão da análise de risco em 01/10.',
+        ],
+        fonte: 'Calendário - CFORCE.xlsx (grade jun–dez/2026) · src/data/cronograma.json',
+      },
+      {
+        id: 'fin.legado', rotulo: 'v2.2', titulo: 'Cenários anteriores · v2.2 (B2B/B2C sem tutoria própria)',
+        perguntas: ['E a venda para escolas e famílias?', 'Vocês tinham outro fluxo de caixa?', 'O B2B ainda vale?'],
+        orientacao: [
+          'Histórico, não é o modelo vigente: na v2.2 a tutoria ficava fora do caixa e o tutor não era pago pelo Cognita.',
+          'Projeção v2.2 (web, 6%): R$ 23.443,19 em M12 após reserva; equilíbrio com 39 famílias ou 4 escolas Starter.',
+          'Licença B2B e Família Plus seguem como possibilidade futura para plataforma e crescimento, sem pagar tutor.',
+          'Na v2.3, com o mobile ligado, a estrutura é R$ 1.439,42/mês (41 famílias ou 5 escolas a 6%).',
+        ],
+        fonte: 'Fluxo de caixa — Cognita Hub (1).xlsx · Fluxo 12 meses (v2.2) · Declaração de Escopo v2.3 §7–§8',
       },
     ],
   },
@@ -83,14 +130,15 @@ export const PAINEIS = [
         fonte: 'matriz de riscos v1.xlsx · Riscos Macroprocesso',
       },
       {
-        id: 'risk.dependencias', rotulo: 'Dependências', titulo: 'Principais dependências · plano proposto',
-        perguntas: ['E se os professores parceiros saírem?', 'Vocês dependem do Santander?', 'E se o patrocinador não vier?'],
+        id: 'risk.dependencias', rotulo: 'Dependências', titulo: 'Principais dependências · plano de ação e resposta v2.3',
+        perguntas: ['E se os professores parceiros saírem?', 'E se o patrocinador não vier?', 'Vocês dependiam do Santander?'],
         orientacao: [
-          'Mitigação: diversificar parceiros, manter substitutos, limitar novas vagas à capacidade financiada, acompanhar a concentração por parceiro.',
-          'Patrocínio (Santander ou outros) é proposta não negociada. Sem ele: mediação da instituição, oferta separada ou vagas subsidiadas limitadas.',
-          'Não prometer tutoria gratuita universal.',
+          'R01 (64): resposta v2.3 = bolsa própria paga pelo Cognita + tutores captados com universidades (parceria proposta).',
+          'R08 (63): resposta v2.3 = vários patrocinadores em cotas + Plano B (famílias), que pode ser parcial.',
+          'Índices são os inerentes da matriz v1, preservados: não há nota de risco residual e nenhum risco foi eliminado.',
+          'Na v2.3 a equipe deixou de depender de bolsas do Santander, que seriam pagas direto ao estudante, fora da gestão do Cognita.',
         ],
-        fonte: 'matriz de riscos v1.xlsx · Plano de Ação · FINANCEIRO.md',
+        fonte: 'matriz de riscos v1.xlsx · Plano de Ação · Declaração de Escopo v2.3 §12–§14',
       },
       {
         id: 'risk.operacao', rotulo: 'Impacto máximo', titulo: 'Privacidade, disponibilidade e escala',

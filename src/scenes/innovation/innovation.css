@@ -41,23 +41,42 @@
 .in-acesso { position: absolute; left: 50%; top: 810px; font-size: 30px; padding: 12px 30px; } /* centralizado via GSAP xPercent */
 .in-ressalva { position: absolute; left: 0; right: 0; top: 984px; margin: 0; text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }
 
+
 /* ── V2 · página 6 (cena innovation.position) ──────────────────── */
-/* Em cima, o que existe (três colunas largas); embaixo, depois do fio
-   dourado, o recorte do Cognita. */
+/* Síntese: alternativas em cima (mesmo peso), recorte do Cognita embaixo,
+   com a marca em destaque e os quatro elementos em ícones. */
 .cc { position: absolute; inset: 0; }
 .cc-h { position: absolute; left: var(--safe-x); top: 160px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-dark-soft); }
-.cc-alts { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 222px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
-.cc-alt h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 60px; line-height: 1.05; color: #fff; white-space: nowrap; }
-.cc-enfase { margin: 10px 0 24px; font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.15; color: var(--c-lavanda); }
-.cc-alt ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.cc-alt li { display: flex; align-items: baseline; gap: 12px; font-size: 28px; line-height: 1.25; color: var(--c-on-dark); }
-.cc-alt li::before { content: ""; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: rgba(234, 220, 244, .5); transform: translateY(-4px); }
 
-.cc-fio { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 600px; height: 4px; border-radius: 4px; background: var(--c-ouro); transform-origin: 0 50%; }
-.cc-nosso { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 650px; display: grid; grid-template-columns: 360px 1fr; column-gap: 72px; row-gap: 22px; align-items: center; }
-.cc-h--nosso { position: static; grid-column: 1 / 3; color: var(--c-ouro-claro); }
-.cc-logo { display: block; width: 360px; height: auto; aspect-ratio: 720 / 233; }
-.cc-recorte { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 48px; }
-.cc-recorte li { display: flex; align-items: baseline; gap: 18px; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: #fff; white-space: nowrap; }
-.cc-recorte li::before { content: ""; flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--c-ouro); box-shadow: 0 0 0 5px rgba(255, 182, 44, .2); transform: translateY(-6px); }
-.cc-fonte { position: absolute; left: var(--safe-x); top: 984px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }
+/* Ícones (mesma linguagem da Problemática): lavanda + um acento ouro. */
+.cc-ico {
+  flex: 0 0 104px; width: 104px; height: 104px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(234, 220, 244, .08);
+  --cc-traco: rgba(234, 220, 244, .92);
+}
+.cc-ico svg { width: 70px; height: 70px; overflow: visible; }
+.cc-ico .s { fill: none; stroke: var(--cc-traco); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.cc-ico .s-a { fill: none; stroke: var(--c-ouro); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.cc-ico .f { fill: var(--cc-traco); }
+.cc-ico .a { fill: var(--c-ouro); }
+/* No recorte, o mesmo desenho em dourado. */
+.cc-ico--ouro { background: rgba(255, 182, 44, .12); box-shadow: inset 0 0 0 3px rgba(255, 182, 44, .55); --cc-traco: var(--c-ouro-claro); }
+
+/* Alternativas */
+.cc-alts { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 214px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.cc-alt { display: flex; align-items: flex-start; gap: 26px; }
+.cc-alt-t { min-width: 0; }
+.cc-alt h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1.05; color: #fff; white-space: nowrap; }
+.cc-enfase { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.15; color: #d9bdf0; }
+.cc-merito { margin: 8px 0 0; font-size: 26px; line-height: 1.3; color: var(--c-on-dark-soft); }
+
+/* Recorte do Cognita */
+.cc-fio { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 432px; height: 2px; background: rgba(234, 220, 244, .16); transform-origin: 50% 50%; }
+.cc-h--nosso { left: 0; right: 0; top: 470px; text-align: center; color: var(--c-ouro-claro); }
+.cc-logo { position: absolute; left: 50%; top: 512px; width: 500px; margin-left: -250px; height: auto; aspect-ratio: 720 / 233; }
+.cc-recorte { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 716px; display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
+.cc-item { width: 330px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.cc-item p { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.1; color: #fff; text-wrap: balance; }
+.cc-mais { margin-top: 26px; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1; color: rgba(255, 210, 122, .7); }
+.cc-fonte { position: absolute; left: var(--safe-x); top: 994px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--c-on-dark-soft); }

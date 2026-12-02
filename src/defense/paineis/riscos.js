@@ -1,6 +1,6 @@
 // Painel Riscos. Dados: src/data/riscos.js (matriz de riscos v1.xlsx).
 import {
-  RISCOS_POR_NIVEL, DEPENDENCIAS, IMPACTO_MAXIMO, DEMAIS,
+  RISCOS_POR_NIVEL, DEPENDENCIAS, IMPACTO_MAXIMO, DEMAIS, RESPOSTAS_V23,
   FONTE_RISCOS, ESCALA_FONTE, AVISO_RISCOS, ESCALA,
 } from '../../data/riscos.js'
 import { quadro, esc } from './comum.js'
@@ -30,25 +30,28 @@ export function matriz(tela) {
   })
 }
 
-// 2.2 R01 e R08: descrição integral, resposta imediata, redução e acompanhamento.
+// 2.2 R01 e R08: descrição integral, plano de ação original (matriz v1) e a
+// resposta proposta na v2.3. Índice preservado; nada de risco residual.
 export function dependencias(tela) {
   const corpo = `
     <div class="dp-dep">
-      ${DEPENDENCIAS.map((r) => `
+      ${DEPENDENCIAS.map((r) => {
+        const v = RESPOSTAS_V23[r.id]
+        return `
       <section>
         <p class="dp-dep-n"><b>${r.nivel}</b><span><i>${r.id} · ${esc(r.macroprocesso)}</i>${ixp(r)}</span></p>
         <h2>${esc(r.descricao)}</h2>
-        <p class="dp-sub">Se acontecer</p>
-        <p class="dp-txt">${esc(r.seAcontecer)}</p>
-        <p class="dp-sub">Para reduzir</p>
+        <p class="dp-sub">Resposta proposta na v2.3</p>
+        <p class="dp-txt dp-v23"><b>${esc(v.resposta)} + ${esc(v.complemento)}</b> · ${esc(v.detalhe)}</p>
+        <p class="dp-sub">Plano de ação da matriz</p>
         <ul>${r.medidas.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-        <p class="dp-sub">Como acompanhar</p>
-        <p class="dp-txt soft">${esc(r.acompanhar)}</p>
-      </section>`).join('')}
+        <p class="dp-txt soft">Acompanhar: ${esc(r.acompanhar)}</p>
+      </section>`
+      }).join('')}
     </div>`
   return quadro(tela, corpo, {
     classe: 'dp--riscos',
-    fonte: `${PLANO} · patrocínio é proposta, não contrato<br>${esc(FONTE_RISCOS)}`,
+    fonte: `Índices inerentes da matriz v1, sem nota de risco residual · patrocínio e parceria universitária são propostas, não contratos<br>${esc(FONTE_RISCOS)} · Escopo v2.3 §12–§14`,
   })
 }
 

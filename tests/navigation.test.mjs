@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { flattenBeats, createNavModel, beatFromHash } from '../src/engine/navigation.js'
+import { flattenBeats, createNavModel, beatFromHash, bindKeyboard } from '../src/engine/navigation.js'
 import { fitStage } from '../src/engine/viewport.js'
 import { CATALOG } from '../src/scenes/catalog.js'
 
@@ -68,4 +68,40 @@ test('catálogo real navega do início ao fim sem buracos', () => {
   while (nav.next(i) !== i) { i = nav.next(i); visitados.push(nav.beats[i].beatId) }
   assert.equal(visitados.length, nav.count)
   assert.equal(visitados.at(-1), 'closing.purpose')
+})
+
+test('catálogo real: navegação reversa visita as 16 batidas na ordem inversa', () => {
+  const nav = createNavModel(CATALOG)
+  let i = nav.last
+  const volta = [nav.beats[i].beatId]
+  while (nav.prev(i) !== i) { i = nav.prev(i); volta.push(nav.beats[i].beatId) }
+  assert.equal(volta.length, 16)
+  assert.deepEqual(volta.reverse(), CATALOG.flatMap((s) => s.beats.map((b) => b.id)))
+})
+
+test('catálogo real: salto por cena (1 a 13) cai na primeira batida de cada página', () => {
+  const nav = createNavModel(CATALOG)
+  const esperado = ['intro.origin', 'problem.context', 'validation.listen', 'audience.data', 'solution.overview', 'innovation.position', 'product.ecosystem', 'applicability.know', 'finance.planning', 'risks.mitigation', 'plan-a.funding', 'plan-b.contingency', 'closing.purpose']
+  assert.deepEqual(esperado.map((_, k) => nav.beats[nav.sceneStart(k)].beatId), esperado)
+  assert.equal(nav.sceneStart(13), -1) // "14" não existe
+  // Replay numa cena de uma batida reconstrói do zero (não há batida anterior na cena).
+  for (const id of ['finance.planning', 'risks.mitigation', 'plan-a.funding', 'plan-b.contingency', 'closing.purpose']) {
+    assert.equal(nav.prevInScene(nav.indexOf(id)), null, id)
+  }
+  assert.equal(nav.prevInScene(nav.indexOf('applicability.adapt')), 'applicability.know')
+  // Hash com hífen (plan-a.funding) também vira ID.
+  assert.equal(beatFromHash('#plan-a.funding'), 'plan-a.funding')
+})
+
+test('teclado: 1 1 + Enter e 1 3 + Enter saltam para as cenas 11 e 13', () => {
+  const handlers = []
+  const win = { addEventListener: (_, h) => handlers.push(h), removeEventListener() {} }
+  const cmds = []
+  let t = 0
+  bindKeyboard({ dispatch: (c) => cmds.push(c), win, now: () => (t += 1000) })
+  const tecla = (key) => handlers[0]({ key, target: null, preventDefault() {}, repeat: false })
+  for (const k of ['1', '1', 'Enter', '1', '3', 'Enter', '9', 'Enter']) tecla(k)
+  assert.deepEqual(cmds.map((c) => c.sceneIndex), [10, 12, 8])
+  const nav = createNavModel(CATALOG)
+  assert.deepEqual(cmds.map((c) => nav.beats[nav.sceneStart(c.sceneIndex)].beatId), ['plan-a.funding', 'closing.purpose', 'finance.planning'])
 })

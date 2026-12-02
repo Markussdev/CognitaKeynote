@@ -1,26 +1,16 @@
 /* Abertura (intro.origin) e encerramento (closing.purpose) — mesma
-   linguagem: superfície Noite Maracajá do hero da landing (components/
-   noite.css), composição dividida e muito espaço negativo. Abertura:
-   texto à esquerda, marca à direita. Encerramento: espelhada (marca à
-   esquerda, agradecimento à direita). Sem rio, sem mascote, sem cards.
-   A moldura institucional está em components/moldura.css. */
+   superfície Noite Maracajá do hero da landing (components/noite.css) e
+   muito espaço negativo. Abertura: só a marca, centralizada. Encerramento:
+   marca à esquerda, agradecimento à direita e a moldura institucional
+   (components/moldura.css). Sem rio, sem mascote, sem cards. */
 
 /* ── Abertura ─────────────────────────────────────────────────── */
-.ab-texto { position: absolute; left: var(--safe-x); top: 346px; width: 880px; }
-.ab-eyebrow {
-  margin: 0;
-  font-size: 26px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--c-ouro-claro);
-}
-.ab-titulo {
-  margin: 22px 0 0;
-  font-family: var(--font-display); font-weight: 700;
-  font-size: 112px; line-height: 1.02; letter-spacing: -.01em;
-  color: #fff;
-}
-.ab-titulo .l { display: block; }
-.ab-titulo .mente { color: var(--c-ouro-claro); }
-.ab-logo { position: absolute; left: 1010px; top: 404px; width: 820px; height: auto; aspect-ratio: 720 / 233; }
+/* Só a marca, 900 px (proporção original 720:233 → 291 px de altura).
+   Centralização óptica: o centro de massa da tinta (opacidade) fica em
+   48,6% × 49,2% da caixa; a caixa é posicionada para que ESSE ponto caia
+   no centro do palco (960, 540) — 13 px à direita e 2 px abaixo do
+   centro geométrico. */
+.ab-logo { position: absolute; left: 523px; top: 397px; width: 900px; height: auto; aspect-ratio: 720 / 233; transform-origin: 50% 50%; }
 
 /* ── Encerramento ─────────────────────────────────────────────── */
 .fe-logo { position: absolute; left: var(--safe-x); top: 412px; width: 780px; height: auto; aspect-ratio: 720 / 233; }

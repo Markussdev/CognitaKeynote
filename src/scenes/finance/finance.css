@@ -1,97 +1,179 @@
-/* Cena finance — 4 composições sobre o palco noite. Cores de série:
-   ouro = software/licença/positivo; lavanda = mediação humana;
-   rosa = negativo. Nada de cards em grade. */
+/* Bloco financeiro v2.3 (páginas 9 a 12) sobre o palco noite.
+   Cores de série: lavanda = bolsas / mediação humana; ouro = estrutura,
+   cotas e caixa; menta = reserva; marfim = desenvolvimento; rosa = ressalva.
+   Nada de cards em grade: nós de diagrama, barras e números. */
 
-.fx { position: absolute; inset: 0; --fx-lav: #d9c3ea; --fx-neg: #f19ab2; --fx-pos: #9fe0bf; }
-.fx-cmp, .fx-mod, .fx-cst, .fx-cash { position: absolute; inset: 0; }
-.fx-k { top: 140px; }
-
-/* ── 1. Comparativo ─────────────────────────────────────────────── */
-.fx-row { position: absolute; left: var(--safe-x); width: 1728px; }
-.fx-row-lbl { margin: 0 0 20px; font-size: 34px; color: var(--c-on-dark); }
-.fx-row-lbl b { color: #fff; }
-.fx-line { display: flex; align-items: center; gap: 32px; }
-.fx-bar { flex-shrink: 0; height: 96px; border-radius: 20px; transform-origin: 0 50%; }
-.fx-bar--ouro { background: linear-gradient(90deg, var(--c-ouro) 0%, var(--c-ouro-claro) 100%); }
-.fx-bar--lavanda { background: linear-gradient(90deg, #c4a3dc 0%, var(--c-lavanda) 100%); }
-.fx-val { margin: 0; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
-.fx-val b { margin-right: 12px; font-family: var(--font-display); font-weight: 700; font-size: 78px; line-height: 1; color: #fff; }
-.fx-row-note { margin: 18px 0 0; font-size: 25px; color: var(--c-on-dark-soft); }
-
-/* ── 2. Modelo de negócio ───────────────────────────────────────── */
-.fx-flows { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-.fx-flow { fill: none; stroke-width: 5; stroke-linecap: round; }
-.fx-flow.ouro { stroke: var(--c-ouro); }
-.fx-flow.lavanda { stroke: var(--fx-lav); }
-.fx-flow.proposta { stroke-dasharray: 14 12; stroke-width: 5; stroke-linecap: butt; }
-.fx-flow-lbl {
-  position: absolute; /* centralizado via GSAP xPercent/yPercent (index.js) */
-  padding: 8px 18px;
-  border-radius: 16px;
-  border: 2px solid rgba(217, 195, 234, .55);
-  background: var(--c-night);
-  text-align: center;
-  white-space: nowrap;
+.pf {
+  position: absolute; inset: 0;
+  --pf-lav: #c4a3dc;
+  --pf-lav-txt: #d9c3ea;
+  --pf-res: #9fe0bf;
+  --pf-dev: #f3e6cf;
+  --pf-neg: #f19ab2;
 }
-.fx-flow-lbl b { display: block; font-size: 23px; color: #fff; }
-.fx-flow-lbl span { display: block; font-size: 22px; color: var(--fx-lav); }
-.fx-flow-lbl.ouro { border-color: rgba(255, 182, 44, .65); }
-.fx-flow-lbl.ouro span { color: var(--c-ouro-claro); }
-.fx-flow-lbl.proposta { border-style: dashed; }
+.pf-plan, .pf-risk, .pf-diag, .pf-faixa { position: absolute; inset: 0; }
 
-.fx-node {
+/* Rótulo curto de seção (mesma linguagem do fm-h da V2) */
+.pf-h { position: absolute; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); white-space: nowrap; }
+.pf-nota { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 1000px; margin: 0; font-size: 22px; color: var(--c-on-dark-soft); white-space: nowrap; }
+
+/* Ícones de traço (24×24) */
+.pf-ico { flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(234, 220, 244, .14); color: #fff; }
+.pf-ico svg { display: block; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Página 9 · planejamento ───────────────────────────────────── */
+.pf-hero { position: absolute; left: var(--safe-x); top: 184px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 136px; line-height: 1; letter-spacing: -.01em; color: var(--c-ouro); white-space: nowrap; }
+.pf-hero-sub { position: absolute; left: var(--safe-x); top: 336px; margin: 0; font-size: 36px; color: var(--c-on-dark); white-space: nowrap; }
+.pf-hero-sub b { color: #fff; }
+
+.pf-taxa { position: absolute; top: 372px; height: 70px; }
+.pf-taxa p { position: absolute; right: 0; bottom: 26px; margin: 0; font-size: 26px; color: var(--c-on-dark); white-space: nowrap; }
+.pf-taxa p b { color: #fff; }
+.pf-taxa i { position: absolute; left: 0; right: 0; bottom: 4px; height: 14px; border: 2px solid rgba(234, 220, 244, .55); border-bottom: 0; border-radius: 8px 8px 0 0; }
+
+.pf-barra { position: absolute; left: var(--safe-x); width: 1728px; transform-origin: 0 50%; }
+.pf-seg { position: absolute; top: 0; bottom: 0; }
+.pf-seg:first-child { border-radius: 20px 0 0 20px; }
+.pf-seg:last-child { border-radius: 0 20px 20px 0; }
+.pf-seg--lav { background: var(--pf-lav); }
+.pf-seg--ouro { background: var(--c-ouro); }
+.pf-seg--res { background: var(--pf-res); }
+.pf-seg--dev { background: var(--pf-dev); }
+
+/* Destaque da mediação humana, dentro do segmento das bolsas */
+.pf-med { position: absolute; display: flex; align-items: center; padding-left: 30px; border-radius: 20px 0 0 20px; box-shadow: inset 0 0 0 4px #fff; }
+.pf-med > span { display: flex; align-items: center; gap: 16px; font-size: 30px; color: var(--c-ameixa); white-space: nowrap; }
+.pf-med b { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; }
+.pf-med .pf-ico { width: 52px; height: 52px; border-radius: 50%; background: var(--c-ameixa); color: var(--pf-lav-txt); }
+.pf-med .pf-ico svg { width: 30px; height: 30px; }
+
+.pf-leg-bolsas { position: absolute; }
+.pf-leg-bolsas b { display: block; font-size: 32px; color: #fff; }
+.pf-leg-bolsas span { display: block; margin-top: 2px; font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--pf-lav-txt); }
+.pf-guias, .pf-rede, .pf-fios, .pf-rguias { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.pf-guia { fill: none; stroke: rgba(234, 220, 244, .55); stroke-width: 2; }
+.pf-leg { position: absolute; width: 260px; text-align: center; }
+.pf-leg b { display: block; font-size: 26px; color: #fff; }
+.pf-leg span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.15; }
+.pf-leg--ouro span { color: var(--c-ouro-claro); }
+.pf-leg--res span { color: var(--pf-res); }
+.pf-leg--dev span { color: var(--pf-dev); }
+
+.pf-rede line { stroke: rgba(217, 195, 234, .6); stroke-width: 3; }
+.pf-pessoa { position: absolute; display: grid; place-items: center; border-radius: 50%; }
+.pf-pessoa svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pf-pessoa--tutor { width: 104px; height: 104px; background: var(--pf-lav); color: var(--c-ameixa); }
+.pf-pessoa--tutor svg { width: 56px; height: 56px; }
+.pf-pessoa--crianca { width: 52px; height: 52px; background: var(--c-card); color: var(--c-maracaja); }
+.pf-pessoa--crianca svg { width: 30px; height: 30px; }
+.pf-unidade { position: absolute; left: 472px; top: 816px; }
+.pf-unidade p { margin: 0 0 6px; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
+.pf-unidade em { font-style: normal; font-weight: 700; color: var(--pf-lav-txt); }
+.pf-unidade .pf-un-t { margin-bottom: 10px; font-size: 32px; }
+.pf-unidade .pf-un-t b { font-family: var(--font-display); font-size: 48px; line-height: 1; color: #fff; }
+.pf-bolsas { position: absolute; left: 1268px; top: 822px; width: 556px; }
+.pf-pontos { display: flex; gap: 10px; margin-bottom: 16px; }
+.pf-pontos span { width: 32px; height: 32px; border-radius: 50%; background: var(--pf-lav); }
+.pf-pontos span.meia { background: linear-gradient(90deg, var(--pf-lav) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--pf-lav); }
+.pf-bolsas p { margin: 0; font-size: 28px; color: var(--c-on-dark); white-space: nowrap; }
+.pf-bolsas p b { font-family: var(--font-display); font-size: 36px; color: #fff; }
+.pf-bolsas .pf-mini { margin-top: 4px; font-size: 22px; color: var(--c-on-dark-soft); }
+
+/* ── Página 10 · riscos ────────────────────────────────────────── */
+.pf-rl { position: absolute; left: var(--safe-x); width: 1000px; border-top: 1px solid rgba(234, 220, 244, .12); }
+.pf-rl-in { position: absolute; inset: 0; }
+.pf-rl .cod { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--pf-lav-txt); }
+.pf-rl .nome { position: absolute; left: 82px; top: 50%; transform: translateY(-50%); font-size: 25px; color: #fff; white-space: nowrap; }
+.pf-rl i { position: absolute; top: 50%; height: 26px; margin-top: -13px; border-radius: 0 8px 8px 0; background: var(--pf-lav); }
+.pf-rl .n { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-weight: 700; font-size: 32px; color: #fff; }
+.pf-rl.topo .cod, .pf-rl.topo .n { color: var(--c-ouro-claro); }
+.pf-rl.topo i { background: var(--c-ouro); }
+.pf-rl.topo .nome { font-weight: 700; }
+.pf-rl:not(.topo) .pf-rl-in { opacity: .3; }
+.pf-rguia { fill: none; stroke: var(--c-ouro); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+.pf-resp { position: absolute; width: 664px; padding-left: 30px; border-left: 6px solid var(--c-ouro); }
+.pf-resp p { margin: 0; }
+.pf-resp-r { font-size: 24px; color: var(--c-on-dark); }
+.pf-resp-r b { margin-right: 8px; color: var(--c-ouro-claro); }
+.pf-resp-t { margin-top: 14px !important; font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1.05; color: #fff; }
+.pf-resp-m { margin-top: 8px !important; font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--c-ouro-claro); }
+.pf-resp-s { margin-top: 14px !important; font-size: 24px; color: var(--c-on-dark-soft); }
+.pf-nota--risco { top: 984px; white-space: normal; line-height: 1.35; }
+
+/* ── Páginas 11 e 12 · diagrama do caixa ───────────────────────── */
+.pf-fio { fill: none; stroke-width: 5; stroke-linecap: round; }
+.pf-fio.ouro { stroke: var(--c-ouro); }
+.pf-fio.lav { stroke: var(--pf-lav); }
+.pf-fio.res { stroke: var(--pf-res); }
+.pf-fio.fantasma { stroke: rgba(255, 182, 44, .45); stroke-dasharray: 12 12; stroke-linecap: butt; }
+.pf-fio.uni { stroke: var(--pf-lav); stroke-width: 4; stroke-dasharray: 10 10; stroke-linecap: butt; }
+
+.pf-no { position: absolute; display: flex; align-items: center; gap: 18px; padding: 0 24px; border-radius: 24px; border: 2px solid rgba(234, 220, 244, .28); background: rgba(255, 255, 255, .06); }
+.pf-no > div > b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 33px; line-height: 1.1; color: #fff; white-space: nowrap; }
+.pf-no > div > span { display: block; margin-top: 2px; font-size: 24px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.pf-no > div > span em { font-style: normal; font-weight: 700; font-size: 26px; color: var(--c-ouro-claro); }
+.pf-no--entrada { border-color: rgba(255, 182, 44, .7); }
+.pf-no--entrada .pf-ico { background: rgba(255, 182, 44, .18); color: var(--c-ouro-claro); }
+.pf-no--fantasma { border-style: dashed; border-color: rgba(234, 220, 244, .3); background: transparent; }
+.pf-no--fantasma > div > b { color: var(--c-on-dark-soft); }
+.pf-no--fantasma .pf-ico { background: transparent; color: var(--c-on-dark-soft); }
+.pf-no--lav { border-color: var(--pf-lav); }
+.pf-no--lav .pf-ico { background: rgba(196, 163, 220, .22); color: var(--pf-lav-txt); }
+.pf-no--ouro { border-color: rgba(255, 182, 44, .7); }
+.pf-no--ouro .pf-ico { background: rgba(255, 182, 44, .18); color: var(--c-ouro-claro); }
+.pf-no--res { border-color: var(--pf-res); }
+.pf-no--res .pf-ico { background: rgba(159, 224, 191, .18); color: var(--pf-res); }
+.pf-no--uni { border-style: dashed; border-color: var(--pf-lav); background: transparent; }
+.pf-no--uni .pf-ico { background: rgba(196, 163, 220, .22); color: var(--pf-lav-txt); }
+.pf-no--uni > div > span { margin-top: 0; }
+.pf-no--uni > div > span.lav { color: var(--pf-lav-txt); font-weight: 700; }
+
+.pf-caixa {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 0 28px;
-  border-radius: 28px;
-  border: 2px solid rgba(234, 220, 244, .28);
-  background: rgba(255, 255, 255, .06);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 0 24px;
+  border-radius: 36px;
+  border: 4px solid var(--c-ouro);
+  background: radial-gradient(120% 90% at 50% 30%, rgba(255, 182, 44, .26) 0%, rgba(255, 182, 44, .1) 70%);
+  box-shadow: 0 0 0 10px rgba(255, 182, 44, .08);
+  text-align: center;
 }
-/* Título e subtítulo só dentro do bloco de texto (> div). Antes era
-   `.fx-node span`, que também pegava o <span class="fx-ico"> e vencia pela
-   especificidade: display:block (ícone grudado no canto) e cor apagada. */
-.fx-node > div > b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 37px; line-height: 1.1; color: #fff; white-space: nowrap; }
-.fx-node > div > span { display: block; font-size: 22px; color: var(--c-on-dark-soft); }
-.fx-node .fx-ico { flex-shrink: 0; width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; background: rgba(234, 220, 244, .16); color: #fff; }
-.fx-node .fx-ico svg { display: block; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.fx-node--escola { border-color: rgba(255, 255, 255, .55); }
-.fx-node--proposta { border-style: dashed; }
-.fx-node--ouro { border-color: var(--c-ouro); background: rgba(255, 182, 44, .12); }
-.fx-node--ouro .fx-ico { background: rgba(255, 182, 44, .2); color: var(--c-ouro-claro); }
-.fx-node--lavanda { border-color: var(--fx-lav); background: rgba(234, 220, 244, .1); }
-.fx-node--crianca { border-color: transparent; background: var(--c-card); box-shadow: var(--shadow-win); }
-.fx-node--crianca > div > b { color: var(--c-ameixa); }
-.fx-node--crianca > div > span { color: var(--c-ink-soft); }
-.fx-node--crianca .fx-ico { background: var(--c-lavanda-soft); color: var(--c-maracaja); }
-.fx-notes { position: absolute; left: var(--safe-x); top: 930px; display: flex; align-items: center; gap: 36px; font-size: 23px; color: var(--c-on-dark-soft); }
+.pf-caixa img { width: 112px; height: 112px; object-fit: contain; }
+.pf-caixa b { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1; color: var(--c-ouro-claro); white-space: nowrap; }
+.pf-caixa span { font-size: 26px; line-height: 1.25; color: #fff; }
 
-/* ── 3. Custos e equilíbrio ─────────────────────────────────────── */
-.fx-total { position: absolute; left: var(--safe-x); top: 196px; margin: 0; font-size: 34px; color: var(--c-on-dark); }
-.fx-total b { margin-right: 16px; font-family: var(--font-display); font-weight: 700; font-size: 112px; line-height: 1; color: #fff; }
-.fx-stack { position: absolute; left: var(--safe-x); top: 352px; width: 1728px; height: 72px; display: flex; gap: 4px; }
-.fx-seg { height: 100%; transform-origin: 0 50%; }
-.fx-seg--ouro { border-radius: 18px 0 0 18px; background: var(--c-ouro); }
-.fx-seg--lavanda { border-radius: 0 18px 18px 0; background: #c4a3dc; }
-.fx-seg-lbls { position: absolute; left: var(--safe-x); top: 446px; width: 1728px; display: flex; }
-.fx-seg-lbls > div { flex-shrink: 0; padding-right: 28px; }
-.fx-seg-lbls b { display: block; font-size: 27px; color: #fff; }
-.fx-seg-lbls span { display: block; margin-top: 4px; font-size: 23px; color: var(--c-on-dark-soft); }
-.fx-sub { position: absolute; left: var(--safe-x); margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-ouro-claro); }
-.fx-vars { position: absolute; left: var(--safe-x); top: 634px; display: flex; gap: 130px; }
-.fx-vars b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 66px; line-height: 1.05; color: #fff; }
-.fx-vars span { display: block; margin-top: 4px; font-size: 25px; color: var(--c-on-dark); }
-.fx-eq { position: absolute; left: var(--safe-x); top: 858px; display: flex; align-items: center; gap: 30px; }
-.fx-eq-n { margin: 0; font-size: 30px; color: var(--c-on-dark); white-space: nowrap; }
-.fx-eq-n b { margin-right: 10px; font-family: var(--font-display); font-weight: 700; font-size: 76px; line-height: 1; color: #fff; }
-.fx-dots { display: grid; grid-template-columns: repeat(13, 20px); gap: 8px; }
-.fx-dots span { width: 20px; height: 20px; border-radius: 50%; background: var(--fx-lav); }
-.fx-eq-ou { margin: 0 14px; font-family: var(--font-display); font-weight: 700; font-size: 42px; color: var(--c-ouro-claro); }
-.fx-blocks { display: flex; gap: 12px; }
-.fx-blocks span { width: 56px; height: 56px; border-radius: 14px; background: var(--c-ouro); }
+/* Faixa inferior (Planos A e B) */
+.pf-formula { position: absolute; left: var(--safe-x); top: 760px; margin: 0; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.pf-f-item { font-size: 30px; color: #fff; }
+.pf-f-item b { font-family: var(--font-display); font-weight: 700; font-size: 46px; color: var(--c-ouro-claro); }
+.pf-formula i { font-style: normal; font-family: var(--font-display); font-weight: 700; font-size: 40px; color: var(--c-on-dark-soft); }
+.pf-igual { position: absolute; left: var(--safe-x); top: 832px; margin: 0; display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+.pf-igual b { font-family: var(--font-display); font-weight: 700; font-size: 80px; line-height: 1; color: var(--c-ouro); }
+.pf-igual span { font-size: 30px; color: var(--c-on-dark); }
+.pf-ciclo { position: absolute; left: var(--safe-x); top: 936px; margin: 0; font-size: 24px; color: var(--c-on-dark-soft); white-space: nowrap; }
 
-/* ── 4. Caixa ───────────────────────────────────────────────────── */
+.pf-graf, .pf-gmeses { position: absolute; inset: 0; }
+.pf-gb { position: absolute; border-radius: 8px 8px 0 0; background: var(--pf-res); transform-origin: 50% 100%; }
+.pf-gmeses span { position: absolute; top: 930px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: var(--c-on-dark-soft); }
+.pf-gv { position: absolute; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.3; color: var(--pf-res); white-space: nowrap; }
+.pf-gv--fim { font-size: 40px; }
+
+.pf-matriz { position: absolute; left: var(--safe-x); top: 760px; display: grid; grid-template-columns: repeat(25, 28px); gap: 9px; }
+.pf-matriz span { width: 28px; height: 28px; border-radius: 50%; background: rgba(217, 195, 234, .32); }
+.pf-matriz span.on { background: var(--c-ouro); }
+.pf-eq { position: absolute; left: var(--safe-x); top: 846px; margin: 0; font-size: 30px; color: #fff; white-space: nowrap; }
+.pf-eq b { font-family: var(--font-display); font-weight: 700; font-size: 44px; color: var(--c-ouro-claro); }
+.pf-eq i { font-style: normal; color: var(--c-on-dark-soft); }
+.pf-eq-nota { position: absolute; left: var(--safe-x); top: 914px; margin: 0; font-size: 22px; color: var(--c-on-dark-soft); white-space: nowrap; }
+.pf-ressalva { position: absolute; left: 1290px; top: 748px; width: 534px; padding-left: 28px; border-left: 6px solid var(--pf-neg); }
+.pf-ressalva b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; color: var(--pf-neg); }
+.pf-ressalva span { display: block; margin-top: 14px; font-size: 26px; line-height: 1.3; color: var(--c-on-dark); }
+
+/* ── Histórico v2.2 (só modo defesa): saldo acumulado B2B/B2C ──── */
+.fx { position: absolute; inset: 0; --fx-lav: #d9c3ea; --fx-neg: #f19ab2; --fx-pos: #9fe0bf; }
+.fx-cash { position: absolute; inset: 0; }
+.fx-k { top: 140px; }
+.fx-legado { position: absolute; right: var(--safe-x); top: 150px; margin: 0; padding: 6px 18px; border: 2px dashed rgba(241, 154, 178, .8); border-radius: 999px; font-size: 22px; font-weight: 700; color: var(--fx-neg); }
 .fx-axis, .fx-bars, .fx-months, .fx-res { position: absolute; inset: 0; }
 .fx-grid { position: absolute; left: 262px; right: var(--safe-x); height: 0; border-top: 1px solid rgba(234, 220, 244, .14); }
 .fx-grid span { position: absolute; right: calc(100% + 18px); top: -14px; font-size: 22px; color: var(--c-on-dark-soft); white-space: nowrap; }
@@ -119,42 +201,3 @@
 .fx-lead--h { height: 0; border-left: 0; border-top: 2px dashed rgba(255, 210, 122, .7); }
 .fx-legend { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 918px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 23px; line-height: 1.3; color: var(--c-on-dark-soft); }
 .fx-legend b { color: #fff; }
-
-/* ── V2 · página 9 (cena finance.model) ─────────────────────────── */
-.fm { position: absolute; inset: 0; }
-.fm-h { position: absolute; left: var(--safe-x); margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ouro-claro); }
-.fm-barras { position: absolute; left: var(--safe-x); top: 214px; display: flex; flex-direction: column; gap: 26px; }
-.fm-row { display: flex; align-items: center; gap: 22px; }
-.fm-lbl { margin: 0 0 8px; font-size: 30px; color: var(--c-on-dark); }
-.fm-bar { height: 56px; border-radius: 0 14px 14px 0; transform-origin: 0 50%; }
-.fm-bar--lavanda { background: #c4a3dc; }
-.fm-bar--ouro { background: linear-gradient(90deg, var(--c-ouro) 0%, var(--c-ouro-claro) 100%); }
-.fm-val { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1; color: #fff; }
-.fm-concl { position: absolute; left: 1180px; top: 236px; width: 644px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 54px; line-height: 1.12; color: #fff; }
-.fm-concl em { font-style: normal; }
-.fm-concl .ouro { color: var(--c-ouro-claro); }
-.fm-concl .lav { color: #d9bdf0; }
-.fm-regua { position: absolute; left: var(--safe-x); right: var(--safe-x); top: 506px; height: 2px; background: rgba(234, 220, 244, .14); transform-origin: 0 50%; }
-
-.fm-trilho { position: absolute; left: var(--safe-x); right: var(--safe-x); height: 136px; display: flex; align-items: stretch; gap: 22px; }
-.fm-t { flex: 0 0 300px; margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
-.fm-t b { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; }
-.fm-t span { font-size: 28px; color: var(--c-on-dark-soft); }
-.fm-trilho--ouro .fm-t b { color: var(--c-ouro-claro); }
-.fm-trilho--lavanda .fm-t b { color: #d9bdf0; }
-.fm-pag {
-  flex: 0 0 440px;
-  display: flex; flex-direction: column; justify-content: center; gap: 6px;
-  padding: 0 28px;
-  border-left: 6px solid;
-  background: rgba(255, 255, 255, .05);
-  border-radius: 0 18px 18px 0;
-}
-.fm-trilho--ouro .fm-pag { border-color: var(--c-ouro); }
-.fm-trilho--lavanda .fm-pag { border-color: #c4a3dc; }
-.fm-pag b { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.05; color: #fff; }
-.fm-pag span { font-size: 30px; font-weight: 700; color: var(--c-ouro-claro); }
-.fm-trilho--lavanda .fm-pag span { color: #d9bdf0; }
-.fm-pag--futuro { background: transparent; border-left-style: dashed; }
-.fm-pag--futuro span { font-weight: 400; color: var(--c-on-dark-soft) !important; }
-.fm-fonte { position: absolute; left: var(--safe-x); top: 984px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .03em; color: var(--c-on-dark-soft); }

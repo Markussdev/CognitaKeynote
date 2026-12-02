@@ -5,7 +5,7 @@
 // logos originais) não são tocados.
 //
 // Usa o `sharp` já instalado no Hub (devDependency dele) para não
-// adicionar uma dependência nativa pesada à keynote.
+// adicionar uma dependência nativa pesada à keynote
 //
 // Uso: node scripts/consolidar-assets.mjs
 
@@ -25,26 +25,26 @@ const sharp = require('sharp')
 // [origem relativa ao Hub (ou `keynote:` + caminho na keynote), destino em
 //  assets/, largura máx. (null = copiar sem alterar), opções]
 const LISTA = [
-  // Molde contar (casca infantil real): os 8 dinossauros do tema.
+  // Molde contar (casca infantil real): os 8 dinossauros do tema
   ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => [
     `assets - Atividades/dinossauro${n === 0 ? '' : n}.png`,
     `atividade-dino-${n}.webp`,
     360,
   ]),
-  // Mascotes usados pela casca do Modo Criança (pages/modo-crianca.html).
+  // Mascotes usados pela casca do Modo Criança (pages/modo-crianca.html)
   ['public/assets/gatomatematico-sem-fundo.png', 'mascote-gato-matematico.webp', 560],
   ['public/assets/gato-plaquinha.png', 'mascote-gato-plaquinha.webp', 560],
-  // Marca: ícone do produto (rail do tutor, topo da família).
+  // Marca: ícone do produto (rail do tutor, topo da família)
   ['public/assets/logo-icon-transparent.png', 'cognita-icone.webp', 256],
-  // Emblema real do molde contar (card "Experiência" do assistente).
+  // Emblema real do molde contar (card "Experiência" do assistente)
   ['public/assets/trilha/emblemas/contar.webp', 'emblema-contar.webp', null],
   // Emblema da C-FORCE recortado (sem a margem transparente) em alta
-  // resolução, para a abertura. O original 1254×1254 continua em assets/.
+  // resolução, para a abertura. O original 1254×1254 continua em assets/
   ['public/assets/brand/cforce-emblema.png', 'cforce-emblema-recorte.webp', 640, { trim: true }],
-  // V2: logos que a equipe colocou em assets/ (originais preservados).
-  // SENAI oficial (caixa azul, letras brancas) sem a margem transparente.
+  // V2: logos que a equipe colocou em assets/ (originais preservados)
+  // SENAI oficial (caixa azul, letras brancas) sem a margem transparente
   ['keynote:assets/senai1.png', 'senai-logo-recorte.webp', 520, { trim: true }],
-  // Espaço Natividade: o original tem 2428 px e 920 KB.
+  // Espaço Natividade: o original tem 2428 px e 920 KB
   ['keynote:assets/Espaco_Natividade.png', 'espaco-natividade-logo.webp', 640, { trim: true }],
 ]
 

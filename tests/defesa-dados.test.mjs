@@ -3,7 +3,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { FIN, CENARIOS, margemPorCobranca, equilibrio, equilibrioFamilias, equilibrioEscolas, valor } from '../src/data/finance.js'
+import { FIN, CENARIOS, margemPorCobranca, equilibrio, equilibrioFamilias, equilibrioEscolas } from '../src/data/finance-legado.js'
+import { valor } from '../src/data/finance.js'
+import { CAL, TRILHAS, trilhaDe, linhasDaTrilha, quandoDe } from '../src/data/cronograma.js'
 import { RISCOS, RISCOS_POR_NIVEL, DEPENDENCIAS, IMPACTO_MAXIMO, DEMAIS, ESCALA } from '../src/data/riscos.js'
 import { MATRIZ, COLUNAS, LEGENDA, PESQUISADAS, FONTES } from '../src/data/concorrentes.js'
 
@@ -12,7 +14,7 @@ const fin = readFileSync(new URL('../docs/FINANCEIRO.md', import.meta.url), 'utf
 const conc = readFileSync(new URL('../docs/CONCORRENTES.md', import.meta.url), 'utf8')
 const A = FIN.assumptions
 
-// ── Financeiro ──────────────────────────────────────────────────────────
+// ── Financeiro · histórico v2.2 (tela fin.legado) ──────────────────────
 test('tabela do fluxo: colunas mensais somam o total anual do JSON', () => {
   const soma = (k) => FIN.months.reduce((s, m) => s + m[k], 0)
   perto(soma('grossRevenue'), FIN.annual.grossRevenue)
@@ -89,7 +91,7 @@ test('matriz: nível = impacto × probabilidade nos dez riscos, códigos R01–R
   assert.deepEqual(ESCALA.map((e) => e.valor), [1, 2, 5, 8, 10])
 })
 
-test('matriz bate com o FINANCEIRO.md e com os riscos do finance.json', () => {
+test('matriz bate com o FINANCEIRO.md e com os riscos registrados no JSON v2.2', () => {
   const nivel = Object.fromEntries(RISCOS.map((r) => [r.id, r.nivel]))
   assert.deepEqual(nivel, { R01: 64, R02: 40, R03: 40, R04: 50, R05: 40, R06: 50, R07: 50, R08: 63, R09: 27, R10: 24 })
   for (const r of FIN.risks) assert.equal(nivel[r.id], r.score, r.id)
@@ -135,4 +137,38 @@ test('concorrentes: legenda completa, cinco alternativas do §2, dezesseis fonte
   // Nenhum texto de alegação de exclusividade ou superioridade.
   const texto = JSON.stringify({ MATRIZ, PESQUISADAS, FONTES }).toLowerCase()
   for (const p of ['único', 'exclusiv', 'melhor', 'superior ']) assert.ok(!texto.includes(p), p)
+})
+
+// ── Cronograma (tela fin.cronograma) ───────────────────────────────────
+test('cronograma: datas do calendário da equipe, em 2026, em ordem, sem atividade inventada', () => {
+  assert.equal(CAL.ano, 2026)
+  assert.equal(CAL.fonte.calendario, 'Calendário - CFORCE.xlsx')
+  for (const a of CAL.atividades) {
+    assert.match(a.inicio, /^2026-\d\d-\d\d$/)
+    assert.ok(a.inicio <= a.fim, a.atividade)
+  }
+  const ordenadas = [...CAL.atividades].sort((x, y) => x.inicio.localeCompare(y.inicio))
+  assert.deepEqual(CAL.atividades.map((a) => a.inicio), ordenadas.map((a) => a.inicio))
+  const achar = (t) => CAL.atividades.find((a) => a.atividade === t)
+  assert.deepEqual([achar('Reunião com a Ruaké').inicio, achar('Banca Estadual Profissional').inicio, achar('Mentoria Nacional').inicio], ['2026-09-16', '2026-09-23', '2026-11-05'])
+  assert.deepEqual([achar('Banca Nacional').inicio, achar('Banca Nacional').fim], ['2026-12-01', '2026-12-04'])
+  assert.deepEqual([achar('Modelo Financeiro').inicio, achar('Modelo Financeiro').fim], ['2026-09-01', '2026-09-09'])
+  // Só grafia corrigida, e registrada.
+  assert.equal(CAL.fonte.correcoesDeGrafia['Reunião com a Ruak'], 'Reunião com a Ruaké')
+})
+
+test('cronograma: toda atividade cai numa trilha; atas viram uma linha; datas compactas', () => {
+  for (const a of CAL.atividades) assert.ok(TRILHAS.some((t) => t.id === trilhaDe(a.atividade)))
+  assert.equal(trilhaDe('Ata 3 - Monitoramento'), 'gestao')
+  assert.equal(trilhaDe('Banca Nacional'), 'desafio')
+  assert.equal(trilhaDe('Férias'), 'escola')
+  assert.equal(trilhaDe('Interface infantil'), 'produto')
+  const gestao = linhasDaTrilha('gestao')
+  const atas = gestao.find((l) => l.atividade.startsWith('Atas de monitoramento'))
+  assert.equal(atas.atividade, 'Atas de monitoramento 1 a 7')
+  assert.equal(atas.quando, '29/08 a 21/11')
+  assert.equal(gestao.find((l) => l.atividade === 'Revisão do TAP').quando, '06 e 08/10')
+  assert.equal(quandoDe([{ inicio: '2026-09-22', fim: '2026-09-22' }, { inicio: '2026-11-25', fim: '2026-11-26' }]), '22/09 e 25–26/11')
+  const total = TRILHAS.reduce((n, t) => n + linhasDaTrilha(t.id).length, 0)
+  assert.ok(total < CAL.atividades.length, 'agrupamento só junta, não cria linhas')
 })

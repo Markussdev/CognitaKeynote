@@ -38,7 +38,10 @@ test('cada tela tem ID único, código, perguntas, orientação e fonte', () => 
     assert.match(t.codigo, /^[1-6]\.\d$/)
     assert.ok(t.perguntas.length >= 2 && t.orientacao.length >= 2 && t.fonte && t.titulo && t.rotulo, t.id)
   }
-  assert.deepEqual(PAINEIS.find((p) => p.id === 'financeiro').telas.map((t) => t.id), ['fin.fluxo', 'fin.saldo', 'fin.custos', 'fin.equilibrio', 'fin.cenarios'])
+  assert.deepEqual(PAINEIS.find((p) => p.id === 'financeiro').telas.map((t) => t.id), ['fin.fluxo', 'fin.cotas', 'fin.tutor', 'fin.sensibilidade', 'fin.planob', 'fin.limites', 'fin.cronograma', 'fin.legado'])
+  // O histórico v2.2 é a ÚLTIMA tela e se declara histórico.
+  assert.match(telaPorId('fin.legado').titulo, /v2\.2/)
+  assert.ok(telaPorId('fin.legado').orientacao.some((o) => /não é o modelo vigente/.test(o)))
 })
 
 test('as orientações não usam linguagem de resultado comprovado nem de parceria fechada', () => {
@@ -86,11 +89,13 @@ test('passo →/← percorre as telas prontas em ordem, sem dar a volta', () => 
 })
 
 test('restaurar estado salvo valida o conteúdo', () => {
-  assert.deepEqual(restaurar(JSON.stringify({ active: true, live: 'fin.custos' })), { active: true, live: 'fin.custos' })
+  assert.deepEqual(restaurar(JSON.stringify({ active: true, live: 'fin.cotas' })), { active: true, live: 'fin.cotas' })
   assert.deepEqual(restaurar(JSON.stringify({ active: true, live: 'nao.existe' })), { active: true, live: null })
   assert.deepEqual(restaurar('{quebrado'), INICIAL)
   assert.deepEqual(restaurar(null), INICIAL)
-  assert.deepEqual(restaurar(JSON.stringify({ active: false, live: 'fin.custos' })), INICIAL)
+  assert.deepEqual(restaurar(JSON.stringify({ active: false, live: 'fin.cotas' })), INICIAL)
+  // Telas antigas (v2.2) salvas no navegador não voltam ao telão.
+  assert.deepEqual(restaurar(JSON.stringify({ active: true, live: 'fin.custos' })), { active: true, live: null })
   for (const k of ['desabilitada', 'fora-do-encerramento', 'painel-reservado']) assert.ok(MOTIVOS[k])
 })
 

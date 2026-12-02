@@ -72,3 +72,20 @@ Fala sugerida: “O desafio da aprendizagem matemática no Brasil é amplo. Noss
 - Rodapé curto em cada batida, links completos neste arquivo, dados locais no build. Não usar manchetes como substituto de dados primários.
 - Demonstração programada: usar moldes/componentes reais e dados fictícios locais, indicar que se trata de demonstração offline. Não simular como existente adaptação, sincronização ou progresso que ainda não foram implementados. Não expor dados de crianças.
 - Números de prevalência de discalculia, posições do PISA e alegações de eficácia permanecem fora do palco até confirmação.
+
+## 8. Financeiro v2.3 e planejamento do projeto (01/12/2026)
+
+Documentos da equipe:
+
+- **Valores:** `Fluxo_de_caixa_Cognita_Hub_v2.3.xlsx`, com cópia em `docs/fontes/`. Extraídos por `scripts/extrair-financeiro.mjs`; intervalos e validação em `docs/FINANCEIRO.md`.
+- **Plano A da página 11 (02/12/2026):** `Cognita_Hub_Fluxo_de_Caixa_Plano_A.xlsx` (abas Fluxo de caixa e Premissas), com cópia em `docs/fontes/`. Mesma extração, para `fluxo-plano-a.json`. As premissas da planilha citam "imagem fornecida" como origem. As 12 h semanais e o estágio remunerado com repasse (proposta) foram informados pela equipe.
+- **Modelo operacional:** `Declaracao_de_Escopo_Cognita_Hub_v2.3 (1).docx` (versão 2.3, 01/12/2026). Cotas no §6.3; tutor, universidades, meta, taxa e sensibilidade no §13; Plano B no §14; tributos no §5.
+- **Planejamento:** `Calendário - CFORCE.xlsx` (grade de junho a dezembro de 2026), extraído para `src/data/cronograma.json` com correções só de grafia.
+- **Referência externa citada no escopo:** piso do magistério 2026, R$ 5.130,63 por 40 h semanais (R$ 25,65/h). Usado só na sensibilidade; não conferido nesta revisão.
+
+Como esses números podem ser apresentados:
+
+- São planejamento e projeção, não receita, contrato nem parceria formalizada.
+- Os Planos A e B não incluem impostos nem taxas de pagamento.
+- O enquadramento tributário (Fator R, Anexo III ou V) depende de contador.
+

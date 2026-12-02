@@ -23,11 +23,13 @@ const mq = typeof window !== 'undefined' && window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : null
 
-// Padrão: respeita prefers-reduced-motion do sistema. O Windows liga essa
-// preferência quando "Efeitos de animação" está desligado (Configurações >
-// Acessibilidade > Efeitos visuais) — comum em notebooks configurados para
-// desempenho. Como quem opera o palco não é a plateia, o operador pode
-// escolher explicitamente: ?motion=on (anima sempre) | ?motion=off (estático).
+// Padrão (decisão da equipe, 02/12/2026): anima SEMPRE, mesmo com
+// prefers-reduced-motion ligado no sistema. O Windows liga essa preferência
+// quando "Efeitos de animação" está desligado (Configurações >
+// Acessibilidade > Efeitos visuais), o que desligava as animações no
+// notebook do pitch. Quem opera o palco não é a plateia. Para o modo
+// estático, use explicitamente ?motion=off. `systemReduced` continua
+// exposto só como informação.
 const forced = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('motion') : null
 
 export const motionPrefs = {
@@ -36,9 +38,7 @@ export const motionPrefs = {
     return !!mq?.matches
   },
   get reduced() {
-    if (forced === 'on') return false
-    if (forced === 'off') return true
-    return this.systemReduced
+    return forced === 'off'
   },
 }
 

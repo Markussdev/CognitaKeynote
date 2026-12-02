@@ -33,6 +33,24 @@ export function alturaColuna(valor) {
 // Mapa: altura fixa no palco; largura pela proporção do contorno.
 export const MAPA = { h: 272 }
 
+// Anotação de Belém: o ponto fica nas coordenadas reais; o rótulo vai para
+// FORA do contorno, acima e à direita (lado do oceano), ligado por uma
+// linha guia. GUIA = deslocamento (px) do ponto até a ponta da linha.
+export const GUIA = { dx: 34, dy: -70, folga: 10, tique: 10 }
+export function anotacaoBelem(k) {
+  const bx = PARA.belem.x * k
+  const by = PARA.belem.y * k
+  const len = Math.hypot(GUIA.dx, GUIA.dy)
+  const ux = GUIA.dx / len
+  const uy = GUIA.dy / len
+  const fim = { x: bx + GUIA.dx, y: by + GUIA.dy }
+  return {
+    ponto: { x: bx, y: by },
+    guia: `M${(bx + ux * GUIA.folga).toFixed(1)},${(by + uy * GUIA.folga).toFixed(1)} L${fim.x.toFixed(1)},${fim.y.toFixed(1)} H${(fim.x + GUIA.tique).toFixed(1)}`,
+    rotulo: { x: fim.x + GUIA.tique + 6, y: fim.y },
+  }
+}
+
 // Rio da faixa de identidade (mesma técnica da abertura, mais discreto).
 const RIO = [[60, 872], [380, 858], [700, 866], [1020, 850], [1340, 858], [1660, 842], [1880, 848]]
 
@@ -41,6 +59,8 @@ export function criarPublico({ mascote = '' } = {}) {
   const destaque = pontosDestacados(total)
   const pontos = Array.from({ length: total }, (_, i) => `<span${destaque.has(i) ? ' class="on"' : ''}></span>`).join('')
   const kMapa = MAPA.h / PARA.h
+  const wMapa = Math.round(PARA.w * kMapa)
+  const anot = anotacaoBelem(kMapa)
   const [antes, depois] = PA_MATRICULAS.serie
   const coluna = (s, i) => {
     const h = alturaColuna(s.valor)
@@ -66,12 +86,15 @@ export function criarPublico({ mascote = '' } = {}) {
       <p class="au-k" data-ref="kB">Pará · todas as idades</p>
       <p class="au-num" data-ref="numB"><span data-ref="numBv">91</span> mil</p>
       <p class="au-desc" data-ref="descB">pessoas com diagnóstico de TEA</p>
-      <div class="au-mapa-wrap" style="width:${Math.round(PARA.w * kMapa)}px;height:${MAPA.h}px">
+      <div class="au-mapa-wrap" style="width:${wMapa}px;height:${MAPA.h}px">
         <svg class="au-mapa" data-ref="mapa" viewBox="0 0 ${PARA.w} ${PARA.h}" aria-label="Contorno do Pará">
           <path data-ref="mapaPath" d="${PARA.d}"/>
-          <circle data-ref="belem" cx="${PARA.belem.x}" cy="${PARA.belem.y}" r="${(9 / kMapa).toFixed(1)}"/>
         </svg>
-        <p class="au-belem" data-ref="belemLbl" style="left:${Math.round(PARA.belem.x * kMapa) - 96}px;top:${Math.round(PARA.belem.y * kMapa) - 17}px">Belém</p>
+        <svg class="au-anot" viewBox="0 0 ${wMapa} ${MAPA.h}" style="width:${wMapa}px;height:${MAPA.h}px" aria-hidden="true">
+          <path class="au-guia" data-ref="belemGuia" d="${anot.guia}"/>
+          <g data-ref="belem"><circle class="au-halo" cx="${anot.ponto.x.toFixed(1)}" cy="${anot.ponto.y.toFixed(1)}" r="13"/><circle class="au-ponto" cx="${anot.ponto.x.toFixed(1)}" cy="${anot.ponto.y.toFixed(1)}" r="6"/></g>
+        </svg>
+        <p class="au-belem" data-ref="belemLbl" style="left:${Math.round(anot.rotulo.x)}px;top:${Math.round(anot.rotulo.y) - 16}px">Belém</p>
       </div>
       <p class="au-fonte" data-ref="fonteB">${esc(PA_TOTAL.fonte)}</p>
     </section>
